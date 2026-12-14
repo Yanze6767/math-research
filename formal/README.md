@@ -1,6 +1,6 @@
 # Lean verification
 
-[Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,12 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Permutation X-rays
+
+[Bebeacua et al. (2005), end of §3](https://arxiv.org/pdf/math/0506334v1#page=5) · [Formal guide](../xrays/formal.md) · [Proof](../xrays/proof.pdf)
+
+[`MathResearch.XRay.refutation` and `unbounded`](MathResearch/XRay/Unbounded.lean) prove that unique permutation X-rays can contain arbitrarily long runs of positive entries. [`unique_doubly`](MathResearch/XRay/Doubly.lean) extends the construction to uniqueness among doubly stochastic matrices. [`first_order` and `classification`](MathResearch/XRay/Classification.lean) prove minimality at order nine and exhibit the two counterexamples at this order. The finite proof uses `decide +kernel`. Build this topic with `lake build MathResearch.XRay.Classification` from `formal/`.
 
 ## Perfect Skolem-type sequences
 

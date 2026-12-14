@@ -2,10 +2,11 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All thirteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All fourteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
+| Permutation X-rays | [4 pages](xrays/proof.pdf) | [Counterexamples and uniqueness](xrays/) | [LaTeX](xrays/proof.tex) |
 | Perfect Skolem-type sequences | [6 pages](skolem/proof.pdf) | [Congruence and distance sets](skolem/) | [LaTeX](skolem/proof.tex) |
 | Genus ranges of chord diagrams | [5 pages](chord-genus/proof.pdf) | [Classification](chord-genus/) | [LaTeX](chord-genus/proof.tex) |
 | Equal frequencies for consecutive genera | [5 pages](balanced/proof.pdf) | [Construction and obstruction](balanced/) | [LaTeX](balanced/proof.tex) |

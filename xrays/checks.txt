@@ -1,0 +1,17 @@
+All permutations, with no symmetry reduction
+n   permutations   X-rays   singletons   longest singleton run   violations
+1              1        1            1                       1            0
+2              2        2            2                       1            0
+3              6        5            4                       1            0
+4             24       16            9                       1            0
+5            120       59           20                       2            0
+6            720      246           49                       2            0
+7           5040     1105          114                       2            0
+8          40320     5270          277                       2            0
+9         362880    26231          665                       3            2
+  permutation (one-based) 6 4 9 2 8 1 7 5 3
+  X-ray                   0 0 0 0 2 2 0 0 0 0 2 2 1 0 0 0 0
+  permutation (one-based) 7 5 3 9 2 8 1 6 4
+  X-ray                   0 0 0 0 1 2 2 0 0 0 0 2 2 0 0 0 0
+Total permutations checked 409113
+Certificate checks for 0 <= m <= 100, total cells 5454101

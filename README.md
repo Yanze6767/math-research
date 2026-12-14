@@ -2,9 +2,17 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The main notes address questions from 2005 and 2013–14 about pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
+The main notes address questions from 2005 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+
+## Long runs in unique permutation X-rays
+
+[Read the argument](xrays/) · [4-page PDF](xrays/proof.pdf) · [Source](xrays/proof.tex) · [Lean proofs](xrays/formal.md) · [Checks](xrays/checks.txt)
+
+[Bebeacua, Mansour, Postnikov and Severini (2005), end of §3](https://arxiv.org/pdf/math/0506334v1#page=5) conjectured that a permutation determined by its antidiagonal sums cannot have three consecutive positive sums. **The least counterexamples have order nine.** In one-line notation they are **649281753** and **753928164**.
+
+For every $k\ge1$ the [construction](xrays/proof.pdf#page=2) gives a run of $k$ consecutive positive sums in order $4k-3$. Even among doubly stochastic matrices, exactly one matrix has these sums. [Lean proves the general result](formal/MathResearch/XRay/Unbounded.lean) and [the complete list at the least order](formal/MathResearch/XRay/Classification.lean). An independent check covers all 409,113 permutations of orders 1 through 9.
 
 ## Perfect Skolem-type sequences modulo four
 
@@ -93,6 +101,7 @@ The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The 
 Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-xrays
 make check-skolem
 make check-chord-genus
 make check-balanced
@@ -106,7 +115,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All thirteen checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All fourteen checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

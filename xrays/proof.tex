@@ -1,0 +1,205 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\definecolor{ochre}{HTML}{AF4A1F}
+\paper{Discrete tomography\quad / \quad Permutations}{Long runs in unique permutation X-rays}
+\newcommand{\ray}{\mathcal X}
+\newcommand{\low}{\mathcal L}
+\newcommand{\high}{\mathcal H}
+\newcommand{\midb}{\mathcal M}
+\begin{document}
+\titleblock{Long runs in unique permutation X-rays}{A counterexample to the adjacency conjecture of Bebeacua, Mansour, Postnikov and Severini}
+
+A permutation matrix has one $1$ in every row and every column. Read the sums along its antidiagonals, starting at the upper left. Can the resulting list determine the matrix if it contains three consecutive positive entries?
+
+\subh{The conjecture}
+Bebeacua, Mansour, Postnikov and Severini [1, \href{https://arxiv.org/pdf/math/0506334v1#page=5}{end of \S 3, p.~5}] write
+\begin{quote}
+“We conjecture that if $\delta(x(\pi))=1$ then $x(\pi)$ does not have more than 2 adjacent nonzero coordinates.”
+\end{quote}
+Here $x$ is the list of sums, called an X-ray, and $\delta$ counts permutations with that X-ray. We use indices $0,\ldots,n-1$ for rows and columns. In the notation of [1] our coordinate $\ray_s$ is $x_{s+1}$, where
+\[
+ \ray_s(A)=\sum_{i+j=s} A_{ij},\qquad
+ \ray_s(P_\pi)=\#\{i:i+\pi(i)=s\},\qquad 0\le s\le 2n-2.
+\]
+
+\subh{Theorem 1}
+For every $k\ge1$ there is a permutation of order $4k-3$ whose X-ray has a run of $k$ consecutive positive entries and determines the matrix uniquely even among all nonnegative real matrices with every row and column sum equal to one.
+
+\subh{The smallest counterexample}
+Take $k=3$. In one-line notation with labels starting at one the permutation is $\mathbf{649281753}$. Its X-ray has values $2,2,1$ at positions $11,12,13$ in [1]. The proof on the next page requires no search.
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[x=.50cm,y=-.50cm]
+  \foreach \s in {4,5} \draw[sea!23,line width=6pt,line cap=round] (\s,0)--(0,\s);
+  \foreach \s in {10,11,12} \draw[ochre!23,line width=6pt,line cap=round] (\s-8,8)--(8,\s-8);
+  \foreach \t in {0,...,9}{
+    \draw[ink!28] (\t-.5,-.5)--(\t-.5,8.5) (-.5,\t-.5)--(8.5,\t-.5);
+  }
+  \foreach \x in {0,...,8}{
+    \node[font=\scriptsize,ink] at (\x,-1) {\x};
+    \node[font=\scriptsize,ink] at (-1,\x) {\x};
+  }
+  \foreach \i/\j in {0/5,1/3,3/1,5/0} \fill[sea] (\j,\i) circle (3pt);
+  \foreach \i/\j in {2/8,4/7,6/6,7/4,8/2} \fill[ochre] (\j,\i) circle (3pt);
+\end{scope}
+\begin{scope}[shift={(5.8cm,-2.6cm)},x=.53cm,y=.82cm]
+  \draw[ink!50] (-.6,0)--(16.6,0);
+  \foreach \s in {0,...,16}{
+    \node[font=\scriptsize,ink] at (\s,-.34) {\s};
+    \ifnum\s<4 \node[font=\scriptsize,ink!60] at (\s,.23) {0};\fi
+    \ifnum\s>5 \ifnum\s<10 \node[font=\scriptsize,ink!60] at (\s,.23) {0};\fi\fi
+    \ifnum\s>12 \node[font=\scriptsize,ink!60] at (\s,.23) {0};\fi
+  }
+  \foreach \s/\v/\c in {4/2/sea,5/2/sea,10/2/ochre,11/2/ochre,12/1/ochre}{
+    \fill[\c] (\s-.32,0) rectangle (\s+.32,\v);
+    \node[font=\small,\c] at (\s,\v+.30) {\v};
+  }
+  \node[font=\small,ink] at (8,-.96) {Antidiagonal index $s=i+j$};
+\end{scope}
+\end{tikzpicture}
+
+{\small The five occupied antidiagonals and their sums. Both drawings use zero-based indices.}
+\end{center}
+
+For example, the two ones on $s=10$ are at $(2,8)$ and $(8,2)$. The ones on $s=11$ are at $(4,7)$ and $(7,4)$. The only one on $s=12$ is at $(6,6)$. Thus the three consecutive positive sums can arise from two transpositions and a fixed point.
+
+\subh{Theorem 2}
+No smaller order gives a counterexample. The only other one at order nine is $\mathbf{753928164}$, obtained by turning the matrix through $180^\circ$.
+
+\newpage
+\hd{1\quad A construction with a forced reconstruction}
+
+Put $m=k-1$ and $n=4m+1$. The case $m=0$ is the one-cell matrix. For $m\ge1$, split the indices into four consecutive pieces
+\[
+ \low=[0,m-1],\quad \midb=[m,3m-1],\quad \{3m\},\quad \high=[3m+1,4m].
+\]
+All intervals in this note contain integers. Call $\low$ and $\high$ the outside blocks. Fix $3m$ and use the following transpositions of rank $r$ for $0\le r<m$.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+ &\text{outside index}&\text{middle partner}&\text{sum}\\
+\midrule
+\low &m-1-r&m+2r+1&2m+r\\
+\high&4m-r&m+2r&5m+r\\
+\bottomrule
+\end{array}
+\]
+Each outside index appears once. The middle partners alternate between the two blocks, covering $\midb$ exactly. This defines an involution $\pi_m$. Each transposition contributes two ones to a single antidiagonal, so its X-ray is
+\begin{equation}
+ x_s=\begin{cases}
+ 2 & 2m\le s<3m\text{ or }5m\le s<6m,\\
+ 1 & s=6m,\\
+ 0 & \text{otherwise}.
+ \end{cases} \tag{1}
+\end{equation}
+The second interval together with $6m$ gives the promised $m+1$ consecutive entries.
+
+\subh{Every outside index uses a middle partner}
+Let $A$ be any doubly stochastic matrix with X-ray (1). Only cells whose index sum lies in the support of (1) can be positive. Two low indices sum to less than $2m$, two high ones to more than $6m$, and one of each gives a sum strictly between $3m$ and $5m$. Pairing an outside index with $3m$ is excluded as well.
+
+The $2m$ outside rows therefore fill the $2m$ middle columns. The same argument with rows and columns interchanged fills the middle rows. Consequently $A_{3m,3m}=1$, using up the entire sum at $6m$. Every other positive cell has one outside and one middle index.
+
+\subh{Recover the middle indices from left to right}
+Write the middle index as $m+z$. A positive cell in either orientation, apart from $(3m,3m)$, must fall into one of the two cases
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\text{outside index}&\text{sum}&\text{required offset}\\
+4m-a&5m+r&z=a+r\\
+m-1-a&2m+r&z=a+r+1
+\end{array}
+\qquad (0\le a,r<m).
+\]
+Indeed a low outside index cannot reach $5m$ with a middle partner, and a high one cannot give a sum below $3m$.
+
+Suppose all pairs of ranks below $t$ in the construction have been forced. Their outside rows, columns and antidiagonals are full, so $a,r\ge t$ in both cases for any remaining cell. At $z=2t$ only the high case with $a=r=t$ is possible. Both the row and the column at $m+2t$ must put a one at this partner. This exhausts the high index and sum of rank $t$. For $z=2t+1$ the high case now requires $z\ge2t+2$, leaving only the low case with $a=r=t$. Its two ones are forced too. Starting at $t=0$ gives $A=P_{\pi_m}$ and proves Theorem~1. \hfill$\square$
+
+\newpage
+\hd{2\quad One linear objective singles out the matrix}
+
+The following certificate gives a second proof. It also shows that $x$ is an exposed point of the polytope of doubly stochastic X-rays. The general method of adding row and column weights to an antidiagonal cost is linear programming duality. Compare Li, Liu and Yao [2, Proposition~3.1] and Chaudhary and Khandelwal [3, pp.~1--2, 5]. We give the specific weights and check all equality cases.
+
+\subh{Weights}
+Let $K=8m^2+1$. Use the same weight $w_i$ for row $i$ and column $i$. Charge a further cost $h_s$ to every cell of antidiagonal $s$.
+\[
+\begin{aligned}
+ w_i&=\begin{cases}
+ (2i+1)^2-K & i\in\low,\\
+ K-2(i-3m)^2 & i\in\midb,\\
+ 0 & i=3m,\\
+ (2i-6m)^2-K & i\in\high,
+ \end{cases}
+&
+ h_s&=\begin{cases}
+ (2s-6m+1)^2 & 2m\le s<3m,\\
+ (2s-12m)^2 & 5m\le s\le 6m,\\
+ 2K+1 & \text{otherwise}.
+ \end{cases}
+\end{aligned}
+\]
+We claim that the combined cost $g_{ij}=w_i+w_j+h_{i+j}$ satisfies
+\begin{equation}
+ g_{ij}\ge0,\qquad g_{ij}=0\quad\Longleftrightarrow\quad j=\pi_m(i). \tag{2}
+\end{equation}
+
+\subh{Cells excluded by the weights}
+Each weight is at least $-K$. In particular $w_i\ge1$ on $\midb$ since $|i-3m|\le2m$. Outside the support of (1), $g_{ij}\ge1$. When both indices lie in $\midb\cup\{3m\}$ the sum is strictly positive except at $(3m,3m)$, where it is zero.
+
+\subh{The square identity}
+For a remaining cell on the support, take $i$ outside and $j$ in the middle, interchanging indices if necessary. The exclusions on page 2 show that these are the only cases left. Write $v=j-3m$ and let $u=2i+1$ on $\low$, $u=2i-6m$ on $\high$. A low index gives $2m\le i+j<3m$ and a high one gives $5m\le i+j\le6m$. In both cases
+\[
+  g_{ij}=u^2-2v^2+(u+2v)^2=2(u+v)^2.
+\]
+Thus equality requires $j=3m-1-2i$ for $i\in\low$ and $j=9m-2i$ for $i\in\high$. These are exactly the two partner rules on page 2. Conversely both give equality, proving (2).
+
+\subh{Uniqueness and exposure}
+Every doubly stochastic $A$ satisfies
+\[
+  0\le\sum_{i,j}g_{ij}A_{ij}=2\sum_i w_i +\sum_s h_s\ray_s(A).
+\]
+Equality holds at $P_{\pi_m}$. Any minimizer must vanish off the graph of $\pi_m$ by (2). Each row sum forces its sole remaining entry to be one. Hence $P_{\pi_m}$ uniquely minimizes the objective, which depends only on the X-ray. This implies both claims. \hfill$\square$
+
+The Lean proof verifies (2) over the integers and the last argument over any linearly ordered commutative ring. It uses neither an optimization solver nor a decomposition into permutation matrices.
+
+\newpage
+\hd{3\quad Why order nine is the first}
+
+\subh{Proof of Theorem 2}
+A half turn replaces $\pi(i)$ by $n-1-\pi(n-1-i)$ and reverses the X-ray. It preserves uniqueness. Thus the two permutations on page 1 both qualify. A finite check proves completeness. Here are two ways to reproduce it.
+
+\subh{Direct count}
+For each permutation in orders $1$ through $9$, sort the list $(i+\pi(i))_{i=0}^{n-1}$, retaining duplicates. Its multiplicities give the entire X-ray. Group by this key and retain the groups of size one. Count a violation if the key contains $s,s+1,s+2$ for some $s$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&Permutations&Distinct X-rays&Groups of size one&Violations\\
+\midrule
+1&1&1&1&0\\
+2&2&2&2&0\\
+3&6&5&4&0\\
+4&24&16&9&0\\
+5&120&59&20&0\\
+6&720&246&49&0\\
+7&5,040&1,105&114&0\\
+8&40,320&5,270&277&0\\
+9&362,880&26,231&665&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The singleton counts through order seven agree with [1, \S 3]. Run \texttt{make check-xrays} from the repository root to recompute all rows and print the two permutations.
+
+\subh{Lean check}
+As [1, \S 3] observes, transposition preserves the X-ray, so every uniquely determined permutation is an involution. Choose the least unused index and either fix it or pair it with any other unused index. Recurse until all indices have partners. This covers every involution.
+
+At each leaf containing a run of three, except the two listed permutations, the checker constructs a different permutation with the same X-ray. It assigns one unused column per row, consuming one occurrence of the required sum and recording whether any column has changed. This witness need not be an involution. Lean verifies the search and checks each computation by kernel reduction. See \texttt{MathResearch.XRay.first\_order} and \texttt{classification}. \hfill$\square$
+
+\subh{Scope}
+The unnumbered conjecture in \S 3 of [1] is distinct from its Conjecture~5 on binary X-rays. A full classification of uniquely determined permutations is a separate question. Rubey [4] considers uniqueness among alternating sign matrices, which permit negative entries.
+
+\subh{References}
+{\small
+\par \hangindent=1.6em [1] C. Bebeacua, T. Mansour, A. Postnikov and S. Severini. \href{https://doi.org/10.1016/j.endm.2005.05.063}{On the X-rays of permutations}. \emph{Electron. Notes Discrete Math.} 20 (2005), 193--203. \href{https://arxiv.org/pdf/math/0506334v1#page=5}{Preprint, p.~5} and \href{https://math.mit.edu/~apost/papers/xray.pdf#page=7}{author copy, p.~7}.
+\par \hangindent=1.6em [2] B. Li, Y. Liu and Y. Yao. \href{https://arxiv.org/abs/2608.01442v2}{Binary X-rays of doubly stochastic matrices}. arXiv:2608.01442v2 (2026).
+\par \hangindent=1.6em [3] P. Chaudhary and K. Khandelwal. \href{https://arxiv.org/abs/2610.30058v1}{Facets of the X-ray polytope of doubly stochastic matrices}. arXiv:2610.30058v1 (2026).
+\par \hangindent=1.6em [4] M. Rubey. \href{https://arxiv.org/abs/1707.06802v1}{The set of alternating sign matrices which are determined by their X-ray is a member of the Catalan family}. arXiv:1707.06802v1 (2017).\par
+}
+\end{document}

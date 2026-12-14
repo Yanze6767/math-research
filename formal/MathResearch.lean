@@ -11,8 +11,22 @@ import MathResearch.Insertion.Infinite
 import MathResearch.Minimum
 import MathResearch.Rigid.Positions
 import MathResearch.Skolem.Nordh
+import MathResearch.XRay.Classification
 
 /-! Print the axiom dependencies of each formalized result. -/
+#print axioms MathResearch.XRay.family_two
+#print axioms MathResearch.XRay.turned_two
+#print axioms MathResearch.XRay.low
+#print axioms MathResearch.XRay.high
+#print axioms MathResearch.XRay.center
+#print axioms MathResearch.XRay.support_iff
+#print axioms MathResearch.XRay.refutation
+#print axioms MathResearch.XRay.unbounded
+#print axioms MathResearch.XRay.exposed_doubly
+#print axioms MathResearch.XRay.unique_doubly
+#print axioms MathResearch.XRay.first_order
+#print axioms MathResearch.XRay.classification
+#print axioms MathResearch.XRay.distinct
 #print axioms MathResearch.Skolem.order
 #print axioms MathResearch.Skolem.bucket_eq
 #print axioms MathResearch.Skolem.count_mod

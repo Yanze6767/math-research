@@ -3,15 +3,20 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
+NOTES := xrays skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean lean-index check check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean lean-index check check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
+
+check-xrays: | build
+	$(PYTHON) xrays/check.py > build/xrays.txt
+	diff -u xrays/checks.txt build/xrays.txt
+	@echo "Permutation X-ray checks passed."
 
 build/skolem-audit: skolem/audit.cpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
