@@ -1,0 +1,256 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\paper{Enumerative combinatorics\quad / \quad Skolem sets}{Perfect Skolem-type sequences modulo four}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cc}[1]{[\mathbf t^{#1}]}
+\newcommand{\od}{O_n}
+\newcommand{\om}{\omega}
+\begin{document}
+\titleblock{Perfect Skolem-type sequences modulo four}{A proof of Gustav Nordh's Conjecture 13 (2005) by distance set}
+
+Pair the positions $0,\ldots,2n-1$ so that the $n$ distances between partners are distinct. Write each distance at both its endpoints. This gives exactly the perfect Skolem-type sequences of order $n$ in [1, pp.~2, 7--9]. We count a word and its reverse separately whenever they differ.
+
+Write $A_n(D)$ for the number with distance set $D$, where $D$ runs over all $n$-element subsets of $\{1,\ldots,2n-1\}$. Put $A_n=\sum_D A_n(D)$, the sequence \href{https://oeis.org/A060963}{A060963} [2]. For $n=0$ take the empty pairing. Nordh's Table~2 gives the first thirteen positive orders. His Conjecture~13 asks whether every entry is one more than a multiple of four.
+
+\subh{Theorem 1}
+For every $n\ge 0$,
+\[
+  \boxed{\displaystyle A_n\equiv 1\pmod 4.}
+\]
+In fact $\od=\{1,3,\ldots,2n-1\}$ contributes exactly one pairing, precisely $2\binom n3$ sets contribute $2$ modulo four, and every other set contributes $0$ modulo four.
+
+\subh{Theorem 2}
+The sets with residue two have the following explicit description. For each
+$1\le i<j<b\le n$ put $t=b-j$. Form
+\[
+  D=(\od\setminus\{2a-1,2b-1\})\cup\{2i,2j\}.
+\]
+Choose $a$ in either of the following ways,
+\[
+  a=t+i \qquad\text{or}\qquad a=\begin{cases}
+   t-i& i<t,\\
+   i+1-t& i\ge t.
+  \end{cases}
+\]
+These sets are all different. In particular each admits a pairing.
+
+\subh{Example}
+At $n=3$ the only triple is $(1,2,3)$. The choices $a=2,1$ give the last two columns below. Each column displays one pairing and lists all words for that set.
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.75cm,line cap=round]
+\foreach \offset/\titletext/\words/\revword in {0/{1,3,5}/531135/{},7/{1,2,4}/411242/242114,14/{2,3,4}/423243/342324}{
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[ink!45] (0,0)--(5,0);
+   \foreach \x in {0,...,5} \fill[ink] (\x,0) circle (1.8pt);
+   \node[ink] at (2.5,-.56) {$\{\titletext\}$};
+   \node[font=\ttfamily] at (2.5,-1.2) {\words};
+   \node[font=\ttfamily] at (2.5,-1.74) {\revword};
+  \end{scope}
+}
+\foreach \a/\b in {0/5,1/4,2/3,7/11,8/9,10/12,14/18,15/17,16/19}{
+  \draw[sea,thick] (\a,0) to[bend left=63] (\b,0);
+}
+\end{tikzpicture}
+\end{center}
+
+\subh{Strategy}
+Reversal pairs up the non-symmetric words. To count these pairs modulo two, we first encode the words in a determinant and show that the signs disappear modulo four. The square factors of the determinant single out the two even distances. A second determinant gives a recurrence in just those two indices.
+
+The count ranges over all distance sets. The existence criteria for prescribed sets in Conjectures~8 and~10 of [1] are separate questions.
+
+\newpage
+\hd{1\quad A signed count with the right residue}
+
+Fix an ordering $d_1,\ldots,d_n$ of $D$ and use independent Laurent variables $t_1,\ldots,t_n$ over $\mathbb Z$. Write
+\[
+ u_r=t_r+t_r^{-1},\qquad v_r=t_r^2+t_r^{-2},\qquad
+ \om_r=t_r-t_r^{-1}.
+\]
+Take the Vandermonde matrix with rows indexed by $k=0,\ldots,2n-1$ and consecutive column pairs $(t_r^{-k},t_r^k)$. Its determinant is
+\[
+ P=\prod_r\om_r\prod_{r<s}(u_s-u_r)^2. \tag{1}
+\]
+Recall the Vandermonde formula $\det[z_j^k]_{0\le k<m,\,1\le j\le m}=\prod_{i<j}(z_j-z_i)$. For independent variables the polynomial vanishes when two nodes coincide, so their pairwise differences divide it. The degrees agree and the coefficient of $\prod_j z_j^{j-1}$ is one on both sides. We may now substitute Laurent monomials.
+
+The two nodes in a pair give the factor $\om_r$. For $r<s$ and $x=t_r$ or $t_r^{-1}$, the differences from $x$ to the two nodes of pair $s$ multiply to
+\[
+ (t_s^{-1}-x)(t_s-x)=x(u_r-u_s).
+\]
+Multiplying over the two choices of $x$ gives the square in (1).
+
+\subh{What the coefficient counts}
+Write $\cc d$ for extraction at $\prod_r t_r^{d_r}$. In a determinant term let $p_r,q_r$ be the two rows used in column pair $r$. A term contributes to $\cc dP$ exactly when $q_r-p_r=d_r$ for every $r$. These rows then specify a pairing. Conversely, the distance fixes the column pair and positivity fixes the order of its two rows. Thus each pairing contributes once, with the sign of the list $(p_1,q_1,\ldots,p_n,q_n)$. There is no factorial to divide out.
+
+\subh{Reflection}
+Nordh [1, p.~7] uses reversal to establish oddness. We keep track of the determinant sign as well. With $c=2n-1$, reflection sends
+\[
+   (p_r,q_r)\longmapsto (c-q_r,c-p_r)
+\]
+for each $r$. It reverses the $2n$ row labels, a product of $n$ transpositions, and swaps the entries of all $n$ pairs. The two signs cancel. In a fixed pairing every pair must be fixed individually, since its distance is unique. Then $p_r+q_r=c$, making every distance odd.
+
+For $D\ne\od$ at least one distance is even. Each two-element orbit contributes either $2$ or $-2$ to the coefficient and $2$ to the ordinary count. Hence
+\[
+  A_n(D)\equiv \cc dP\pmod4\qquad (D\ne\od). \tag{2}
+\]
+For example, order the distances of the middle column on page 1 as $(2,4,1)$. The two row lists are $(3,5,0,4,1,2)$ and $(0,2,1,5,3,4)$. Both signs are negative, so the coefficient is $-2$ while the count is $2$.
+
+For $D=\od$, the longest distance forces the two outer positions to be partners. Removing them leaves the same problem one order smaller. This proves $A_n(\od)=1$, including the empty case.
+
+\newpage
+\hd{2\quad Only two even lengths can contribute}
+
+From now on take $D\ne\od$. Put $\Omega=\prod_r\om_r$ and $B_{rs}=v_s-v_r$. The identity $u_r^2=v_r+2$ gives
+\[
+ (u_s-u_r)^2=B_{rs}+2(v_r+2-u_ru_s).
+\]
+Let $P_0=\Omega\prod_{r<s}B_{rs}$, let $P_{rs}$ denote the same product with just $B_{rs}$ omitted, and put $Q_{rs}=u_ru_sP_{rs}$. Expanding (1) modulo four yields
+\[
+ P\equiv P_0+2\sum_{r<s}\big((v_r+2)P_{rs}-Q_{rs}\big)\pmod4. \tag{3}
+\]
+Every term using two or more corrections contains a factor of four. Each exponent in $P_0$ and in $(v_r+2)P_{rs}$ is odd, since the factors beyond $\Omega$ change exponents by even amounts. In $Q_{rs}$ exactly the exponents at $r,s$ are even.
+
+By (2) and (3), any set with an even distance contributes zero modulo four unless it has exactly two even distances. In that case place them at $r,s$. Then
+\[
+ A_n(D)\equiv -2\cc dQ_{rs}\pmod4. \tag{4}
+\]
+We need only the parity of this coefficient. Direct expansion of $Q_{rs}$ would leave all but one of the pair factors to manage. Restoring the omitted factor gives an identity with a determinant on the right,
+\[
+   (v_s-v_r)Q_{rs}=u_ru_sP_0. \tag{5}
+\]
+
+\subh{The odd determinant}
+A second Vandermonde identity puts the right side of (5) in a convenient form.
+\[
+ P_0=\det\big[t_r^{2k-1}-t_r^{-(2k-1)}\big]_{1\le r,k\le n}. \tag{6}
+\]
+Indeed, $P_0=\Omega\det[v_r^{k-1}]$. Define monic polynomials of degrees $m$ by
+\[
+  H_0=1,\qquad H_1=X+1,\qquad H_{m+2}=XH_{m+1}-H_m.
+\]
+Replacing $X^{k-1}$ by $H_{k-1}$ in the columns preserves the determinant by triangularity. Multiplying row $r$ by $\om_r$ gives (6), because
+\[
+  \om_r H_m(v_r)=t_r^{2m+1}-t_r^{-(2m+1)}.
+\]
+This holds at $m=0,1$. For the induction step write $L_h=t_r^h-t_r^{-h}$. Then $v_r L_h=L_{h+2}+L_{h-2}$ by expansion, which is exactly the recurrence.
+
+Each term of (6) uses every positive odd absolute exponent from $1$ to $2n-1$ once. This is the reason to work with $v_s-v_r$ in (3). As soon as $n-2$ prescribed positive odd exponents are extracted from (6), only two permutations remain.
+
+\newpage
+\hd{3\quad A recurrence with two free indices}
+
+Suppose $2i<2j$ replace $2a-1<2b-1$ in $\od$. Order the distances so that $r=a$, $s=b$ and the other distances remain in their natural slots. From here through the coefficient calculation in Section~4 work over $\F$. For $x,y\in\mathbb Z$ let
+\[
+ d_k(x,y)=\begin{cases}
+  2x& k=a,\\
+  2y& k=b,\\
+  2k-1& k\notin\{a,b\},
+ \end{cases}
+ \qquad f(x,y)=\cc{d(x,y)}Q_{ab}.
+\]
+For an integer $h$ define
+\[
+ E_h(x)=[x=h]+[x=-h],\qquad S_h(x)=E_h(x)+E_{h-1}(x).
+\]
+Brackets denote indicators in $\F$. In particular $E_0=0$, since the two indicators coincide.
+
+\subh{The equation}
+Taking the coefficient at $d(x,y)$ in (5) gives
+\begin{align*}
+ (\Delta f)(x,y)
+ &:=f(x,y-1)+f(x,y+1)+f(x-1,y)+f(x+1,y)\\
+ &= S_a(x)S_b(y)+S_b(x)S_a(y). \tag{7}
+\end{align*}
+On the left, multiplication by $v_a$ or $v_b$ shifts one exponent by $\pm 2$. On the right, each row $k$ of (6) outside $a,b$ must use column $k$ to supply its prescribed positive exponent. Only the identity and the transposition of $a,b$ survive. For a remaining column $h$ the corresponding factor after multiplying by $u=t+t^{-1}$ becomes
+\[
+  (t+t^{-1})(t^{2h-1}+t^{1-2h})
+    =t^{2h}+t^{-2h}+t^{2h-2}+t^{2-2h}.
+\]
+Its coefficient at $2x$ is $S_h(x)$. The two assignments give (7).
+
+\subh{Why no boundary data are missing}
+The Laurent polynomial has finite support. Thus $f(x,y)=0$ for all sufficiently large $y$, uniformly in $x$. Equation (7) at a positive height $y$ gives every entry in row $y-1$ from rows $y$ and $y+1$. In particular, two functions that vanish above some height and satisfy (7) for $y>0$ must agree on $y\ge0$. This lets us work on a half-plane without imposing any condition at $y=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=.78cm,font=\small]
+  \draw[ink!25] (-1.6,-1)--(1.6,-1) (-1.6,0)--(1.6,0) (-1.6,1)--(1.6,1);
+  \foreach \x/\y/\txt in {0/1/{x,y+1},-1/0/{x-1,y},1/0/{x+1,y}} {
+   \node[fill=white,draw=sea,rounded corners=2pt,minimum width=1.5cm,inner sep=3pt] at (\x,\y) {$\txt$};}
+  \node[fill=ink,text=white,rounded corners=2pt,minimum width=1.5cm,inner sep=3pt] at (0,-1) {$x,y-1$};
+  \node[fill=white,text=sea] at (0,0) {$(x,y)$};
+  \node[align=left,text width=5.6cm,anchor=west] at (2,0) {The three outlined values and the right side of (7) at the center determine the shaded entry.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\hd{4\quad Solving the recurrence and summing}
+
+For positive $a,b$ put
+\[
+ T_a(t,x)=E_{a+t-1}(x)+E_{a-t}(x),\qquad
+ F_{a,b}(x,y)=\begin{cases}T_a(b-y,x)&y<b,\\0&y\ge b.\end{cases}
+\]
+We claim $\Delta F_{a,b}=S_a(x)S_b(y)$ for $y>0$. First,
+\[
+ E_h(x-1)+E_h(x+1)=E_{h-1}(x)+E_{h+1}(x).
+\]
+Consequently the sum of the two horizontal neighbors of $T_a(t,x)$ equals $T_a(t-1,x)+T_a(t+1,x)$. These terms cancel the vertical neighbors in characteristic two wherever $y<b-1$. For $y>b$ all neighbors vanish. At $y=b$ only the row below contributes, giving $T_a(1,x)=S_a(x)$. At $y=b-1>0$ the missing row above leaves $T_a(0,x)=S_a(x)$. These are exactly the positive heights where $S_b(y)=1$.
+
+By uniqueness on the half-plane,
+\[
+  f(x,y)=F_{a,b}(x,y)+F_{b,a}(x,y)\quad(y\ge0).
+\]
+Evaluate at $0<i<j$ with $a<b$. The second term is zero. Indeed it is active only if $j<a$, when both $b+a-j-1$ and $b-a+j$ exceed $j$. If $j\ge b$ the first term vanishes too.
+
+\subh{Reading the two choices}
+Let $t=b-j>0$. We have
+\[
+ f(i,j)=E_{a+t-1}(i)+E_{a-t}(i)
+       =[a=i+1-t]+[a=t+i]+[a=t-i].
+\]
+The middle choice $t+i$ lies between $1$ and $b-1$ because $i<j$. The other two candidates sum to $1$, so exactly one is positive. It is $t-i$ if $i<t$ and $i+1-t$ otherwise. The differences from $t+i$ in the two cases are $2i$ and $2t-1$, both positive. Thus there is no cancellation between the two allowed values. Equation (4) gives Theorem~2.
+
+\subh{The total}
+A set in Theorem~2 determines $i,j$ from its even elements and $a,b$ from its missing odds. There are $\binom n3$ increasing triples $i,j,b$ and two choices for each. Combining (2)--(4) with $A_n(\od)=1$ proves
+\[
+ A_n\equiv 1+2\cdot 2\binom n3\equiv 1\pmod4.
+ \qquad\square
+\]
+
+\newpage
+\hd{5\quad Verification and references}
+
+\subh{Formal proof}
+The accompanying \href{https://github.com/Yanze6767/math-research/tree/main/formal/MathResearch/Skolem}{Lean sources} start with words of length $2n$. Each used letter must occur exactly twice at its own distance. The proof derives the number of distinct letters and establishes the bijection to the row assignments of Section~1. In the all-odd case it proves uniqueness by observing that, for fixed distances, $\sum_r(p_r+q_r-(2n-1))^2$ is constant. Expand the squares using $(p+q)^2=2(p^2+q^2)-(q-p)^2$. The nested pairing makes the constant zero.
+
+The Lean theorem \texttt{MathResearch.Skolem.conjecture\_13} gives the congruence for every $n$. The declarations \texttt{residue} and \texttt{refined\_count} give the two refinements. The formal proof uses the determinant and monic basis results in [3].
+
+\subh{Independent enumeration}
+The program \href{https://github.com/Yanze6767/math-research/blob/main/skolem/audit.cpp}{\texttt{skolem/audit.cpp}} repeatedly pairs the first free position with each possible partner whose distance is unused. This generates every allowed pairing exactly once. It checks Theorem~2 for all candidate sets, including empty solution classes. Here “realized” means $A_n(D)>0$, and the last column counts sets with residue two.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $A_n$ & Candidate sets & Realized & Residue two\\ \midrule
+3 & 5 & 10 & 3 & 2\\
+4 & 29 & 35 & 11 & 8\\
+5 & 145 & 126 & 35 & 20\\
+6 & 957 & 462 & 114 & 40\\
+7 & 8\,397 & 1\,716 & 407 & 70\\
+8 & 85\,169 & 6\,435 & 1\,486 & 112\\
+9 & 944\,221 & 24\,310 & 5\,414 & 168\\
+10 & 11\,639\,417 & 92\,378 & 19\,923 & 240\\
+11 & 160\,699\,437 & 352\,716 & 74\,230 & 330\\ \bottomrule
+\end{tabular}
+\end{center}
+The two counts $A_n$ and “realized” agree with [1, Tables 2 and 4] through order 11. This congruence does not decide realizability when the residue is zero.
+
+\subh{Sources}
+Numbering follows the 2005 preprint. No claim of priority is made.
+
+{\small
+[1] G. Nordh, \emph{Perfect Skolem sets}, \href{https://arxiv.org/pdf/math/0506155v1\#page=8}{arXiv:math/0506155v1}, 8 June 2005, especially Conjecture~13, p.~8. \emph{Discrete Mathematics} 308 (2008), 1653--1664. \href{https://doi.org/10.1016/j.disc.2006.12.003}{DOI 10.1016/j.disc.2006.12.003}.
+
+[2] E. Friedman and contributors, \href{https://oeis.org/A060963}{OEIS A060963}, submitted 8 May 2001, revision 44. Pairings with distinct differences. Accessed 14 December 2026.
+
+[3] The mathlib Community, \emph{Mathlib} 4.24.0, \href{https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/LinearAlgebra/Vandermonde.lean}{\texttt{LinearAlgebra/Vandermonde.lean}}, by A. Baanen and P. Nelson.
+}
+\end{document}

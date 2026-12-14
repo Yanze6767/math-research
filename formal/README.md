@@ -1,6 +1,6 @@
 # Lean verification
 
-[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,14 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Perfect Skolem-type sequences
+
+[Nordh, Conjecture 13 (2005), p. 8](https://arxiv.org/pdf/math/0506155v1#page=8) · [Formal guide](../skolem/formal.md) · [Proof](../skolem/proof.pdf)
+
+[`MathResearch.Skolem.conjecture_13`](MathResearch/Skolem/Nordh.lean) proves that the number of perfect Skolem-type sequences of order $n$ is one modulo four for all $n$. The [definition](MathResearch/Skolem/Words.lean) requires each used letter to appear exactly twice at its own distance. [`bucket_eq`](MathResearch/Skolem/Bijection.lean) proves the bijection to row assignments for every ordering of the length set.
+
+The proof uses [paired Vandermonde columns](MathResearch/Skolem/Paired.lean), a [second determinant](MathResearch/Skolem/Odd.lean) and a [difference equation](MathResearch/Skolem/Wave.lean). The theorems `residue` and `refined_count` in [Nordh.lean](MathResearch/Skolem/Nordh.lean) give the complete rule by set and the exact number of sets with remainder two. Build just this proof with `lake build MathResearch.Skolem.Nordh` from `formal/`.
 
 ## Genus ranges of chord diagrams
 

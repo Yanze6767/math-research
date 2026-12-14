@@ -10,8 +10,18 @@ import MathResearch.Insertion.Fast
 import MathResearch.Insertion.Infinite
 import MathResearch.Minimum
 import MathResearch.Rigid.Positions
+import MathResearch.Skolem.Nordh
 
 /-! Print the axiom dependencies of each formalized result. -/
+#print axioms MathResearch.Skolem.order
+#print axioms MathResearch.Skolem.bucket_eq
+#print axioms MathResearch.Skolem.count_mod
+#print axioms MathResearch.Skolem.two_lengths
+#print axioms MathResearch.Skolem.odd_count
+#print axioms MathResearch.Skolem.residue
+#print axioms MathResearch.Skolem.refined_count
+#print axioms MathResearch.Skolem.conjecture_13
+#print axioms MathResearch.Skolem.four_k_plus_one
 #print axioms MathResearch.Chord.Disk.cohn_lempel
 #print axioms MathResearch.Chord.Disk.genus_eq
 #print axioms MathResearch.Chord.even_rank

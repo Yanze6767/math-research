@@ -2,9 +2,17 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The main notes address questions from 2013–14 about chord diagrams, genus frequencies and double occurrence words. They include a classification of two-value genus ranges, a criterion for equal frequencies, two tests for marked edges, the first failure of a minimum-length formula and an exact algorithm for the nesting index. Each argument can be read without running code.
+The main notes address questions from 2005 and 2013–14 about pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+
+## Perfect Skolem-type sequences modulo four
+
+[Read the argument](skolem/) · [6-page PDF](skolem/proof.pdf) · [Source](skolem/proof.tex) · [Lean proof](skolem/formal.md) · [Checks](skolem/checks.txt)
+
+[Gustav Nordh, Conjecture 13, p. 8 (2005)](https://arxiv.org/pdf/math/0506155v1#page=8) asks about pairings of $2n$ consecutive positions with all distances distinct. **For every $n$ the total is one modulo four.** The count is [OEIS A060963](https://oeis.org/A060963).
+
+There is a sharper result for individual distance sets. Exactly $2\binom n3$ sets have count two modulo four, and the all-odd set has a unique pairing. All other counts are divisible by four. The [proof](skolem/proof.pdf#page=2) combines reflection with two Vandermonde determinants. [Lean verifies the complete residue rule and total](formal/MathResearch/Skolem/Nordh.lean) starting from words. An independent check covers 478,193 candidate sets through order 11.
 
 ## Chord diagrams with exactly two genera
 
@@ -85,6 +93,7 @@ The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The 
 Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-skolem
 make check-chord-genus
 make check-balanced
 make check-edges
@@ -97,7 +106,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All twelve checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All thirteen checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

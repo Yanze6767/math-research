@@ -4,6 +4,16 @@
 
 Page numbers refer to printed pages of the cited versions. For theses the PDF viewer may count the front matter separately. This guide identifies the sources of definitions, claims, examples and methods. All manuscripts are AI-assisted drafts without independent peer review.
 
+## Perfect Skolem-type sequences
+
+- **Gustav Nordh**, [*Perfect Skolem sets*](https://arxiv.org/abs/math/0506155v1), 8 June 2005. Numbering here follows v1. The definition on p. 2 and the distinction between sets and multisets on pp. 6–7 determine the count. **[Conjecture 13, p. 8](https://arxiv.org/pdf/math/0506155v1#page=8)** follows Table 2 on p. 7. The reversal argument for oddness is Nordh's. Section 4.1 identifies the restricted fixed-point-free involutions and includes `411242`. The [journal version](https://doi.org/10.1016/j.disc.2006.12.003) appeared in *Discrete Mathematics* 308 (9), 1653–1664 (2008).
+- **Erich Friedman and contributors**, [OEIS A060963](https://oeis.org/A060963) (8 May 2001, revision 44, accessed 14 December 2026). The OEIS record gives the pairing interpretation, the five examples at order three and additional terms. The [direct enumeration](skolem/audit.cpp) is independent code. Its two reference arrays use Nordh's Tables 2 and 4, with the empty case added.
+- **The mathlib Community**, [*Mathlib* 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). The [Vandermonde module](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/LinearAlgebra/Vandermonde.lean), credited to Anne Baanen and Peter Nelson, supplies `Matrix.det_vandermonde` and `Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde`.
+
+The [manuscript](skolem/proof.pdf) uses reflection to compare the signed determinant and unsigned count modulo four. The second determinant, coefficient recurrence and two-choice rule give a residue for each set, including sets with no realization. The [formal guide](skolem/formal.md) maps the argument to Lean. The claim concerns Table 2. Table 3 concerns extremal sequences. The existence conjectures 8 and 10 ask different questions.
+
+**Literature check, 14 December 2026.** We searched arXiv, OpenAlex, Zenodo and the OEIS entry, including citation records for [Nordh's paper](https://openalex.org/W2017428135) and queries for “perfect Skolem-type sequences”, “A060963”, “distinct differences” and “Nordh” with “4k + 1”. The Skolem counts in [Assarpour, Bar-Noy and Liu, *Counting Skolem Sequences*, v4](https://arxiv.org/abs/1507.00315v4), and [Assarpour, *List, Sample, and Count*](https://academicworks.cuny.edu/gc_etds/2869/) concern the classical fixed-distance problem. We found no earlier resolution of Conjecture 13 in the records examined. Index coverage and terminology limit the search. No claim of priority is made.
+
 ## Genus ranges of chord diagrams
 
 **Jonathan Burns, Nataša Jonoska and Masahico Saito**, [*Genus Ranges of Chord Diagrams*](https://doi.org/10.1142/S0218216515500224), *Journal of Knot Theory and Its Ramifications* 24 (4), 1550022 (2015). See the [2014 preprint](https://arxiv.org/abs/1410.6148v1) and the [author manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC4607078/#S11).
