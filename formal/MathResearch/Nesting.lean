@@ -88,21 +88,14 @@ inductive Reduces : Finset (Fin n) → ℕ → Prop
 def HasIndex (k : ℕ) : Prop :=
   w.Reduces univ k ∧ ∀ j, w.Reduces univ j → k ≤ j
 
-/-- A final block can be isolated by single deletions. -/
-theorem finish {S U : Finset (Fin n)} (hu : w.Block U U) (hs : U ⊆ S) :
-    w.Reduces S (S.card - U.card + 1) := by
+/-- Isolate any restriction by single deletions and then reduce it. -/
+theorem pad {S U : Finset (Fin n)} {k : ℕ} (hu : w.Reduces U k) (hs : U ⊆ S) :
+    w.Reduces S (S.card - U.card + k) := by
   induction S using Finset.strongInductionOn with
   | _ S ih =>
     by_cases e : U = S
     · subst S
-      have r : w.Round U U := by
-        intro x
-        constructor
-        · exact fun hx => ⟨U, hu, hx⟩
-        · rintro ⟨V, hV, hx⟩
-          exact hV.2.1 hx
-      simpa using Reduces.round r (by simpa using (Reduces.empty (w := w)) :
-        w.Reduces (U \ U) 0)
+      simpa using hu
     · obtain ⟨x, hx, hn⟩ := Finset.exists_of_ssubset (show U ⊂ S from
         ⟨hs, fun h => e (Finset.Subset.antisymm hs h)⟩)
       have small : U ⊆ S.erase x := by
@@ -114,6 +107,23 @@ theorem finish {S U : Finset (Fin n)} (hu : w.Block U U) (hs : U ⊆ S) :
       have : 0 < S.card := card_pos.mpr ⟨x, hx⟩
       convert z using 1
       omega
+
+theorem Round.reduces {w : Word n} {U : Finset (Fin n)} (hr : w.Round U U) :
+    w.Reduces U 1 :=
+  Reduces.round hr (by simpa using (Reduces.empty (w := w)) : w.Reduces (U \ U) 0)
+
+theorem Block.round {w : Word n} {U : Finset (Fin n)} (hu : w.Block U U) :
+    w.Round U U := by
+  intro x
+  constructor
+  · exact fun hx => ⟨U, hu, hx⟩
+  · rintro ⟨V, hV, hx⟩
+    exact hV.2.1 hx
+
+/-- A final block can be isolated by single deletions. -/
+theorem finish {S U : Finset (Fin n)} (hu : w.Block U U) (hs : U ⊆ S) :
+    w.Reduces S (S.card - U.card + 1) :=
+  w.pad hu.round.reduces hs
 
 end Word
 

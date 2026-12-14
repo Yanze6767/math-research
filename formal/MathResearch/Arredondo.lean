@@ -16,10 +16,10 @@ open Finset SubsetCheck
 set_option maxHeartbeats 10000000
 
 /-- No schedule of any length uses seven letters in rounds. -/
-theorem no_seven : covers inducedPath 6 alphabet [] = true := by decide +kernel
+theorem no_seven : covers (inducedPath witness) 6 alphabet [] = true := by decide +kernel
 
 /-- No single round can include five letters. -/
-theorem no_five : covers incompatible 4 alphabet [] = true := by decide +kernel
+theorem no_five : covers (incompatible witness) 4 alphabet [] = true := by decide +kernel
 
 /-- A schedule with at most two rounds cannot include six letters. -/
 theorem no_six : covers twoRounds 5 alphabet [] = true := by decide +kernel

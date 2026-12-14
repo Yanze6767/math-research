@@ -22,6 +22,10 @@ The draft derives a cyclic ordering of endpoints, constructs a genus-one attachm
 - **Ryan Arredondo**, [*Reductions on Double Occurrence Words*](https://arxiv.org/abs/1311.3543v1) (2013), Definition 6, Theorem 1 and §4.3. The [last paragraph of p. 13](https://arxiv.org/pdf/1311.3543v1#page=13) has a minus sign. We use the plus sign explicitly stated in the 2014 thesis. [Page 14](https://arxiv.org/pdf/1311.3543v1#page=14) asks the separate bounded-multiplicity question about words with the same circle graph and nesting index.
 - **Lukas Nabergall**, [*Patterns in Words Related to DNA Rearrangements*](https://digitalcommons.usf.edu/etd/6912/), University of South Florida, MA thesis (2017). See Definitions 3.4.1–3.4.4, pp. 43–44, and the first open question on p. 55 for the later statement.
 
+The cut argument in §4 uses the monotone subsequence theorem of P. Erdős and G. Szekeres, [*A combinatorial problem in geometry*](https://www.numdam.org/item/CM_1935__2__463_0/), *Compositio Mathematica* 2 (1935), 463–470, especially pp. 467–468. For a classical proof by ranks see A. Seidenberg, [*A Simple Proof of a Theorem of Erdös and Szekeres*](https://doi.org/10.1112/jlms/s1-34.3.352), *Journal of the London Mathematical Society* 34 (1959), 352. The draft includes the rank argument for intervals meeting a cut.
+
+The [Lean proof](formal/MathResearch/Minimum.lean) verifies the first failure, including all exact minimum sizes for indices 1 through 17. Its formalization of the two deletion rules is documented [here](formal/).
+
 The 20-letter witness in [witnesses.txt](nesting/witnesses.txt) came from a satisfiability search. The proof checks its nesting index and shows why no smaller positive index violates the proposed formula. The separate construction on edgeless graphs concerns the question on p. 14.
 
 ### Literature check for the two older problems

@@ -12,6 +12,23 @@ namespace MathResearch.Nesting
 
 open Finset
 
+/-- Two crossing pairs with an intervening letter can force three
+distinct times. This also applies to Arredondo's size-eleven example. -/
+theorem force_three {n b : ℕ} {w : Word n} {X : Finset (Fin n)} {t : Fin n → ℕ}
+    {m c r s u : Fin n} (h : w.Schedule X b t) (mX : m ∈ X) (cX : c ∈ X)
+    (hr : r ∈ X) (hs : s ∈ X) (ht : u ∈ X) (mc : w.Cross m c)
+    (mcr : w.Conflict m c r) (st : w.Cross s u) (rst : w.Conflict r s u) : 3 ≤ b := by
+  have lt₁ : t m < t r := by
+    refine lt_of_le_of_ne (h.order m mX r hr mcr.2.1) ?_
+    intro eq
+    exact h.conflict mX cX hr (h.cross_time mX cX mc) eq mcr
+  have lt₂ : t r < t s := by
+    refine lt_of_le_of_ne (h.order r hr s hs rst.1) ?_
+    intro eq
+    exact h.conflict hr hs ht eq (eq.trans (h.cross_time hs ht st)) rst
+  have := h.bound s hs
+  omega
+
 def layered (L : List (Fin 20)) : Bool :=
   decide (17 ∈ L ∧ 18 ∈ L ∧ 19 ∈ L ∧ (2 ∈ L ∨ 3 ∈ L) ∧ (12 ∈ L ∨ 13 ∈ L))
 
@@ -31,18 +48,9 @@ theorem needs_three {X : Finset (Fin 20)} {b : ℕ} {t : Fin 20 → ℕ}
   obtain ⟨mc, mcr⟩ := casesMC m c mi ci
   have st : witness.Cross 18 19 := by decide +kernel
   have rst : witness.Conflict 17 18 19 := by decide +kernel
-  have lt₁ : t m < t 17 := by
-    refine lt_of_le_of_ne (h.order m mX 17 hr mcr.2.1) ?_
-    intro eq
-    exact h.conflict mX cX hr (h.cross_time mX cX mc) eq mcr
-  have lt₂ : t 17 < t 18 := by
-    refine lt_of_le_of_ne (h.order 17 hr 18 hs rst.1) ?_
-    intro eq
-    exact h.conflict hr hs ht eq (eq.trans (h.cross_time hs ht st)) rst
-  have := h.bound 18 hs
-  omega
+  exact force_three h mX cX hr hs ht mc mcr st rst
 
-def twoRounds (L : List (Fin 20)) : Bool := inducedPath L || layered L
+def twoRounds (L : List (Fin 20)) : Bool := inducedPath witness L || layered L
 
 theorem two_safe {X : Finset (Fin 20)} {b : ℕ} {t : Fin 20 → ℕ}
     (h : witness.Schedule X b t) (hb : b ≤ 2) (L : List (Fin 20))

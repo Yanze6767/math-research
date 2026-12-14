@@ -44,17 +44,17 @@ def alphabet : List (Fin 20) :=
 
 theorem complete : ∀ x, x ∈ alphabet := by decide +kernel
 
-def inducedPath := triple (fun x y z => decide (witness.Path x y z))
-def incompatible := triple (fun x y z => decide (witness.Conflict x y z))
+variable {n b : ℕ} {w : Word n} {X : Finset (Fin n)} {t : Fin n → ℕ}
 
-variable {X : Finset (Fin 20)} {b : ℕ} {t : Fin 20 → ℕ}
+def inducedPath (v : Word n) := triple (fun x y z => decide (v.Path x y z))
+def incompatible (v : Word n) := triple (fun x y z => decide (v.Conflict x y z))
 
-theorem path_safe (h : witness.Schedule X b t) (L : List (Fin 20))
-    (hm : ∀ x ∈ L, x ∈ X) : inducedPath L = false :=
+theorem path_safe (h : w.Schedule X b t) (L : List (Fin n))
+    (hm : ∀ x ∈ L, x ∈ X) : inducedPath w L = false :=
   triple_safe (fun _ xX _ yX _ zX => decide_eq_false (h.no_path xX yX zX)) L hm
 
-theorem incompatible_safe (h : witness.Schedule X b t) (hb : b ≤ 1)
-    (L : List (Fin 20)) (hm : ∀ x ∈ L, x ∈ X) : incompatible L = false := by
+theorem incompatible_safe (h : w.Schedule X b t) (hb : b ≤ 1)
+    (L : List (Fin n)) (hm : ∀ x ∈ L, x ∈ X) : incompatible w L = false := by
   apply triple_safe (X := X) _ L hm
   intro x hx y hy z hz
   have l := h.bound x hx

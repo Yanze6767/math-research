@@ -18,7 +18,7 @@ This gives the two possible ranges $\{0,1\}$ and $\{1,2\}$. The proof classifies
 
 ## The shortest word of nesting index 17
 
-[Read the argument](nesting/) · [9-page PDF](nesting/proof.pdf) · [Source](nesting/proof.tex) · [Lean refutation](formal/MathResearch/Arredondo.lean) · [Checks](nesting/checks.txt)
+[Read the argument](nesting/) · [9-page PDF](nesting/proof.pdf) · [Source](nesting/proof.tex) · [Lean proof](formal/MathResearch/Minimum.lean) · [Checks](nesting/checks.txt)
 
 [Arredondo, Conjecture 1, p. 42](https://digitalcommons.usf.edu/etd/4979/) predicts that a double occurrence word of nesting index $k$ has minimum length $2(k+\lfloor\sqrt{k-1}\rfloor)$. The first failure is $k=17$. The exact minimum length is **40**, against a prediction of 42.
 
@@ -26,7 +26,7 @@ This gives the two possible ranges $\{0,1\}$ and $\{1,2\}$. The proof classifies
 ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM
 ```
 
-A reduction in 17 steps is easy to exhibit. The proof that 16 steps cannot suffice uses the crossing graph to limit the letters that can disappear in simultaneous rounds. The paper also proves the formula for every smaller positive index. Lean verifies the exact index of this witness and refutes the conjecture. A separate direct audit checks all $2^{20}$ restrictions of this word.
+A reduction in 17 steps is easy to exhibit. The proof that 16 steps cannot suffice uses the crossing graph to limit the letters that can disappear in simultaneous rounds. The [Lean theorem `first_failure`](formal/MathResearch/Minimum.lean) verifies the formula for every smaller positive index, the exact minimum at 17 and the failure of the prediction there. A separate direct audit checks all $2^{20}$ restrictions of this word.
 
 ## A binomial gcd counterexample
 

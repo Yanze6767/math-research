@@ -1,6 +1,6 @@
 # Lean verification
 
-[Arredondo's Conjecture 1](MathResearch/Arredondo.lean) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -27,8 +27,14 @@ In `MathResearch.Nesting`, a word of size $n$ is represented by distinct pairs o
 | [Witness.lean](MathResearch/Witness.lean) | Checks the endpoint data and a 17-step reduction, then certifies the two triple tests |
 | [ThreeRounds.lean](MathResearch/ThreeRounds.lean) | Proves that the surviving six-letter sets need at least three rounds by exhibiting two strict time inequalities |
 | [Arredondo.lean](MathResearch/Arredondo.lean) | Executes three finite checks with `decide +kernel` and proves `index_seventeen` and `refutation` |
+| [Packing.lean](MathResearch/Packing.lean), [Layers.lean](MathResearch/Layers.lean), [Cut.lean](MathResearch/Cut.lean) | Lower bounds on size for arbitrary words, via a cut at the penultimate first occurrence and a monotone subsequence argument |
+| [Restrictions.lean](MathResearch/Restrictions.lean) | Compresses positions, transports both reduction rules and proves that restricting a word cannot increase the number of steps saved |
+| [EarlierWords.lean](MathResearch/EarlierWords.lean) | Checks the two smaller examples from Arredondo, pp. 42–43 |
+| [Minimum.lean](MathResearch/Minimum.lean) | Combines the three witnesses and the universal lower bounds to prove `first_failure` |
 
-The three checks bound the number of letters deleted in rounds by 4 for one round, 5 for two rounds and 6 without a round limit. If $b$ rounds remove $s$ letters, the total cost is $20-s+b$. Thus 16 steps are impossible. A 40-character word of index 17 contradicts the conjectured minimum of 42 characters. The stronger statements about exact minimum length and the smaller indices are proved separately in the manuscript.
+The three checks bound the number of letters deleted in rounds by 4 for one round, 5 for two rounds and 6 without a round limit. If $b$ rounds remove $s$ letters, the total cost is $20-s+b$. Thus 16 steps are impossible. A 40-character word of index 17 contradicts the conjectured minimum of 42 characters.
+
+**The complete minimum table through 17 is formalized.** The declaration `minimum_seventeen` proves that 20 distinct letters are necessary and sufficient. The joint theorem `first_failure` proves the conjectured formula for $1\le k<17$, the exact minimum at 17 and failure of the prediction there. The separate multiplicity question in the manuscript is outside that theorem.
 
 ## Chung's central gcd conjecture
 

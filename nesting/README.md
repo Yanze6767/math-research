@@ -1,6 +1,6 @@
 # The first failure of Arredondo's shortest-word conjecture
 
-[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Lean refutation](../formal/MathResearch/Arredondo.lean) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md)
+[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Minimum.lean) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md)
 
 **Result.** The minimum length for nesting index 17 is **40**, two characters below the prediction. The conjectured minimum holds at every smaller positive index. This is an AI-assisted draft awaiting independent review.
 
@@ -42,9 +42,11 @@ Write $m(k)$ for the minimum number of **distinct letters**, half the length. Th
 
 The note also answers the separate bounded-multiplicity question on p. 14 of the 2013 preprint. Concatenating returns according to compositions of $n$ gives $2^{n-1}$ distinct normalized words with the same edgeless circle graph and index one.
 
+To see the lower bounds, suppose at most $d$ letters can be retained for a final round, with $d=2$ or $3$. Cut at the penultimate first occurrence of a letter. At most $d-2$ intervals can end before that point, since any $d-1$ of them would combine with the last two starters in one round. Apart from the last starter, all remaining intervals meet the cut. By the [Erdős–Szekeres theorem](https://www.numdam.org/item/CM_1935__2__463_0/) there are at most $d^2$ such intervals. This gives $n\le d^2+d-1$. The [paper, p. 6](proof.pdf#page=6) gives the full proof by ranks.
+
 ## Reproduction
 
-The [Lean project](../formal/) checks the exact index of the 40-character witness and formally refutes Conjecture 1. Run `make lean` to build the proofs and display their axiom dependencies.
+The [Lean project](../formal/) verifies the exact index of the 40-character witness, proves a matching lower bound on the size of every word with index 17, and verifies the conjectured minimum for every smaller positive index. The combined statement is [`MathResearch.Nesting.first_failure`](../formal/MathResearch/Minimum.lean). Run `make lean` to build the proofs and display their axiom dependencies.
 
 Run `make check-nesting` at the repository root with Python 3.8+ and a C++17 compiler.
 
