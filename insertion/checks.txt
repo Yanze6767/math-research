@@ -1,0 +1,13 @@
+n   words   insertion pairs   preserving   stable words   index histogram
+0   1   1   0   0   1
+1   1   6   6   1   1
+2   3   45   21   0   3,0
+3   15   420   252   0   7,8,0
+4   105   4725   2210   5   17,78,10,0
+5   945   62370   28920   1   41,424,479,1,0
+6   10395   945945   421372   0   99,1915,6248,2133,0,0
+7   135135   16216200   6768632   13   239,7914,50247,69879,6856,0,0
+Direct recurrence: 146600 base words, 17229712 insertions.
+Recomputed 66 extensions of ABCDBEDAEC, all with index 4.
+Recomputed 276 extensions of ABCDEFGHICJFBKIEAJHDKG, all with index 9.
+Recomputed 861 extensions of ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM, all with index 17.

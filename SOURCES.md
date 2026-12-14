@@ -38,9 +38,17 @@ The [Lean proof](formal/MathResearch/Minimum.lean) verifies the first failure, i
 
 The 20-letter witness in [witnesses.txt](nesting/witnesses.txt) came from a satisfiability search. The proof checks its nesting index and shows why no smaller positive index violates the proposed formula. The separate construction on edgeless graphs concerns the question on p. 14.
 
+## The nesting index under insertion
+
+- **Ryan Arredondo**, [*Reductions on Double Occurrence Words*](https://arxiv.org/abs/1311.3543v1), 13 November 2013. Definitions 4–9 give the reduction rules. The [question on p. 7](https://arxiv.org/pdf/1311.3543v1#page=7) asks for a more efficient algorithm after a greedy approach fails. Lemma 2 gives the upper bound of one on an increase.
+- **Ryan C. Arredondo**, [*Properties of Graphs Used to Model DNA Recombination*](https://digitalcommons.usf.edu/etd/4979/), University of South Florida, MA thesis (2014). See **Question 1, pp. 42–43**, for the characterization problem, the examples of orders 1, 5 and 11 and the claim about adjacent pairs. Definitions 3.4–3.9, Corollary 3.1 and Lemmas 3.2–3.3 appear on pp. 11–15. The algorithm question recurs on p. 15. The [independent enumeration](insertion/checks.txt) checks the positive-size histograms through order seven against Table 1 on p. 16.
+- The proof of existence for each prescribed saving uses [Erdős and Szekeres (1935), pp. 467–468](https://www.numdam.org/item/CM_1935__2__463_0/) with the [rank proof of Seidenberg (1959)](https://doi.org/10.1112/jlms/s1-34.3.352), cited above. The order-20 example uses the [witness and index proof](nesting/) from the companion note.
+
+The [manuscript](insertion/proof.pdf) proves the converse to the necessary timing tests, the characterization by coverage, the adjacent-pair correction, the existence theorem and the algorithms. The [Lean guide](insertion/formal.md) distinguishes the formalized scalar recurrence from the reverse pass for all insertions. Both problems here use **contiguous** repeat and return factors. The [gapped pattern index](double-words/) uses different operations.
+
 ## Literature check for the 2014 problems
 
-On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index”, “double occurrence words”, “genus spectrum” and “assembly graphs”. The search located the planar obstruction above. We did not locate an earlier proof of the positive equal-frequency construction, of the two-value chord classification or of the failure of the minimum-length formula in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
+On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index”, “double occurrence words”, “genus spectrum” and “assembly graphs”. The search located the planar obstruction above. We did not locate an earlier proof of the positive equal-frequency construction, of the two-value chord classification, of the failure of the minimum-length formula, of the polynomial nesting-index algorithm or of the insertion characterization in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
 
 ## Exact distance for gapped pattern moves
 

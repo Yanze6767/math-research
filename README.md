@@ -2,7 +2,7 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The three main notes address conjectures stated in 2014. They classify two-value genus ranges on chord diagrams, determine when two genera occur equally often on rigid graphs and identify the first failure of a minimum-length formula. Each argument can be read without running code.
+The main notes address questions from 2013–14 about chord diagrams, genus frequencies and double occurrence words. They include a classification of two-value genus ranges, a criterion for equal frequencies, the first failure of a minimum-length formula and an exact algorithm for the nesting index. Each argument can be read without running code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
 
@@ -33,6 +33,14 @@ ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM
 ```
 
 A reduction in 17 steps is easy to exhibit. The proof that 16 steps cannot suffice uses the crossing graph to limit the letters that can disappear in simultaneous rounds. The [Lean theorem `first_failure`](formal/MathResearch/Minimum.lean) verifies the formula for every smaller positive index, the exact minimum at 17 and the failure of the prediction there. A separate direct audit checks all $2^{20}$ restrictions of this word.
+
+## The nesting index under insertion
+
+[Read the argument](insertion/) · [9-page PDF](insertion/proof.pdf) · [Source](insertion/proof.tex) · [Lean proof](insertion/formal.md) · [Run the algorithm](insertion/#try-the-example)
+
+Arredondo [asked in 2013](https://arxiv.org/pdf/1311.3543v1#page=7) for a faster way to compute the nesting index. **The exact index takes $O(n^4)$ time and $O(n^2)$ space on $n$ letters.** A [verified Lean implementation](formal/MathResearch/Insertion/Fast.lean) evaluates the interval recurrence.
+
+[Question 1 of the 2014 thesis, pp. 42–43](https://digitalcommons.usf.edu/etd/4979/), asks when every insertion of a fresh pair preserves the index. The [criterion](formal/MathResearch/Insertion/Stability.lean) checks whether an optimal assignment of the original letters to rounds can accommodate the new pair. A reverse pass determines all preserving gaps in $O(n^5)$ time. Inserting X twice in AABB to form AXABXB raises the index from 1 to 2, correcting the adjacent-pair example on p. 43.
 
 ## Exact distance for gapped repeats
 
@@ -72,13 +80,15 @@ Run these commands from the repository root. Each target can run independently.
 make check-chord-genus
 make check-balanced
 make check-nesting
+make check-insertion
 make check-distance
 make check
 make pdf
 make lean
+make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The ten checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All eleven checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

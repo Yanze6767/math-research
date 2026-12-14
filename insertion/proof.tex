@@ -1,0 +1,315 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\paper{Combinatorics on words\quad / \quad Nesting index}{The nesting index under insertion}
+\newcommand{\NI}{\operatorname{NI}}
+\newcommand{\sg}{\operatorname{sav}}
+\newcommand{\seq}[1]{\texttt{#1}}
+\newcommand{\fresh}{\star}
+\newcommand{\arr}{\longrightarrow}
+\newcommand{\gaps}{(p,q)}
+\newcommand{\wadd}{w^{p,q}}
+\newcommand{\low}{F_h}
+\newcommand{\topF}{F_{h+1}}
+\newcommand{\ret}{H_h}
+\newcommand{\chain}{A_h}
+\newcommand{\boxend}{\hfill$\square$}
+\begin{document}
+\titleblock{The nesting index under insertion}{A polynomial algorithm and a characterization for Arredondo's Question 1}
+
+A \emph{double occurrence word} has two copies of each of its $n$ letters. In one step we can erase both copies of a single letter, or perform a \emph{round}. A round erases \emph{all} maximal contiguous factors of the form $UU$ (repeat) or $UU^R$ (return), simultaneously. Here $U$ is nonempty with distinct letters and $R$ reverses its order. The least number of steps to reach the empty word is the \emph{nesting index} $\NI(w)$ [1, Definitions 4--9].
+
+Arredondo asked for a more efficient algorithm than near-exhaustive search in 2013 [1, p.~7]. His 2014 thesis asks which words admit no insertion of a new letter twice that increases the index [2, Question 1]. We call such a word \emph{stable}. Order is linear throughout. The two copies may go into the same gap.
+
+\subh{Results}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item The index is computable in $O(n^4)$ time and $O(n^2)$ space. Each table entry maximizes the number of letters retained for a fixed budget of rounds.
+\item A word is stable exactly when its optimal assignments of letters to rounds cover every gap pair by the local test on p.~3. A reverse traversal of the tables determines \emph{all} preserving pairs in $O(n^5)$ time and $O(n^3)$ space.
+\item For each integer $s\ge0$ some stable word has $n-\NI(w)=s$. The examples of orders 1, 5 and 11 in [2, p.~42] motivate this existence result.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=0.78cm, every node/.style={font=\sffamily\small,text=ink}]
+\foreach \x/\t in {0/A,1/A,2/B,3/B,8/A,10/A,11/B,13/B} \node at (\x,0) {\texttt{\t}};
+\foreach \x in {9,12} \node[text=sea] at (\x,0) {\textbf{X}};
+\foreach \x in {0,2} \draw[ink,line width=1pt] (\x,.31) arc[start angle=180,end angle=0,radius=.5];
+\foreach \x in {8,11} \draw[ink,line width=1pt] (\x,.31) arc[start angle=180,end angle=0,radius=1];
+\draw[sea,line width=1.35pt] (9,.31) arc[start angle=180,end angle=0,radius=1.5];
+\draw[->,sea,line width=.7pt] (4.1,.32) -- (6.87,.32);
+\node[text=sea] at (5.49,.84) {gaps 1 and 3};
+\node at (1.5,-.65) {index 1};
+\node at (10.5,-.65) {index 2};
+\end{tikzpicture}
+\end{center}
+\subh{A correction}
+The adjacent-pair family $1122\cdots nn$ is also suggested in [2, p.~43]. The picture gives a counterexample for $n=2$. The new chord crosses two disjoint chords, so the three cannot disappear together in one round. This obstruction works for every $n\ge2$.
+
+\subh{How many insertions work?}
+For \seq{AABB} only 11 of the 15 possible gap pairs preserve the index. The other four surround a segment meeting both old letters. For example, inserting the two copies of \seq{X} at the very ends gives \seq{XAABBX}. The new chord now contains the two disjoint chords. These three letters still cannot disappear in one round. On p.~3 we count the preserving pairs for all $n$.
+
+\newpage
+\hd{A local criterion for a complete reduction}
+
+Write $l_x<r_x$ for the positions of letter $x$, starting at 0. Write $x\to y$ if an endpoint of $y$ lies strictly between the endpoints of $x$. Mutual arrows mean crossing. A single arrow means strict containment, from the outside in. No arrows mean disjoint intervals. These relations persist when other letters are erased.
+
+Choose a subset $X$ of the letters, a number $b\ge0$ and a map $t:X\to\{0,\ldots,b-1\}$. We count down, with $b-1$ first and 0 last. Call this a \emph{timing} if it passes both tests.
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item For $x,y\in X$, if $x\to y$ then $t_x\le t_y$.
+\item If distinct $x,y,z\in X$ have the same time and $x\to y,\ x\to z$, then either all three cross in pairs, or $x$ contains both $y,z$ and one of $y,z$ contains the other.
+\end{enumerate}
+
+\subh{Theorem 1}
+The saving in steps over deleting letters one at a time is
+\[
+       \sg(w):=n-\NI(w)
+         =\max_{\text{timings with }0\le b\le n}(|X|-b). \tag{1}
+\]
+An empty choice with $b=0$ is allowed. Call a maximizing timing \emph{optimal}.
+
+\subh{Proof}
+Record the letters removed by rounds in a shortest reduction and the times of those rounds, ignoring single deletions. A letter hit by $x$ cannot survive the round removing $x$ since its endpoint is inside a contiguous block. If removed at the same time, it belongs to the same block. The maximal blocks are disjoint [2, Corollary 3.1]. Within a repeat all pairs cross, and within a return all pairs nest. This proves both tests. There are $n-|X|$ single deletions and $b$ rounds, all productive.
+
+Conversely, delete the letters outside $X$ first. At the largest remaining time take any $x$ of that time. Let $B$ consist of $x$ and all live $y$ hit by $x$. All have that same time by test 1. If there are at least two such $y$, test 2 forces all to cross $x$ or all to lie inside $x$, and forces their mutual relations as well. Thus $B$ is pairwise crossing or totally nested, also for $|B|\le2$.
+
+No live letter outside $B$ has an endpoint inside a member of $B$. For a member inside $x$ this follows by containment. For a member $y$ crossing $x$, any other letter hit by $y$ has the same time, and test 2 at $y$ forces it to cross $x$. Since the intervals in $B$ overlap, their union is an interval. Its live endpoints therefore form a contiguous repeat or return, by sorting left endpoints.
+
+Every such block lies in a maximal one. A genuine round thus removes all letters due now and possibly others. The tests restrict to survivors, so iterating takes at most $b$ rounds. This proves (1) in both directions.\boxend
+
+\newpage
+\hd{Which gap pairs preserve the index?}
+
+Number each gap by the number of positions preceding it. For $0\le p\le q\le 2n$ let $\wadd$ insert a fresh letter $\fresh$ at gaps $p,q$ of $w$. Its arrows to old letters are determined by
+\[
+\begin{aligned}
+ x\to\fresh &\quad\Longleftrightarrow\quad p\in(l_x,r_x]\ \text{or}\ q\in(l_x,r_x],\\
+ \fresh\to x &\quad\Longleftrightarrow\quad l_x\in[p,q)\ \text{or}\ r_x\in[p,q).
+\end{aligned} \tag{2}
+\]
+For an optimal timing of $w$, intersect the integer range $0\le c<b$ with
+\[
+      t_x\le c\quad(x\in X,\ x\to\fresh),\qquad
+      c\le t_x\quad(x\in X,\ \fresh\to x).
+\]
+Strike out a remaining $c$ if two letters of $X$ at time $c$, together with $\fresh$, violate test 2 at \emph{any} of the three possible centers. We call $\gaps$ \emph{covered} if at least one optimal timing leaves at least one $c$. Different gap pairs may use different optimal timings.
+
+\subh{Theorem 2 (Question 1)}
+The words sought in [2, pp.~42--43] are precisely those for which \emph{every} gap pair is covered. More specifically,
+\[
+     \NI(\wadd)-\NI(w)=
+     \begin{cases}0&\text{if $\gaps$ is covered},\\
+                   1&\text{otherwise}.\end{cases} \tag{3}
+\]
+\subh{Proof}
+Deleting $\fresh$ first gives the upper bound one [2, Lemma 3.3]. Restricting a timing to old letters preserves both tests and loses at most one retained letter. Hence the saving can grow by at most one, so the index cannot drop. This argument also allows idle levels since a timing with $b>n$ has negative score on $w$.
+
+If the index stays fixed, the saving increases by one. Every optimal timing of the extension must then retain $\fresh$, and erasing it must leave an optimal timing of $w$. Its former time passes (2) and the triple test. Conversely any time passing those tests extends an optimum and increases the saving by one.\boxend
+
+\subh{Index one}
+Only the one-letter word is stable at index one. Indeed, every two-letter word disappears in one round [2, Lemma 3.2]. Conversely, a covered pair at index one requires $b\ge1$, hence $b=1$ and $X$ full. Pick any two old letters $x,y$. If $x\to y$, insert at $(l_x,l_x+1)$. Now $\fresh$ crosses $x$ and misses both endpoints of $y$, violating test 2 at $x$. The case $y\to x$ is symmetric. If disjoint, surround a segment meeting both letters. Test 2 fails at $\fresh$.
+
+In particular, for $1122\cdots nn$ with $n\ge1$, a gap pair works exactly when $[p,q)$ sees at most one distinct old letter. Otherwise $\fresh$ hits two disjoint chords. Conversely, each old letter has at most one outgoing arrow, to $\fresh$, and $\fresh$ hits at most one old letter, so test 2 is vacuous. There are $2n+1$ empty segments and three nonempty ones per pair, giving $5n+1$ preserving pairs.
+
+\newpage
+\hd{The last round separates the earlier ones}
+
+For positions in $[a,b)$ let $F_h(a,b)$ be the largest $|X|$ over timings with $h$ available levels and both endpoints of each selected letter in $[a,b)$. Unselected endpoints may occur anywhere. Then $F_0(a,b)=0$, and (1) gives
+\[
+   \NI(w)=n-\max_{0\le h\le n}\big(F_h(0,2n)-h\big). \tag{4}
+\]
+
+\subh{Separation lemma}
+Consider $h+1$ available levels. Call time 0 the \emph{last} level and the other $h$ levels \emph{earlier}. The last-level subword is a concatenation of repeats and returns. Each earlier letter lies in a single gap between consecutive last-level positions, allowing the two exterior gaps. Conversely, any such last-level subword and independent $h$-level timings in the gaps give a valid timing together.
+
+\subh{Proof}
+Restrict to time 0. The proof of Theorem 1 gives a one-round reduction if this subword is nonempty. Its maximal blocks give the claimed concatenation. An earlier letter enclosing a last-level endpoint would violate test 1. Thus earlier letters lie in the stated gaps, where we subtract one from each time. Conversely shift all gap times up by one. Different gaps are disjoint, and all arrows between levels of the two kinds point from last to earlier. Test 2 concerns only a single level. This proves both assertions, including the case of an empty last level.\boxend
+
+\subh{One return}
+Write $\ret(a,b)$ for the same maximum as $\topF(a,b)$ when the last level is empty or a \emph{single} return. Put
+\[
+ N_x(a,b)=\low(a,l_x)+1+\ret(l_x+1,r_x)+\low(r_x+1,b).
+\]
+The recurrence is
+\[
+ \ret(a,b)=\max\big(\{\low(a,b)\}\cup
+     \{N_x(a,b):a\le l_x<r_x<b\}\big). \tag{5}
+\]
+A nonempty return has a unique outermost letter $x$. Its interior may itself have a return at the last level. Its two exterior regions use earlier levels only. The separation lemma proves (5) in both directions. The table fills in order of increasing interval width.
+
+\subh{Why one more table is useful}
+A repeat has two halves in the same order. Adding the last letter of each half alters the middle gap, so we defer scoring that gap. The next table records exactly the score that will survive such an extension.
+
+\newpage
+\hd{Scoring repeats and arbitrary intervals}
+
+A nonempty last-level repeat with letters $x_1,\dots,x_k$ has
+\[
+ l_{x_1}<\cdots<l_{x_k}<r_{x_1}<\cdots<r_{x_k}.
+\]
+Let $\chain(x,z)$ maximize $k$ plus the earlier scores of all the gaps \emph{within} the two halves when $x_1=x,\ x_k=z$. The center and the two exterior regions have yet to be scored. Set impossible entries to zero, and $\chain(x,x)=1$. For $x\ne z$ take the maximum, or zero if empty, of
+\[
+  \chain(x,y)+1+\low(l_y+1,l_z)+\low(r_y+1,r_z) \tag{6}
+\]
+over $\chain(x,y)>0,\ l_y<l_z<r_x,\ r_y<r_z$.
+
+Indeed, deleting the last letter of both halves leaves a valid prefix ending in $y$. Conversely the inequalities place the two new endpoints correctly for \emph{any} such prefix, and the two new gaps are independent. The order of increasing $l_z$ suffices.
+
+\begin{center}
+\begin{tikzpicture}[x=0.86cm,y=0.64cm,every node/.style={font=\sffamily\small,text=ink}]
+\foreach \i/\v in {0/x,2/y,4/z,8/x,10/y,12/z} {
+  \fill[ink] (\i,0) circle (1.7pt);
+  \node at (\i,.62) {$\v$};
+}
+\foreach \i in {0,8} \draw[ink,semithick] (\i+.12,0)--(\i+1.88,0);
+\foreach \i in {2,10} \draw[sea,very thick] (\i+.12,0)--(\i+1.88,0);
+\draw[sea,densely dashed,thick] (4.12,0)--(7.88,0);
+\foreach \i in {3,11} \node[text=sea] at (\i,-.65) {new gap};
+\node at (6,-.65) {center deferred};
+\end{tikzpicture}
+\end{center}
+
+\subh{Arbitrary last level}
+Take $\topF(a,b)$ to be the maximum of all applicable entries below, with $\topF(a,a)=0$.
+\[
+\begin{array}{ll}
+ \ret(a,b), &\\
+ \topF(a,c)+\topF(c,b), & a<c<b,\\
+ \chain(x,y)+\low(l_y+1,r_x),&
+ a=l_x,\ b=r_y+1,\ \chain(x,y)>0.
+\end{array}\tag{7}
+\]
+Each entry is attainable by the separation lemma and disjoint concatenation. For the reverse inequality, an empty last level is allowed in (5). Otherwise cut just before the first last-level block or just after it, if either cut is internal. No retained pair straddles such a cut. If neither cut is internal the block spans the interval. It is a return or a repeat with the indicated center, proving (7).
+
+\subh{Theorem 3}
+Equation (4) can be computed in $O(n^4)$ time and $O(n^2)$ space. With an array of mates, each layer has $O(n^2)$ entries, each scanning $O(n)$ choices in (5)--(7). The outer positions in the last line of (7) specify at most one pair $x,y$. Use increasing width in (7) and keep only the previous and current layers. There are at most $n$ layers. Once $F_h(0,2n)=n$, all larger $h$ give smaller savings. These bounds count operations on words of $O(\log(n+2))$ bits, with endpoints already paired.
+
+\newpage
+\hd{A reverse pass for all insertions}
+
+We now take the union of the sets of gap pairs contributed by individual optimal timings. This avoids a fresh index computation for each extension. Store the layers in (4)--(7).
+
+\subh{Active entries}
+Mark every $F_t(0,2n)$ giving the best saving in (4). At a marked entry, follow \emph{every} choice yielding its maximum, marking every child used by each choice. Ignore impossible repeat entries. For active $F_t(a,b)$ also mark $F_t(a,a)$ and $F_t(b,b)$, as adjoining empty factors on either side leaves its value unchanged. No self-transition is needed. Within layer $t=h+1$ visit $F_t$ in decreasing width, then $\ret$ in decreasing width and $\chain$ in decreasing final left endpoint. Continue with the previous layer.
+
+An active entry occurs in some optimum, with empty boundary factors allowed. Every maximizing realization of it can be used there. Indeed (5)--(7) use only the indicated intervals and, for a partial repeat, its prescribed ends. Independent replacement keeps the parent feasible with the same value. Induction from an optimal root proves both claims. Conversely, every choice used in an optimal decomposition must maximize its own entry, by replacement.
+
+\subh{Insertion rules}
+For each $t=h+1$ mark the following pairs as covered. They represent a fresh letter assigned to the last level of this subproblem. We score only old letters in the equalities.
+
+\textbf{1. Return, including a singleton.} For active $\ret(a,b)$ mark $a\le p\le q\le b$ if
+\[
+      \low(a,p)+\ret(p,q)+\low(q,b)=\ret(a,b). \tag{8}
+\]
+Use the fresh letter as an outer return around the middle entry.
+
+\textbf{2 and 3. First or last member of a repeat.} For $\chain(x,y)>0$ and $l_y+1\le c\le r_x$, put
+\[
+ D=\chain(x,y)+\low(l_y+1,c)+\low(c,r_x).
+\]
+For $p\le l_x$, mark $(p,c)$ if $F_t(p,r_y+1)$ is active and
+\[
+     F_t(p,r_y+1)=\low(p,l_x)+D. \tag{9}
+\]
+For $q\ge r_y+1$, mark $(c,q)$ if $F_t(l_x,q)$ is active and
+\[
+     F_t(l_x,q)=D+\low(r_y+1,q). \tag{10}
+\]
+In (9) the fresh letter starts both halves. In (10) it ends both halves. The split at $c$ allocates the original center to the two gaps separated by the new endpoint.
+
+\newpage
+\hd{Why the reverse pass is exact}
+
+\textbf{4. Interior of a repeat.} Record $(y,z)$ if some maximizing transition (6) from an active $\chain(x,z)$ uses predecessor $y$. For such a pair mark every $(p,q)$ satisfying
+\[
+ \begin{aligned}
+ p&\in S_h(l_y+1,l_z),\qquad q\in S_h(r_y+1,r_z),\\
+ S_h(a,b)&=\{c\in[a,b]:\low(a,c)+\low(c,b)=\low(a,b)\}.
+ \end{aligned}\tag{11}
+\]
+The fresh letter goes between $y$ and $z$ in both halves. These two gaps and the allowable split positions depend only on $y,z,h$.
+
+\subh{Theorem 4}
+The four rules mark exactly the preserving pairs, in $O(n^5)$ time and $O(n^3)$ space on the same model as Theorem 3.
+
+\subh{Proof of soundness}
+In (8)--(11) take maximizing old choices in the indicated subintervals, inserting the fresh endpoints at the indicated cuts. They form a return or a repeat of the required type with valid earlier pieces, by separation. The score increases by exactly one when we count the new letter. Replace the active entry in its optimal context. Even an insertion at a cut belongs wholly to the chosen child, leaving neighboring intervals unchanged. The number of levels stays fixed. Equations (1) and (3) give preservation.
+
+\subh{Proof of completeness}
+Fix an optimum on the extension with unchanged index. By Theorem 2 it retains the fresh letter and projects to an optimum on $w$ with the same budget. Decompose by last levels, using interval splits to isolate each last-level block from the preceding and following gaps or blocks. Until the fresh letter belongs to the current last level it lies in one earlier gap. Follow that gap down. After deleting its two new endpoints the same decompositions are available, including empty gaps. Every projected choice on this path is maximizing by replacement, so every entry reached is active.
+
+Now isolate the block containing the new letter. When it is a return, peel its old outer pairs by (5) up to the new pair. After projection the remaining return, possibly empty, together with its earlier exterior gaps is feasible in the active $\ret$ entry. Optimality forces (8). This also handles a block consisting solely of the new letter. Its projection can have width zero, precisely the boundary factors allowed above.
+
+For a repeat with other members, erasing an end member joins the two pieces of the old center. This gives an active interval with (9) or (10) tight. Erasing an interior member makes its two neighbors consecutive. The projected repeat realizes (7), and its prefix transition is active in (6). Each merged gap must be optimal, giving both splits in (11). This exhausts the possibilities.
+
+Per layer, scanning (8)--(10) costs $O(n^4)$. Record at most $n^2$ distinct pairs in (11) \emph{before} scanning their split positions, also $O(n^4)$. The remaining reverse transitions take $O(n^3)$. Storing all layers takes $O(n^3)$ space.\boxend
+
+\newpage
+\hd{Stable words of arbitrarily large order}
+
+\subh{Theorem 5}
+Each $s\ge0$ occurs as the saving of a stable word of order at least $s+1$.
+
+\subh{Proof}
+Suppose $\sg(w)\le s$. Every restriction to a set of letters that disappears in one round has at most $d=s+1$ letters, since deleting all other letters first would save the size of the set minus one.
+
+Among the remaining intervals take the least right endpoint $r$. Remove as a group all intervals starting before $r$, and iterate. The chosen pivot intervals ending at the successive $r$'s are pairwise disjoint. Restricted to them, the word is a string of adjacent pairs, so there are at most $d$ groups.
+
+Within a group every interval meets the cut just before $r$. Sort them by left endpoint. Increasing right endpoints give a repeat on restriction, decreasing ones a return. Each subsequence has length at most $d$ when monotone. By Erdős--Szekeres [3] each group has at most $d^2$ intervals. Indeed, label each interval by the lengths of the longest increasing and decreasing subsequences ending there. For any two intervals in order, one coordinate strictly increases [4]. Thus $n\le d^3$.
+
+Consequently a largest order with saving at most $s$ exists. It is at least $s+1$ by taking adjacent pairs. Pick any such word at that largest order. Every insertion must raise its saving past $s$, and by Theorem 2 the saving can rise by at most one. Thus its saving is $s$ and every insertion preserves its index.\boxend
+
+\subh{Three explicit examples}
+The first two words below are from [2, p.~42], relabeled by order of first occurrence. The third is the witness in the accompanying minimum-length note [5]. Each entry in the final column gives the number of preserving pairs out of all possible pairs.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Word & $\NI$ & Saving & Pairs\\
+\midrule
+\seq{ABCDBEDAEC} &4&1&66/66\\
+\seq{ABCDEFGHICJFBKIEAJHDKG} &9&2&276/276\\
+\seq{ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM} &17&3&861/861\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last example a short certificate suffices. For each gap pair one can keep just four original letters together with the fresh one in a single round. This costs $16+1$ steps. The lower bound follows by deletion monotonicity from [5]. The file \seq{Examples.lean} checks 54 rectangles of gaps with fixed choices of four letters, and their coverage of the entire triangle $0\le p\le q\le40$.
+
+\newpage
+\hd{Verification and sources}
+
+\subh{An independent small-word calculation}
+For each base word through seven letters we compare (4) and every insertion prediction against a direct recurrence. Starting with the empty word, store the minimum over all single deletions and the simultaneous removal of the union of literal repeat and return factors, omitting empty moves. Every such factor lies in a maximal one, so the union is exact. Canonicalize by first appearance. The direct table extends to eight letters to obtain values on the inserted words.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Base words & Gap pairs tested & Preserving pairs & Stable words\\
+\midrule
+0 & 1 & 1 & 0 & 0\\
+1 & 1 & 6 & 6 & 1\\
+2 & 3 & 45 & 21 & 0\\
+3 & 15 & 420 & 252 & 0\\
+4 & 105 & 4,725 & 2,210 & 5\\
+5 & 945 & 62,370 & 28,920 & 1\\
+6 & 10,395 & 945,945 & 421,372 & 0\\
+7 & 135,135 & 16,216,200 & 6,768,632 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 17,229,712 predictions agree. The base histograms for $1\le n\le7$ match [2, Table 1]. For the three words on p.~8 we also recompute every extension by (4).
+
+\subh{Scope of formal verification}
+The \href{https://github.com/Yanze6767/math-research/tree/main/formal/MathResearch/Insertion}{Lean development} proves Theorems 1, 2 and 5, the index-one criteria, the recurrences (4)--(7), their cached implementation's correctness and the three stability examples. Operation counts, the reverse pass and the C++ programs have separate arguments and checks. Run \seq{make check-insertion}, \seq{make lean} and \seq{make lean-index} in the repository root.
+
+\subh{References}
+\par\small
+[1] Ryan Arredondo, \emph{Reductions on Double Occurrence Words}, \arx{1311.3543v1} (2013). See Definitions 4--9 and the \href{https://arxiv.org/pdf/1311.3543v1\#page=7}{algorithm question on p.~7}.
+
+[2] Ryan C. Arredondo, \emph{Properties of Graphs Used to Model DNA Recombination}, MA thesis, University of South Florida (2014). \href{https://digitalcommons.usf.edu/etd/4979/}{Repository item 4979}. See \S3.3, pp.~11--15, Table 1 on p.~16 and Question 1 with the examples on pp.~42--43.
+
+[3] P. Erdős and G. Szekeres, \href{https://www.numdam.org/item/CM_1935__2__463_0/}{\emph{A combinatorial problem in geometry}}, Compositio Mathematica 2 (1935), 463--470, especially pp.~467--468.
+
+[4] A. Seidenberg, \href{https://doi.org/10.1112/jlms/s1-34.3.352}{\emph{A Simple Proof of a Theorem of Erdös and Szekeres}}, Journal of the London Mathematical Society 34 (1959), 352.
+
+[5] \href{https://github.com/Yanze6767/math-research/tree/main/nesting}{Minimum-length note in this collection}, witness of order 20 and proof that its nesting index is 17. Only the examples use results from that note.
+\end{document}

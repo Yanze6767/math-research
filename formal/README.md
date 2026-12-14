@@ -1,6 +1,6 @@
 # Lean verification
 
-[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -63,6 +63,14 @@ In `MathResearch.Nesting`, a word of size $n$ is represented by distinct pairs o
 The three checks bound the number of letters deleted in rounds by 4 for one round, 5 for two rounds and 6 without a round limit. If $b$ rounds remove $s$ letters, the total cost is $20-s+b$. Thus 16 steps are impossible. A 40-character word of index 17 contradicts the conjectured minimum of 42 characters.
 
 **The complete minimum table through 17 is formalized.** The declaration `minimum_seventeen` proves that 20 distinct letters are necessary and sufficient. The joint theorem `first_failure` proves the conjectured formula for $1\le k<17$, the exact minimum at 17 and failure of the prediction there. The separate multiplicity question in the manuscript is outside that theorem.
+
+## The nesting index under insertion
+
+[Arredondo's algorithm question, p. 7](https://arxiv.org/pdf/1311.3543v1#page=7) · [Question 1, pp. 42–43](https://digitalcommons.usf.edu/etd/4979/) · [Proof](../insertion/proof.pdf) · [Lean guide](../insertion/formal.md)
+
+In `MathResearch.Nesting.Word`, [`question_one`](MathResearch/Insertion/Stability.lean) proves the all-insertions criterion. [`stable_every_saving`](MathResearch/Insertion/Infinite.lean) gives arbitrarily large stable examples. [`stable_one_iff`](MathResearch/Insertion/Unit.lean) characterizes stable words of index one, and [`pairs_count`](MathResearch/Insertion/Count.lean) counts all preserving gap pairs for the adjacent-pair family.
+
+[`Intervals.fast_correct`](MathResearch/Insertion/Fast.lean) proves that an array-backed recurrence computes the exact index of every double occurrence word. Run `make lean-index` from the repository root to reproduce the [six evaluations](RunIndex.lean). The [scope statement](../insertion/formal.md) identifies the results that have separate mathematical arguments.
 
 ## Exact distance for gapped patterns
 

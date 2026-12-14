@@ -3,6 +3,10 @@ import MathResearch.Chord.Exceptions
 import MathResearch.Chord.Parity
 import MathResearch.Counterexample
 import MathResearch.Distance.Repeat
+import MathResearch.Insertion.Count
+import MathResearch.Insertion.Examples
+import MathResearch.Insertion.Fast
+import MathResearch.Insertion.Infinite
 import MathResearch.Minimum
 import MathResearch.Rigid.Positions
 
@@ -38,6 +42,25 @@ import MathResearch.Rigid.Positions
 #print axioms MathResearch.Nesting.minimum_seventeen
 #print axioms MathResearch.Nesting.first_failure
 #print axioms MathResearch.Nesting.refutation
+#print axioms MathResearch.Nesting.Word.index_formula
+#print axioms MathResearch.Nesting.Word.insertion_bounds
+#print axioms MathResearch.Nesting.Word.covered_iff
+#print axioms MathResearch.Nesting.Word.question_one
+#print axioms MathResearch.Nesting.Word.uncovered_iff
+#print axioms MathResearch.Nesting.Word.pairs_counterexample
+#print axioms MathResearch.Nesting.Word.one_stable
+#print axioms MathResearch.Nesting.Word.stable_one_iff
+#print axioms MathResearch.Nesting.Word.pairs_covered_iff
+#print axioms MathResearch.Nesting.Word.pairs_count
+#print axioms MathResearch.Nesting.Word.stable_every_saving
+#print axioms MathResearch.Nesting.Word.five_stable
+#print axioms MathResearch.Nesting.Word.eleven_stable
+#print axioms MathResearch.Nesting.Word.witness_extension
+#print axioms MathResearch.Nesting.Word.Intervals.return_step
+#print axioms MathResearch.Nesting.Word.Intervals.repeat_step
+#print axioms MathResearch.Nesting.Word.Intervals.forest_step
+#print axioms MathResearch.Nesting.Word.Intervals.index_correct
+#print axioms MathResearch.Nesting.Word.Intervals.fast_correct
 #print axioms MathResearch.Distance.decideEqn_iff
 #print axioms MathResearch.Distance.test_iff
 #print axioms MathResearch.Distance.distance_none

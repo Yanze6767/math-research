@@ -3,12 +3,12 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := chord-genus balanced nesting distance binomial forest ternary partitions quadratic double-words
+NOTES := chord-genus balanced nesting insertion distance binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean check check-chord-genus check-balanced check-nesting check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean lean-index check check-chord-genus check-balanced check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-chord-genus check-balanced check-nesting check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-chord-genus check-balanced check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
@@ -39,6 +39,21 @@ check-nesting: build/nesting-audit
 	./build/nesting-audit < nesting/witnesses.txt >> build/nesting.txt
 	diff -u nesting/checks.txt build/nesting.txt
 	@echo "Nesting-index checks passed."
+
+build/nesting-index: insertion/main.cpp insertion/analysis.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+build/profile-audit: insertion/audit.cpp insertion/analysis.hpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-insertion: build/nesting-index build/profile-audit
+	./build/profile-audit < nesting/witnesses.txt > build/insertion.txt
+	diff -u insertion/checks.txt build/insertion.txt
+	test "$$(./build/nesting-index --index AXABXB)" = "2"
+	test "$$(printf '10 10 20 20\n' | ./build/nesting-index --labels --index)" = "1"
+	test "$$(./build/nesting-index ABCDBEDAEC | tail -1)" = "Preserving pairs: 66 of 66"
+	! ./build/nesting-index ABBAA > /dev/null 2>&1
+	@echo "Index and insertion checks passed."
 
 check-distance: | build
 	$(PYTHON) distance/check.py > build/distance.txt
@@ -111,3 +126,8 @@ $(addprefix pdf-,$(NOTES)): pdf-%: | build
 
 lean:
 	cd formal && lake build
+
+lean-index: lean | build
+	cd formal && lake env lean RunIndex.lean > ../build/lean-index.txt
+	printf '1\n2\n4\n9\n17\n17\n' | diff -u - build/lean-index.txt
+	cat build/lean-index.txt
