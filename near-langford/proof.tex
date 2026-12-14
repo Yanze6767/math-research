@@ -2,26 +2,46 @@
 \usepackage{tikz}
 \definecolor{ochre}{HTML}{AA481C}
 \paper{Pairings\quad / \quad Near-Langford sequences}{Near-Langford sequences of arbitrary defect}
-\newcommand{\repo}[2]{\href{https://github.com/Yanze6767/math-research/blob/main/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/Yanze6767/math-research/blob/199322ed96beffb45f6ebd68159f4e39927cb6c1/#1}{#2}}
 \newcommand{\leanfile}[2]{\repo{formal/MathResearch/Langford/#1.lean}{#2}}
 \newcommand{\nn}{\mathbb Z_{\ge0}}
+\hypersetup{
+  pdfauthor={Yanze Liu},
+  pdfsubject={Necessary and sufficient conditions for a near-Langford sequence of arbitrary defect},
+  pdfkeywords={near-Langford sequence, perfect Skolem set, Skolem sequences, perfect matching, combinatorial design theory, Lean 4, formal verification}
+}
+\fancyhead[R]{\small\sffamily\color{ink}Combinatorics\quad / \quad Formal proofs}
+\fancyfoot[R]{\small\sffamily\color{ink}\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\qquad\thepage}
 \begin{document}
+% Register the raw tables as a passive text attachment in the PDF name tree.
+\special{pdf:fstream @certdata (build/near-langford/near-langford-certificate.txt)
+  << /Type /EmbeddedFile /Subtype /text\string#2Fplain >>}
+\special{pdf:close @certdata}
+\special{pdf:obj @certfile << /Type /Filespec
+  /F (near-langford-certificate.txt) /UF (near-langford-certificate.txt)
+  /Desc (Near-Langford classification tables - Yanze Liu)
+  /EF << /F @certdata >> >>}
+\special{pdf:put @names << /EmbeddedFiles << /Names
+  [(near-langford-certificate.txt) @certfile] >> >>}
 
-\titleblock{Near-Langford sequences of arbitrary defect}{A sum criterion and a construction verified for every order in Lean 4}
+\titleblock{Near-Langford sequences of arbitrary defect}{\textbf{Yanze Liu}\quad\textbar\quad 14 December 2026}
 
-Take the consecutive integers from $a$ to $b$ and delete one of them, $m$. Can we write each remaining integer $d$ twice so that its two positions differ by $d$? We require a word without blanks. For $a<m<b$ this is the near-Langford existence problem posed by Nordh [1, p.~16].
+\subh{Abstract}
+We determine when deleting one integer from an interval of positive integers leaves a perfect Skolem set. The $n$ remaining distances must sum to at most $n^2$, with the same parity as $n$. These conditions also suffice. We construct the matching by pairing blocks in reverse order and verify both implications in Lean~4. This treats the near-Langford existence question of Nordh [1, p.~16] for every defect.
+
+{\small\textbf{Keywords}\quad Near-Langford sequence, perfect Skolem set, perfect matching, Lean~4.}
 
 \subh{Theorem}
-Let $1\le a\le m\le b$ with $a<b$. Put
+Let $a,m,b$ be integers with $1\le a\le m\le b$ and $a<b$. Put
 \[
  D=\{a,a+1,\ldots,b\}\setminus\{m\},\qquad n=b-a,\qquad
  S=\sum_{d\in D}d=\frac{(a+b)(n+1)}2-m.
 \]
-A word of length $2n$ exists if and only if
+A word of length $2n$ in which each $d\in D$ occurs exactly twice, at positions differing by $d$, exists if and only if
 \[
  \boxed{\qquad S\equiv n\pmod 2\qquad\text{and}\qquad S\le n^2.\qquad}
 \]
-In every feasible case one can specify the matching by at most 19 pairs of equal-length blocks. Within each pair, match the blocks in reverse order.
+Every feasible instance has a construction using at most 19 pairs of equal-length blocks.
 
 \begin{center}
 \begin{tikzpicture}[x=.594cm,y=1cm]
@@ -45,12 +65,12 @@ positions 3 and 20. Page 5 gives the whole family containing this word.
 \end{center}
 
 \subh{Scope}
-Nordh [1, Theorem 28] classified the extremal case $S=n^2$ for an internal omission. The theorem above covers the other sums as well. Defects one and two have earlier solutions [2, 3]. Deleting an endpoint gives the ordinary Langford problem [4]. The general question for arbitrary sets of distances in [1, Conjecture 8] remains outside the scope of this proof.
+Nordh [1, Theorem 28] classified the case $S=n^2$ for $a<m<b$. Defects one and two have earlier solutions [2, 3]. Deleting an endpoint gives the ordinary Langford problem [4]. The general question for arbitrary distance sets [1, Conjecture 8] remains outside this proof.
 
-\subh{Proof method}
-Each pair of blocks realizes a progression with step two. A finite set of layouts covers the parameters by allowing the block widths to vary affinely. The
-\leanfile{Nordh}{Lean theorem} checks both implications, including all layouts. The
-\repo{near-langford/construct.py}{constructor} uses the same data.
+\subh{Proof and data}
+Each pair of blocks realizes a progression with step two. The widths vary affinely in the free parameters. The \leanfile{Nordh}{Lean proof} and \repo{near-langford/construct.py}{constructor} use the same tables, attached to this PDF as plain text. See p.~6 for the format.
+
+{\small\sffamily\href{https://github.com/Yanze6767/math-research}{https://github.com/Yanze6767/math-research}}
 
 \newpage
 \hd{Exactly which parameters need a construction?}
@@ -237,10 +257,10 @@ For the first-page example the inverse of region 1 gives $(x,y,z)=(2,5,1)$. Its 
 \newpage
 \hd{Certificate and conclusion of the proof}
 
-The \href{https://github.com/Yanze6767/math-research/tree/main/formal/MathResearch/Langford}{electronic appendix} is part of the proof. The thirteen files \texttt{Cases00.lean} through \texttt{Cases30.lean} contain the trees, grouped by region and first residue, with region 3 in a single file. Here is a complete rule for reading them independently.
+The \href{https://github.com/Yanze6767/math-research/tree/199322ed96beffb45f6ebd68159f4e39927cb6c1/formal/MathResearch/Langford}{electronic appendix} is part of the proof. It gives the trees in thirteen files, \texttt{Cases00.lean} through \texttt{Cases30.lean}. The PDF attachment \texttt{near-langford-certificate.txt} contains the same data. Use the attachments panel or run \texttt{pdfdetach -save 1 proof.pdf} to extract it. Ignore blank lines and lines beginning with \texttt{\#}. Each \texttt{row} line begins a tree.
 
 \subh{Format}
-The four digits in \texttt{row} identify a root on page 4. Read the lines of the quoted string after \texttt{strips\%} in preorder. A line containing just $q$ with $0\le q<12$ is a branch, followed by the left subtree and the right subtree. Rotate $(u,v,w)$ to the left by $q\bmod3$ places. For $q\ge9$ also swap the last two variables. Now use the zero split for $q<3$, the even split for $3\le q<6$, and the comparison split for $6\le q<12$.
+The four digits after \texttt{row} identify a root on page 4. Read the following lines in preorder. In the Lean files these are the lines of the string after \texttt{strips\%}. A line containing just $q$ with $0\le q<12$ is a branch, followed by the left subtree and the right subtree. Rotate $(u,v,w)$ to the left by $q\bmod3$ places. For $q\ge9$ also swap the last two variables. Now use the zero split for $q<3$, the even split for $3\le q<6$, and the comparison split for $6\le q<12$.
 
 A leaf line gives $p$, $h$, the layout and one width vector per label in alphabetical order. Each vector consists of four nonnegative integers as on page 5. The root and each substitution determine affine vectors for $a,n,r$ at that leaf. The parities of $n$ and $r$ are constant because all root directions are multiples of four.
 
@@ -274,7 +294,7 @@ All leaf checks pass. The splits cover their parents, and the roots cover (1) an
 \subh{Finding the layouts}
 For a fixed order of the blocks and fixed cuts, (3) and the three stop tests form a linear system in the widths. Small matchings supply candidate orders by grouping adjacent nested pairs. To enlarge the search we retained the parts of the widths that grow with the parameters. At two gaps whose separation grows like a required starting distance, a new label with constant width may fit. Inserting such labels and solving again can correct the constant terms. The resulting tables include layouts found by inserting two or three labels together.
 
-The search used numerical linear algebra and heuristics to select promising splits. Only nonnegative integer width vectors and the splits themselves enter the proof. For example, a candidate with an incorrectly repeated label fails the slot check regardless of how it was found. The \href{https://github.com/Yanze6767/math-research/blob/main/SOURCES.md#near-langford-sequences}{source notes} credit the software used in exploratory computations.
+The search used numerical linear algebra and heuristics to select promising splits. Only nonnegative integer width vectors and the splits themselves enter the proof. For example, a candidate with an incorrectly repeated label fails the slot check regardless of how it was found. The \href{https://github.com/Yanze6767/math-research/blob/199322ed96beffb45f6ebd68159f4e39927cb6c1/SOURCES.md#near-langford-sequences}{source notes} credit the software used in exploratory computations.
 
 \subh{Using a construction}
 The inverse formulas on page 4 select a root. Follow the comparisons to a leaf, then evaluate each width. With the fixed appendix this takes a bounded number of arithmetic operations on integers of $O(\log(n+1))$ bits for feasible input. Writing the full word takes $O(n)$ operations. A single letter can be read without expansion by finding its block and applying (3).

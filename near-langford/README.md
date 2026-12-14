@@ -1,5 +1,7 @@
 # Near-Langford sequences of arbitrary defect
 
+**Yanze Liu** · 14 December 2026 · [Citation and license](../README.md#citation-and-license)
+
 [Seven-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Constructor](construct.py) · [Check results](checks.txt) · [Sources](../SOURCES.md#near-langford-sequences)
 
 [Gustav Nordh, *Perfect Skolem sets* (2005), p. 16](https://arxiv.org/pdf/math/0506155v1#page=16) asks when an interval of positive integers with one internal value missing can be the set of distances in a perfect matching of consecutive positions. The first integer $a$ is called the defect. The omitted value is $m$. There are no blank positions.
@@ -45,6 +47,16 @@ The first command reads one position, numbered from one. The second prints the b
 Pairing two blocks of equal length in reverse order realizes distances in steps of two. A gap of $g$ positions between the blocks gives the smallest distance $g+1$. We use three lists of such progressions. Two lists skip over the missing distance on its parity class. The third covers the other parity class.
 
 Each row of the [electronic appendix](../formal/MathResearch/Langford/) describes a tree of cases. At a leaf every width has the form $c+iu+jv+kw$ with nonnegative integer coefficients and free parameters $u,v,w$. Checking the coefficients proves the required identities for every parameter value. [Page 4](proof.pdf#page=4) gives the covering argument. [Page 5](proof.pdf#page=5) works out the family for the example above in [row 1211](../formal/MathResearch/Langford/Cases12.lean#L148-L157).
+
+## PDF supplement
+
+The [paper](proof.pdf) includes `near-langford-certificate.txt` as a plain-text attachment. It contains every tree used in the classification. Page 6 explains the format. Use the attachments panel in a PDF reader or run the following command from the repository root with Poppler installed.
+
+```sh
+pdfdetach -savefile near-langford-certificate.txt near-langford/proof.pdf
+```
+
+The [exporter](export_certificate.py) reads the thirteen Lean case files in [the electronic appendix](../formal/MathResearch/Langford/) and preserves the order and coefficients in each tree. Run `make check-near-langford-pdf` to extract the attachment into `build/` and compare it byte for byte with a fresh export. Run `make pdf-near-langford` to regenerate both the export and the paper. The original manuscript is under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) and the certificate is under [MIT](../LICENSES/MIT.txt).
 
 ## Reproduce the checks
 

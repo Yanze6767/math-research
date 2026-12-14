@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+type: software
+title: "Near-Langford sequences of arbitrary defect and related problems in combinatorics and number theory"
+authors:
+  - family-names: Liu
+    given-names: Yanze
+message: >-
+  Cite Yanze Liu and include https://github.com/Yanze6767/math-research
+  together with the version used and the relevant manuscript or theorem.
+  The software is licensed under MIT. The original manuscripts and
+  documentation are licensed separately under CC BY 4.0.
+version: "0.1.0"
+date-released: "2026-12-14"
+repository-code: "https://github.com/Yanze6767/math-research"
+url: "https://github.com/Yanze6767/math-research"
+license: MIT
+abstract: >-
+  We characterize the intervals of positive integers that become perfect
+  Skolem sets after one distance is removed. For n remaining distances
+  with sum S, a perfect matching of 2n consecutive positions exists
+  exactly when S and n have the same parity and S is at most n squared.
+  Pairing equal blocks in reverse order gives a construction for every
+  admissible input. Lean 4 verifies the equivalence, and a Python program
+  constructs the word or retrieves an individual letter. The collection
+  also contains work on chord diagrams, permutation X-rays, double
+  occurrence words and number theory. These AI-assisted research drafts
+  await independent review. The code is available under the MIT License
+  and the accompanying manuscripts under CC BY 4.0.
+keywords:
+  - near-Langford sequence
+  - perfect Skolem set
+  - Skolem sequences
+  - combinatorial design theory
+  - perfect matching
+  - Lean 4
+  - formal verification
+  - chord diagrams
+  - combinatorics on words
+  - number theory

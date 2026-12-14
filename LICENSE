@@ -1,0 +1,50 @@
+Licensing and attribution
+
+Copyright (c) 2026 Yanze Liu (https://github.com/Yanze6767/math-research)
+
+The following licenses apply to different parts of this collection, to the
+extent that the author holds rights in them. The full terms accompany this
+file in LICENSES/.
+
+Research manuscripts and documentation
+
+The original manuscripts, figures, PDFs, LaTeX sources, Markdown documents,
+and explanatory text are licensed under the Creative Commons Attribution
+4.0 International Public License (CC BY 4.0).
+
+    LICENSES/CC-BY-4.0.txt
+    https://creativecommons.org/licenses/by/4.0/
+
+Under Section 3, credit Yanze Liu and retain the source link below to the
+extent reasonably practicable. Include the license or a link to it, retain
+the supplied notices, and indicate changes when sharing modified material.
+
+Software and verification materials
+
+The original Lean formalizations, Python and C++ programs, build files,
+machine-readable certificates, and test data are licensed under the MIT
+License.
+
+    LICENSES/MIT.txt
+    https://opensource.org/license/mit/
+
+Retain the copyright notice, including the source URL, and the permission
+notice in all copies or substantial portions of the software.
+
+Academic citation
+
+When citing this work, include both the author's name and the repository
+URL. Identify the specific manuscript or result and the version used.
+
+    Yanze Liu
+    https://github.com/Yanze6767/math-research
+
+See CITATION.cff for citation metadata and SOURCES.md for prior work.
+
+Scope
+
+Third-party material, quotations, dependencies, and the license texts
+themselves retain their own terms. The licenses do not restrict the use
+of mathematical facts or ideas, public-domain material, or uses permitted
+by applicable exceptions and limitations. The citation guidance above
+does not add restrictions to the license texts.

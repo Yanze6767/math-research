@@ -13,7 +13,22 @@ check: check-near-langford check-two-holes check-two-defects check-xrays check-s
 build:
 	mkdir -p build
 
-check-near-langford: | build
+LANGFORD_CERT := build/near-langford/near-langford-certificate.txt
+
+$(LANGFORD_CERT): near-langford/export_certificate.py near-langford/construct.py LICENSES/MIT.txt $(wildcard formal/MathResearch/Langford/Cases*.lean) | build
+	mkdir -p build/near-langford
+	$(PYTHON) near-langford/export_certificate.py > $@.tmp
+	mv $@.tmp $@
+
+pdf-near-langford: $(LANGFORD_CERT)
+
+.PHONY: check-near-langford-pdf
+check-near-langford-pdf: $(LANGFORD_CERT)
+	pdfdetach -savefile near-langford-certificate.txt -o build/near-langford/extracted.txt near-langford/proof.pdf
+	cmp $(LANGFORD_CERT) build/near-langford/extracted.txt
+	@echo "Near-Langford PDF certificate matches the Lean tables."
+
+check-near-langford: $(LANGFORD_CERT) | build
 	$(PYTHON) near-langford/check.py > build/near-langford.txt
 	diff -u near-langford/checks.txt build/near-langford.txt
 	$(PYTHON) near-langford/construct.py 4 10 17 | grep -Fx 'Word 12 6 17 15 13 8 4 6 16 11 4 14 12 8 9 7 5 13 15 17 11 5 7 9 16 14'

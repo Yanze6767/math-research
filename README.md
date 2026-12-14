@@ -1,4 +1,62 @@
-# Research notes in combinatorics and number theory
+# Near-Langford sequences of arbitrary defect
+
+**Author** [Yanze Liu](https://github.com/Yanze6767) · **Date** 14 December 2026 · [Proof (PDF)](near-langford/proof.pdf) · [Lean 4](formal/MathResearch/Langford/Nordh.lean) · [Cite this work](#citation-and-license)
+
+*AI-assisted research draft awaiting independent review.*
+
+## Necessary and Sufficient Conditions
+
+Let $a,m,b$ be integers with $1\le a\le m\le b$ and $a<b$. Delete $m$ from the interval of distances $a,\ldots,b$. Write
+
+$$
+D=\lbrace a,a+1,\ldots,b\rbrace\setminus\lbrace m\rbrace,\qquad
+n=|D|=b-a,\qquad S=\sum_{d\in D}d=\frac{(a+b)(n+1)}{2}-m.
+$$
+
+**Theorem.** There is a word of length $2n$ in which every $d\in D$ appears exactly twice, at positions differing by $d$, **if and only if**
+
+$$
+\boxed{S\equiv n\pmod{2}\quad\text{and}\quad S\le n^2.}
+$$
+
+For $a<m<b$ this answers the near-Langford existence question in [Gustav Nordh, *Perfect Skolem sets* (2005), p. 16](https://arxiv.org/pdf/math/0506155v1#page=16). Deleting an endpoint gives the ordinary Langford problem. The [prior work](SOURCES.md#near-langford-sequences) includes defects one and two and the extremal case $S=n^2$. Nordh's [Conjecture 8](https://arxiv.org/pdf/math/0506155v1#page=4) concerns arbitrary distance sets and remains outside this result.
+
+## Core construction
+
+Pair two blocks of equal positive width $w$ in reverse order. With $g$ positions between the blocks, the innermost pair has distance $g+1$. Moving outward one step at each end increases the distance by two. The blocks supply exactly
+
+$$
+g+1,\ g+3,\ \ldots,\ g+2w-1.
+$$
+
+List the distances $a,\ldots,b$ by parity. Deleting $m$ splits its parity class into two lists. Together with the other class, this gives three progressions, some possibly empty. After reducing one endpoint case, the [proof](near-langford/proof.pdf#page=4) covers the admissible parameters with 104 residue classes in four regions. At each leaf of the classification, the block widths are affine functions of nonnegative integers. Checking their coefficients covers every size in that branch. [Lean verifies both directions](near-langford/formal.md), and an [independent check](near-langford/check.py) verifies the identities for all 1,713 terminal cases.
+
+**Example.** For $(a,m,b)=(3,5,10)$, the seven distances sum to $47$. Both tests pass. In the following word the two copies of $10$ occupy positions 4 and 14.
+
+```text
+9  7  4  10  8  6  4  3  7  9  3  6  8  10
+```
+
+Run `python3 near-langford/construct.py 3 5 10` to reproduce the example. The [constructor](near-langford/#construct-a-word) also supports compressed output and single-position queries.
+
+The [seven-page paper](near-langford/proof.pdf) includes a plain-text attachment with all 104 classification trees. [Extraction instructions](near-langford/#pdf-supplement) explain how to check it against the Lean sources.
+
+[Full argument](near-langford/) · [LaTeX](near-langford/proof.tex) · [Electronic appendix](formal/MathResearch/Langford/) · [Check results](near-langford/checks.txt) · [Build instructions](#reproduce-the-checks)
+
+## Citation and license
+
+**When citing this work, include Yanze Liu and the repository URL.** Identify the manuscript or theorem and the version or commit you used. Credit the authors of the original question and any earlier results you rely on, as documented in [SOURCES.md](SOURCES.md).
+
+> Yanze Liu. *Near-Langford sequences of arbitrary defect*. 14 December 2026. Research manuscript and Lean 4 proof, version 0.1.0. [https://github.com/Yanze6767/math-research](https://github.com/Yanze6767/math-research)
+
+[Download BibTeX for the paper and collection](CITATION.bib) · [Citation File Format](CITATION.cff) · [License and attribution](LICENSE)
+
+| Material | License | Attribution on redistribution |
+| --- | --- | --- |
+| Original manuscripts, figures and documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | Credit Yanze Liu, retain the source link where practicable, link the [license](https://creativecommons.org/licenses/by/4.0/) and identify changes. |
+| Lean proofs, programs, build files and verification data | [MIT](LICENSES/MIT.txt) | Keep the copyright notice with its repository URL and the permission notice in copies or substantial portions. |
+
+## Research notes in combinatorics and number theory
 
 These manuscripts present proofs, counterexamples, and constructions for conjectures in discrete mathematics. Selected results have [formal proofs in Lean 4](formal/) using mathlib. The [reproducible computations](#reproduce-the-checks) use Python and C++.
 
@@ -8,15 +66,7 @@ These manuscripts present proofs, counterexamples, and constructions for conject
 
 [Conjectures by author and year](README.en.md#conjectures-from-2005-to-2014) · [All manuscripts](README.en.md#all-manuscripts) · [Sources and prior work](SOURCES.md) · [BibTeX](references.bib)
 
-**Review status.** These AI-assisted drafts await independent review. The [index](README.en.md) records the scope of verification for the main conjectures, including the separate symbolic computation for two vacancies. No priority claim is made.
-
-## Near-Langford sequences of arbitrary defect
-
-[Read the criterion](near-langford/) · [7-page PDF](near-langford/proof.pdf) · [Source](near-langford/proof.tex) · [Lean proof](near-langford/formal.md) · [Construct a word](near-langford/#construct-a-word)
-
-[Gustav Nordh (2005), just before Theorem 28](https://arxiv.org/pdf/math/0506155v1#page=16) asks which intervals of distances with one internal value omitted admit a perfect matching. For example, after deleting $10$ from $4,\ldots,17$, the [word on page 1](near-langford/proof.pdf#page=1) places the two copies of each remaining $d$ exactly $d$ positions apart.
-
-**If the $n$ remaining distances sum to $S$, a matching exists exactly when $S\equiv n\pmod2$ and $S\le n^2$.** The [Lean theorem](formal/MathResearch/Langford/Nordh.lean) covers every positive defect and every order, including both endpoint deletions in `sum_tests`. The [source notes](SOURCES.md#near-langford-sequences) identify the earlier cases. Nordh's broader Conjecture 8 for arbitrary sets remains outside this proof.
+The [index](README.en.md) records the scope of verification for the main conjectures, including the separate symbolic computation for two vacancies. No priority claim is made.
 
 ## Two prescribed vacancies in a near-Skolem sequence
 
@@ -151,7 +201,7 @@ make lean-index
 ```
 
 - **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All seventeen checks run offline. The two-vacancy check uses Python's `lzma` module and C++ support for 128-bit unsigned integers. It checks the symbolic cover as well as finite examples.
-- **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
+- **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`. The optional `make check-near-langford-pdf` compares the embedded tables with the Lean sources using Poppler's `pdfdetach` and `cmp`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 
-For a correction, please identify the manuscript, page or theorem and the step in question. For citations, include the commit and credit the original problem and any earlier results listed in [SOURCES.md](SOURCES.md).
+For a correction, please identify the manuscript, page or theorem and the step in question. See [Citation and license](#citation-and-license) for attribution and reuse.
