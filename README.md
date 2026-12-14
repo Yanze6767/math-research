@@ -1,10 +1,14 @@
 # Research notes in combinatorics and number theory
 
-[Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [Conjecture status](README.en.md#conjectures-from-2005-to-2014) · [All manuscripts](README.en.md#all-manuscripts)
+These manuscripts present proofs, counterexamples, and constructions for conjectures in discrete mathematics. Selected results have [formal proofs in Lean 4](formal/) using mathlib. The [reproducible computations](#reproduce-the-checks) use Python and C++.
 
-The main notes address questions from 2005–06 and 2013–14 about near-Langford sequences, permutation X-rays, other pairing problems, chord diagrams, genus frequencies and double occurrence words. Each paper states its assumptions and proof method. The two-vacancy classification uses a finite symbolic computation.
+- **Pairings and sequences** — [Skolem sequences and perfect Skolem sets](skolem/), [near-Langford sequences](near-langford/), [missing distances](two-defects/), and [prescribed vacancies](two-holes/).
+- **Graphs, permutations, and words** — [chord diagrams and genus ranges](chord-genus/), [permutation X-rays](xrays/), and [the nesting index of double occurrence words](nesting/).
+- **Number theory and partitions** — [central binomial coefficients](binomial/), [double partitions](partitions/proof.en.md), and [partitions into powers of algebraic numbers](quadratic/proof.en.md).
 
-**Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+[Conjectures by author and year](README.en.md#conjectures-from-2005-to-2014) · [All manuscripts](README.en.md#all-manuscripts) · [Sources and prior work](SOURCES.md) · [BibTeX](references.bib)
+
+**Review status.** These AI-assisted drafts await independent review. The [index](README.en.md) records the scope of verification for the main conjectures, including the separate symbolic computation for two vacancies. No priority claim is made.
 
 ## Near-Langford sequences of arbitrary defect
 
