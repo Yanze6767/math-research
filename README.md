@@ -18,9 +18,9 @@ Lean verifies the [two possible ranges](formal/MathResearch/Chord/Two.lean), $\{
 
 ## Equal frequencies for consecutive genera
 
-[Construction and obstruction](balanced/) · [5-page PDF](balanced/proof.pdf) · [Source](balanced/proof.tex) · [Checks](balanced/checks.txt)
+[Construction and obstruction](balanced/) · [5-page PDF](balanced/proof.pdf) · [Source](balanced/proof.tex) · [Lean proof](balanced/formal.md) · [Checks](balanced/checks.txt)
 
-[Arredondo, Conjecture 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) asks when a rigid graph can realize each of two consecutive genera in half its rotations. The answer on $n$ vertices for genera $m,m+1$ is **exactly $m\ge1$ and $n\ge2m+1$**. The construction works at the least possible order. Reversing the rotations at two fixed vertices pairs the two classes. The obstruction at $m=0$ follows from [Wang, Theorem 6.5](https://doi.org/10.5281/zenodo.23434456) and also has a direct boundary-coloring proof.
+[Arredondo, Conjecture 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) asks when a rigid graph can realize each of two consecutive genera in half its rotations. The answer on $n$ vertices for genera $m,m+1$ is **exactly $m\ge1$ and $n\ge2m+1$**. The construction works at the least possible order. Reversing the rotations at two fixed vertices pairs the two classes. The obstruction at $m=0$ follows from [Wang, Theorem 6.5](https://doi.org/10.5281/zenodo.23434456) and also has a direct boundary-coloring proof. [Lean checks the classification](formal/MathResearch/Rigid/Positions.lean) on double occurrence words of every positive size.
 
 ## The shortest word of nesting index 17
 

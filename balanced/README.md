@@ -1,6 +1,6 @@
 # Equal frequencies for two consecutive genera
 
-[Five-page PDF](proof.pdf) · [LaTeX](proof.tex) · [Local check](check.py) · [Closed-graph audit](audit.cpp) · [Output](checks.txt) · [Source notes](../SOURCES.md#equal-frequencies-for-two-consecutive-genera) · [All notes](../README.md)
+[Five-page PDF](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](formal.md) · [Local check](check.py) · [Closed-graph audit](audit.cpp) · [Output](checks.txt) · [Source notes](../SOURCES.md#equal-frequencies-for-two-consecutive-genera) · [All notes](../README.md)
 
 [Ryan C. Arredondo, Conjecture 2, p. 43 (2014)](https://digitalcommons.usf.edu/etd/4979/) asks whether, whenever a simple assembly graph on $n$ vertices has genus range $[m,m+1]$, one can realize both genera equally often on the same number of vertices.
 
@@ -35,6 +35,10 @@ For larger $n$, append fresh adjacent pairs. Each doubles both counts by [Arredo
 ## Why zero fails
 
 The range $[0,1]$ occurs for `123123` with frequencies 2 and 6. The conjecture allows a different word, so a single unbalanced example does not suffice. [Wang, Theorem 6.5, formula (27)](https://doi.org/10.5281/zenodo.23434456) implies that **every** word with this range has planar fraction at most $1/4$. Section 3 of the [proof](proof.pdf#page=4) gives a direct derivation by binary boundary colorings, related to [Simon's framing count](https://arxiv.org/pdf/2310.08806v4#page=12).
+
+## Formal verification
+
+[`word_classification` and `word_zero_case`](../formal/MathResearch/Rigid/Positions.lean) prove both statements on ordinary double occurrence words of length $2n$. The [formal model](formal.md) explains the two rotations at each vertex, the reconstruction of boundary colors, and the removal of auxiliary gaps. Run `make lean` at the repository root.
 
 ## Reproduce the checks
 

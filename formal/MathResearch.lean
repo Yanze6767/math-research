@@ -3,6 +3,7 @@ import MathResearch.Chord.Exceptions
 import MathResearch.Chord.Parity
 import MathResearch.Counterexample
 import MathResearch.Minimum
+import MathResearch.Rigid.Positions
 
 /-! Print the axiom dependencies of each formalized result. -/
 #print axioms MathResearch.Chord.Disk.cohn_lempel
@@ -17,6 +18,19 @@ import MathResearch.Minimum
 #print axioms MathResearch.Chord.Diagram.no_small
 #print axioms MathResearch.Chord.Diagram.exceptional_two
 #print axioms MathResearch.Chord.Diagram.exceptional_four
+#print axioms MathResearch.Rigid.color_count
+#print axioms MathResearch.Rigid.Form.boundary_rank
+#print axioms MathResearch.Rigid.genus_exists_unique
+#print axioms MathResearch.Rigid.planar_coset
+#print axioms MathResearch.Rigid.no_half
+#print axioms MathResearch.Rigid.Gap.matched_chain
+#print axioms MathResearch.Rigid.Three.frequencies
+#print axioms MathResearch.Rigid.equal_spectrum_iff
+#print axioms MathResearch.Rigid.positive
+#print axioms MathResearch.Rigid.zero_case
+#print axioms MathResearch.Rigid.refutation
+#print axioms MathResearch.Rigid.word_classification
+#print axioms MathResearch.Rigid.word_zero_case
 #print axioms MathResearch.Nesting.Word.block_iff_literal
 #print axioms MathResearch.Nesting.Word.round_iff_maximal
 #print axioms MathResearch.Nesting.index_seventeen
