@@ -8,13 +8,13 @@ The two main notes address conjectures stated in 2014. One classifies chord diag
 
 ## Chord diagrams with exactly two genera
 
-[Read the argument](chord-genus/) · [5-page PDF](chord-genus/proof.pdf) · [Source](chord-genus/proof.tex) · [Lean proof of 3.2](formal/MathResearch/Chord/Two.lean) · [Checks](chord-genus/checks.txt)
+[Read the argument](chord-genus/) · [5-page PDF](chord-genus/proof.pdf) · [Source](chord-genus/proof.tex) · [Lean proofs of 3.2–3.4](chord-genus/formal.md) · [Checks](chord-genus/checks.txt)
 
 [Burns, Jonoska and Saito, Conjectures 3.2–3.4](https://arxiv.org/pdf/1410.6148v1#page=5) concern orientable bands attached to the two boundary circles of an annulus. Each end of a band may attach to either circle.
 
 **Every diagram with exactly two attainable genera admits genus one.** The key is to choose, for each chord, an arc containing no complete chord. The chosen starts and ends have the same cyclic order. Placing the starts on one circle and the ends on the other then produces one boundary component per chord.
 
-The [Lean proof](chord-genus/formal.md) verifies Conjecture 3.2 for arbitrary size, including the reduction from boundary counts to binary rank. This gives the two possible ranges $\{0,1\}$ and $\{1,2\}$. The proof classifies all diagrams in both cases, including the exceptions at two and four chords. The existence assertion in Conjecture 3.4 requires $n\ge3$, a condition missing in the printed wording. A separate audit covers 5,941 diagrams up to symmetry and 88,911,460 attachments through seven chords.
+Lean verifies the [two possible ranges](formal/MathResearch/Chord/Two.lean), $\{0,1\}$ and $\{1,2\}$, in the combinatorial boundary model. It proves [uniqueness for the first range](formal/MathResearch/Chord/Tail.lean), [uniqueness for the second](formal/MathResearch/Chord/Triangle.lean) and the [complete exceptional lists](formal/MathResearch/Chord/Exceptions.lean) at two and four chords. The existence assertion in Conjecture 3.4 requires $n\ge3$, a condition missing in the printed wording. A separate audit covers 5,941 diagrams up to symmetry and 88,911,460 attachments through seven chords.
 
 ## The shortest word of nesting index 17
 

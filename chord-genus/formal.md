@@ -1,8 +1,8 @@
 # How the Lean proof models an orientable attachment
 
-[Theorem](../formal/MathResearch/Chord/Two.lean) · [Build instructions](../formal/) · [Geometric proof](proof.pdf) · [Problem and classification](README.md)
+[3.2](../formal/MathResearch/Chord/Two.lean) · [3.3](../formal/MathResearch/Chord/Tail.lean) · [3.4](../formal/MathResearch/Chord/Triangle.lean) · [Exceptions](../formal/MathResearch/Chord/Exceptions.lean) · [Build instructions](../formal/) · [Geometric proof](proof.pdf) · [Problem and classification](README.md)
 
-The statement is [Burns, Jonoska and Saito, Conjecture 3.2, p. 5](https://arxiv.org/pdf/1410.6148v1#page=5). The namespace is `MathResearch.Chord.Diagram`.
+We start with the first of [Burns, Jonoska and Saito, Conjectures 3.2–3.4, p. 5](https://arxiv.org/pdf/1410.6148v1#page=5). The namespace is `MathResearch.Chord.Diagram`.
 
 ```lean
 theorem conjecture_3_2 (w : Diagram n) (p q : ℕ) (h : w.Two p q) :
@@ -52,7 +52,7 @@ $$
 2^b=2\,|\ker M|,\qquad b+\operatorname{rank}M=m+1.
 $$
 
-[Binary.lean](../formal/MathResearch/Chord/Binary.lean) counts the image and kernel directly. No matrix rank from an external program enters the proof.
+[Binary.lean](../formal/MathResearch/Chord/Binary.lean) counts the image and kernel directly. [Parity.lean](../formal/MathResearch/Chord/Parity.lean) eliminates one linked pair at a time. Two independent output bits are removed at each step. Hence the rank is even and `Diagram.euler` gives the exact equation $2g+b=n+2$ for every attachment, including those where both ends lie on the same side. The finite quotient, the binary proof and the Euler identity are all checked in Lean. The interpretation of the quotient as the boundary of a surface is the geometric input.
 
 ## Why the range contains one
 
@@ -62,3 +62,28 @@ $$
 4. Changing a band at a time between the two attainable choices forces the two genera to be consecutive. [Two.lean](../formal/MathResearch/Chord/Two.lean) concludes the proof.
 
 The [geometric manuscript](proof.pdf) uses cyclic endpoint order to give a shorter proof of the mixed case. The Lean proof uses only the definitions and lemmas in the project and its pinned dependencies.
+
+## From two values to a unique word
+
+[Standard.lean](../formal/MathResearch/Chord/Standard.lean) represents a word by the positions of its pairs. Given `hn : m ≤ n`, `standard hn` has two copies of the first $m$ labels in order, followed by consecutive pairs of the remaining labels. Width one gives $U_n$ and width three gives $123123\,U_{n-3}$. The following declarations are in [Tail.lean](../formal/MathResearch/Chord/Tail.lean) and [Triangle.lean](../formal/MathResearch/Chord/Triangle.lean).
+
+```lean
+theorem conjecture_3_3 (hn : 1 ≤ n) (ne : n ≠ 2) :
+    (standard hn).Two 0 1 ∧ ∀ w : Diagram n, w.Two 0 1 → w.Equivalent (standard hn)
+
+theorem conjecture_3_4 (hn : 3 ≤ n) (ne : n ≠ 4) :
+    (standard hn).Two 1 2 ∧ ∀ w : Diagram n, w.Two 1 2 → w.Equivalent (standard hn)
+```
+
+The first conjunct gives existence in each case. In the second, `Equivalent` requires an actual rotation of the $2n$ positions and a bijection of the $n$ labels that preserves each unordered pair of feet. A reflection is unnecessary. The lower bound in 3.4 is essential. The theorem `no_small` in [Families.lean](../formal/MathResearch/Chord/Families.lean) excludes all $n<3$.
+
+1. [Entries.lean](../formal/MathResearch/Chord/Entries.lean) computes the matrix entries from relative endpoint order. [Planar.lean](../formal/MathResearch/Chord/Planar.lean) proves that a genus-zero assignment exists exactly when the crossing graph admits a proper two-coloring. [Tests.lean](../formal/MathResearch/Chord/Tests.lean) exhibits genus at least two given a crossing pair and a third chord, and at least three given two disjoint crossing pairs and a fifth chord.
+2. With range $\{0,1\}$ and at least three chords, no pair crosses. With range $\{1,2\}$ and at least five chords, the crossing graph is nonbipartite and any two edges meet. [Matching.lean](../formal/MathResearch/Chord/Matching.lean) deduces a triangle and isolated vertices. In both cases the earlier obstruction forces each isolated chord to have adjacent endpoints.
+3. [Shape.lean](../formal/MathResearch/Chord/Shape.lean) and [Families.lean](../formal/MathResearch/Chord/Families.lean) prove the converse genus bounds directly. For adjacent pairs the output uses at most two bits. With a triangle there are at most three additional coordinates, so the rank is at most five and the genus at most two.
+4. [Slots.lean](../formal/MathResearch/Chord/Slots.lean) shows that every position is occupied and bounds the length of an arc containing no complete chord. In [Window.lean](../formal/MathResearch/Chord/Window.lean) the six triangle feet must occupy six consecutive positions cyclically. Each triangle chord has at most two other feet in its shorter arc. This forces all remaining pairs into a single gap. [Tail.lean](../formal/MathResearch/Chord/Tail.lean) recovers the consecutive pairs across the cut.
+
+## The two exceptional sizes
+
+[Small.lean](../formal/MathResearch/Chord/Small.lean) proves that every two-chord input gives $\{0,1\}$ and a four-chord input gives $\{1,2\}$ exactly when three chords cross pairwise. [Examples.lean](../formal/MathResearch/Chord/Examples.lean) defines the six representatives and proves inequivalence within each size, even after reflection.
+
+For four chords the six triangle positions are ordered. Only the locations of the two remaining feet and the choice of cut need to be compared with the four representatives. [SmallCheck.lean](../formal/MathResearch/Chord/SmallCheck.lean) proves these finite position tests by kernel reduction. [Exceptions.lean](../formal/MathResearch/Chord/Exceptions.lean) applies them to arbitrary input diagrams and recovers the rotations and label bijections. The final declarations are `exceptional_two` and `exceptional_four`. The [independent audit](checks.txt) through seven chords plays no role in the Lean proof.

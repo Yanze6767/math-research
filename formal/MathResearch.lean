@@ -1,14 +1,22 @@
 import MathResearch.Blocks
-import MathResearch.Chord.Two
+import MathResearch.Chord.Exceptions
+import MathResearch.Chord.Parity
 import MathResearch.Counterexample
 import MathResearch.Minimum
 
 /-! Print the axiom dependencies of each formalized result. -/
 #print axioms MathResearch.Chord.Disk.cohn_lempel
 #print axioms MathResearch.Chord.Disk.genus_eq
+#print axioms MathResearch.Chord.even_rank
+#print axioms MathResearch.Chord.Diagram.euler
 #print axioms MathResearch.Chord.Diagram.three_of_separated
 #print axioms MathResearch.Chord.Diagram.Two.mixed
 #print axioms MathResearch.Chord.Diagram.conjecture_3_2
+#print axioms MathResearch.Chord.Diagram.conjecture_3_3
+#print axioms MathResearch.Chord.Diagram.conjecture_3_4
+#print axioms MathResearch.Chord.Diagram.no_small
+#print axioms MathResearch.Chord.Diagram.exceptional_two
+#print axioms MathResearch.Chord.Diagram.exceptional_four
 #print axioms MathResearch.Nesting.Word.block_iff_literal
 #print axioms MathResearch.Nesting.Word.round_iff_maximal
 #print axioms MathResearch.Nesting.index_seventeen

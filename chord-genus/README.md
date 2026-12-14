@@ -1,6 +1,6 @@
 # Chord diagrams with exactly two orientable genera
 
-[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proof of 3.2](../formal/MathResearch/Chord/Two.lean) · [Formal model](formal.md) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md)
+[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proofs and formal model](formal.md) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md)
 
 **Main result.** Every chord diagram with exactly two attainable genera admits an attachment of genus one. This gives a proposed proof of Conjecture 3.2 of [Burns, Jonoska and Saito](https://doi.org/10.1142/S0218216515500224), followed by a classification for Conjectures 3.3–3.4. The proof works for arbitrary size and uses no finite search.
 
@@ -45,7 +45,7 @@ The [manuscript](proof.pdf#page=4) proves the exceptional cases and gives the de
 
 ## Formal verification
 
-The [Lean project](../formal/) checks the general proof of Conjecture 3.2 in the combinatorial boundary model. It also checks the Cohn–Lempel equality used to pass from boundary components to a binary matrix. The [model guide](formal.md) gives the precise correspondence. Run `make lean` from the repository root.
+The [Lean project](../formal/) checks [3.2](../formal/MathResearch/Chord/Two.lean), [3.3](../formal/MathResearch/Chord/Tail.lean) and [3.4 on its feasible domain](../formal/MathResearch/Chord/Triangle.lean) in the combinatorial boundary model. It also proves [impossibility below three chords](../formal/MathResearch/Chord/Families.lean) and the [exceptional lists](../formal/MathResearch/Chord/Exceptions.lean). The [model guide](formal.md) explains the boundary walks, the Cohn–Lempel equality and the exact Euler identity. Run `make lean` from the repository root.
 
 ## Reproduction
 
