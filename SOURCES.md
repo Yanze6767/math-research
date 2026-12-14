@@ -1,0 +1,36 @@
+# 引用与论证范围
+
+[回到总览](README.md) · [BibTeX 条目](references.bib)
+
+这里按用途列出原始问题和使用的结果。猜想、问题、表格及页码均按所链预印本 v1 的正文编号。预印本的后续版本和独立工作可能有新进展。列出一个问题的原文，无法保证本手稿是最早的解答。
+
+## 二项式系数
+
+**Chan-Liang Chung**，[*On the greatest common divisor of central binomial coefficients with coprime lower and upper indices*](https://arxiv.org/abs/2612.11603v1)，2026 年 12 月 7 日。
+
+| 位置 | 采用的内容 |
+| --- | --- |
+| [第 1–4 页](https://arxiv.org/pdf/2612.11603v1#page=1) | 中央区间与互素下标。Kummer 定理的借位表述及引理 3.1 的赋值等式 |
+| [第 8–9 页](https://arxiv.org/pdf/2612.11603v1#page=8) | 定理 4.5 对 $2^r+2$ 其他素因子的处理 |
+| [第 10 页](https://arxiv.org/pdf/2612.11603v1#page=10) | 猜想 5.2 |
+| [第 11 页](https://arxiv.org/pdf/2612.11603v1#page=11) | 猜想 5.3、$k=c+9m$ 的三进制条件、先前的计算范围，以及随后提出的偶数问题。原文已给出 $42$ 的例子 |
+
+[第一份手稿](binomial/proof.pdf)负责反例、两个无穷族和密度估计。[第二份数论手稿](ternary/proof.pdf)沿用 Chung 的三进制条件，另行论证幂次界、有限证书及素数参数判据。两者均保留了猜想 5.3 在一般情形下的未决部分。
+
+- E. E. Kummer，[1852 年论文](https://doi.org/10.1515/crll.1852.44.93)，*J. Reine Angew. Math.* 44，93–146。手稿采用 Chung 介绍的现代借位表述。
+- D. J. Newman，[*Simple Analytic Proof of the Prime Number Theorem*](https://doi.org/10.1080/00029890.1980.11995126)，*Amer. Math. Monthly* 87 (1980)，693–696。作为素数定理的一种证明，应用处为 $n-P=o(n)$。
+- Jitsuro Nagura，[*On the interval containing at least one prime number*](https://doi.org/10.3792/pja/1195570997)，*Proc. Japan Acad.* 28 (1952)，177–181。用于 $y\ge25$ 时 $(y,6y/5)$ 中有素数的显式结论。
+
+## 局部着色有根树和森林
+
+- **Eunmi Kim 与 Seonjeong Park**，[*Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds*](https://arxiv.org/abs/2612.15972v1)，2026 年 12 月 10 日。[第 2 页](https://arxiv.org/pdf/2612.15972v1#page=2)的定理 1.2–1.3 及其讨论已给出双色比值的上界、固定颜色时的最终对数凸性及三色若干小项。[第 11–15 页](https://arxiv.org/pdf/2612.15972v1#page=11)的命题 3.3 和第 4 节解释孩子的颜色分组、稳定性与生成函数。[第 16 页](https://arxiv.org/pdf/2612.15972v1#page=16)是猜想 4.2。
+- **Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park**，[*On the enumeration of Fano Bott manifolds*](https://arxiv.org/abs/2106.12788v1)，2021 年 6 月 24 日。[第 7–8 页](https://arxiv.org/pdf/2106.12788v1#page=7)的问题 4.5 与表 1 已给出原问题与前十项数据。[出版版本](https://doi.org/10.1007/978-3-031-57204-3_6)收入 *Toric Topology and Polyhedral Products* (2024)，107–119。
+- Philippe Flajolet 与 Robert Sedgewick，[*Analytic Combinatorics*](https://doi.org/10.1017/CBO9780511801655)，Cambridge University Press，2009。见[作者公开的书稿](https://ac.cs.princeton.edu/home/AC.pdf)第 27 页定理 I.1 的多重集公式，以及第 VI 章的奇点分析背景。
+
+[森林手稿](forest/proof.pdf)给出统一的数值常数、解析延拓、积分余项和有限截断的论证，并据此判定所有下标。原作者提出的组合注入仍值得研究。
+
+## 软件、署名与审阅
+
+数值证书可在本地离线复核。[GNU MP](https://gmplib.org/manual/) 用于 C++ 大整数计算。寻找三进制候选指数时使用了 SymPy 1.14.0，参见 Aaron Meurer 等，[*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103)，*PeerJ Computer Science* 3 (2017)，e103。验证器不需要安装 SymPy。
+
+这些手稿、代码和说明由 AI 参与推导、撰写、排版及核验。相同结论的不同计算程序可降低实现错误的风险，无法代替独立同行评审。引用此仓库的工作时，建议同时标明具体文件、Git 提交和上游问题的来源，直接引用原作者给出的定义或定理时应查阅原文。

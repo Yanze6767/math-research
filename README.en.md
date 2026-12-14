@@ -2,7 +2,7 @@
 
 [中文导读](README.md) · [Number theory PDF](binomial/proof.pdf) · [Combinatorics PDF](forest/proof.pdf)
 
-Two **unreviewed, AI-assisted research drafts** in Chinese with source files and reproducible finite checks. The statements refer to the specific preprint versions linked below. No claim of priority is made.
+**Unreviewed, AI-assisted research drafts** in Chinese with source files and reproducible finite checks. The statements refer to the specific preprint versions linked below. No claim of priority is made. See [source notes](SOURCES.md) and the [BibTeX file](references.bib).
 
 ## A counterexample with eight candidates
 
@@ -18,9 +18,13 @@ Here $b=62$ and $p=10460353873$. For an admissible $k$, the exponent of 3 in the
 
 [The manuscript](binomial/proof.pdf) gives the exact gcd, infinite odd and even families, and a density-one result for Conjecture 5.3. **The last result still allows exceptional parameters.**
 
+## Exceptional exponents
+
+[Chung, §5, p. 11](https://arxiv.org/pdf/2612.11603v1#page=11) reduces Conjecture 5.3 for $n=2^{6t}+2$ to finding a coprime index using ternary digits. The [follow-up note](ternary/proof.pdf) proposes an $O(X^{1-10^{-12}})$ bound for the number of exceptions with $t\le X$. Independently, a [finite certificate](ternary/README.md) covers every $1\le t\le 3^{105}$. The note also proves the conjectured equality whenever $6t-1$ is prime. The unrestricted conjecture remains open in this work.
+
 ## Two counting sequences
 
-Write $t_n$ and $f_n$ for the numbers of locally colored rooted trees and forests on $n$ vertices, respectively. The [second note](forest/proof.pdf) proposes a computer-assisted proof of [Kim and Park, Conjecture 4.2](https://arxiv.org/abs/2612.15972v1). The threshold for $t_n>2f_{n-1}$ is 12 for three colors, 10 for four colors, and 9 for five or more colors. The upper bound $t_n<3f_{n-1}$ holds throughout these cases.
+Write $t_n$ and $f_n$ for the numbers of locally colored rooted trees and forests on $n$ vertices, respectively. The [forest note](forest/proof.pdf) proposes a computer-assisted proof of [Kim and Park, Conjecture 4.2](https://arxiv.org/abs/2612.15972v1). The threshold for $t_n>2f_{n-1}$ is 12 for three colors, 10 for four colors, and 9 for five or more colors. The upper bound $t_n<3f_{n-1}$ holds throughout these cases.
 
 For two colors, [Cho et al., Question 4.5](https://arxiv.org/abs/2106.12788v1) asks about ratios of consecutive counts. The draft proves strict log-convexity for the forest counts and identifies all decreases of the tree ratios at indices 3, 5 and 7.
 
@@ -28,4 +32,4 @@ For two colors, [Cho et al., Question 4.5](https://arxiv.org/abs/2106.12788v1) a
 
 Run `python3 binomial/check.py` with Python 3.8+ for the counterexample. Run `make check` from the repository root for all finite checks. This also requires GNU Make, a C++17 compiler and the GMP development libraries. The two counting algorithms are compared on 18,000 pairs. The computations do not certify the analytic arguments.
 
-To rebuild both PDFs, run `make pdf` with XeLaTeX and the Noto Serif CJK SC and Noto Sans CJK SC fonts installed. Corrections with page numbers or reproducible examples are welcome.
+To rebuild the PDFs, run `make pdf` with XeLaTeX and the Noto Serif CJK SC and Noto Sans CJK SC fonts installed. Corrections with page numbers or reproducible examples are welcome.

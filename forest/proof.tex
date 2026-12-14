@@ -10,7 +10,7 @@
 \usepackage[colorlinks=true,urlcolor=sea,pdftitle={局部着色有根森林的计数比与严格对数凸性}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}组合枚举\quad / \quad 局部着色有根森林}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.13}
+\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
 \fancyfoot[R]{\small\color{sea}\thepage}
 \fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -31,7 +31,7 @@
 {\sffamily\bfseries\color{ink}\fontsize{20}{26}\selectfont 局部着色有根森林的计数比与严格对数凸性\par}
 {\color{sea}Kim–Park 猜想 4.2 与 Cho 等人问题 4.5 的一个计算机辅助证明方案\par}
 \medskip
-给一棵无标号、无序的有根树的每条边涂上 $m$ 种颜色之一。在每个顶点，可以把它通向所有孩子的边的颜色同时做一次置换。各顶点的置换彼此独立。把同构和这些置换视为等价。记 $t_n$ 为 $n$ 个顶点的树的等价类数，$f_n$ 为这些树组成的无序森林的等价类数，$f_0=1$。下文省略上标 $(m)$。
+沿用 [1] 的定义，给一棵无标号、无序的有根树的每条边涂上 $m$ 种颜色之一。在每个顶点，可以把它通向所有孩子的边的颜色同时做一次置换。各顶点的置换彼此独立。把同构和这些置换视为等价。记 $t_n$ 为 $n$ 个顶点的树的等价类数，$f_n$ 为这些树组成的无序森林的等价类数，$f_0=1$。下文省略上标 $(m)$。
 
 \subh{定理一\quad 计数比的精确分界}
 对 $m\ge3$，所有 $n\ge1$ 均有 $t_n<3f_{n-1}$。并且
@@ -46,7 +46,7 @@
 首次越过 $2$ 的下标 $N_m$ & $12$ & $10$ & $9$\\ \bottomrule
 \end{tabular}
 \end{center}
-这给出文献 [1] 猜想 4.2 所要求的统一界，并把阈值按颜色数细分。最接近分界的例子之一是 $m=3$ 时，$t_{11}=34395<34400=2f_{10}$，而 $t_{12}=123998>122806=2f_{11}$。
+这给出文献 [1，第 16 页] 猜想 4.2 所要求的统一界，并把阈值按颜色数细分。最接近分界的例子之一是 $m=3$ 时，$t_{11}=34395<34400=2f_{10}$，而 $t_{12}=123998>122806=2f_{11}$。
 
 \subh{定理二\quad 比值在哪里下降}
 对每个 $m\ge2$，恒有 $f_n^2<f_{n-1}f_{n+1}$（$n\ge1$）。对树，$t_n^2<t_{n-1}t_{n+1}$（$n\ge2$），仅有下表列出的例外，在例外处均为严格反向。
@@ -57,7 +57,7 @@
 $t_{n+1}/t_n<t_n/t_{n-1}$ 的全部下标 $n$ & $3,5,7$ & $3$ & $3,5$\\ \bottomrule
 \end{tabular}
 \end{center}
-特别地，[2] 问题 4.5 中的森林比值严格递增，树比值出现三次下降。第一次下降 $3>7/3$ 已可直接从 [2] 表 1 读出。两序列均小于 $4$ 的部分已由 [1] 证明。
+特别地，[2] 问题 4.5 中的森林比值严格递增，树比值出现三次下降。第一次下降 $3>7/3$ 已可直接从 [2] 表 1 读出。比值的上界和最终递增性已见 [1，定理 1.2–1.3]。
 
 \subh{证明路线}
 把生成函数延拓到沿正实轴切开的圆盘，用切口两侧的虚部表示系数。两个计数差的生成函数在切口上岸都有正虚部。对对数凸性，正测度的矩给出定量下界。外圆的贡献按指数衰减，由此把无限问题压到下标 $900$ 以内。最后用整数递推及颜色数的单调性完成有限检验。本文没有构造 [1] 所期待的组合注入。
@@ -68,7 +68,7 @@ $t_{n+1}/t_n<t_n/t_{n-1}$ 的全部下标 $n$ & $3,5,7$ & $3$ & $3,5$\\ \bottomr
  R(z)=\sum_{j\ge2}T(z^j)/j,\quad
  H_k(z,u)=[w^k]\exp\left(w e^u+\sum_{j\ge2}F(z^j)w^j/j\right).
 \]
-根的孩子按边色分成 $m$ 个森林，可以有空森林，槽位无序。由多重集生成函数（亦见 [1] 第 4 节），
+根的孩子按边色分成 $m$ 个森林，可以有空森林，槽位无序。按 [1，第 4 节] 的循环指标公式和 [3，定理 I.1] 的多重集公式，
 \[
  T=zH_m(z,U),\qquad U=G(z,U),\qquad G(z,u)=R(z)+zH_m(z,u).
 \]
@@ -260,7 +260,7 @@ $\Lambda(w)=\Ima w-(v/b)\Rea w$，由 (2) 得 $\Lambda(G(p,u))>0$。又
 
 逐一计算 $2\le m<20$。对全部 $m\ge20$，用 $m=20$ 作计数下界，用无限制模型作上界。在每条要验证的严格不等式中，较大端取下界，较小端取上界。所附程序逐项验证了定理一至 $n=900$，定理二至中心下标 $899$，无遗漏。由此得到两定理。\hfill$\square$
 \newpage
-\hd{附录\quad 可复核性与文献}
+\hd{附录 A\quad 可复核性}
 \subh{怎样复算}
 附件 \texttt{bounds.py} 使用 Python 标准库的有理数类型核对数值界。\texttt{verify.cpp} 使用 GMP 任意精度整数，检查每一次除法整除，并在任何断言失败时退出。用下列命令即可重新运行。
 \begin{verbatim}
@@ -286,10 +286,24 @@ g++ -std=c++17 -O3 product.cpp -lgmpxx -lgmp -o product
 \subh{补充核对问题 4.5 的上界}
 当 $m=2$ 时，(4) 和 $\rho>.25$ 给出 $f_n,t_n=O(\rho^{-n})$。如果某条最终严格递增的比值序列在递增段达到 $4$，此后计数至少按 $4^n$ 增长，矛盾。树序列最初的有限项也小于此界，可见 [2] 表 1。这给出 [1] 已证上界的另一个推导。
 
-\subh{文献与范围}
-[1] Eunmi Kim 与 Seonjeong Park，\textsf{Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds}。\par \arx{2612.15972v1}，2026 年 12 月 10 日提交。参见定理 1.2、定理 1.3、第 4 节和猜想 4.2。
+\newpage
+\hd{附录 B\quad 来源、沿用的结果与本文范围}
+\subh{问题与已知结论}
+[2] 第 7 页问题 4.5 询问双色树与森林的相邻计数比是否递增、有上界 $4$。第 8 页表 1 已给出前十项，足以读出树比值的几次下降。本文对全部下标给出判定。
 
-[2] Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park，\textsf{On the enumeration of Fano Bott manifolds}。\par \arx{2106.12788v1}，2021 年。参见问题 4.5 和表 1。
+[1] 第 2 页定理 1.2 及紧随其后的推论给出双色比值的上界，并讨论了三色时 $n\le12$ 的数值。定理 1.3 证明每个固定颜色数下的最终对数凸性。第 16 页猜想 4.2 给出多色计数比的目标不等式。本文没有把已知的最终性质当作新的结论。
+
+\subh{证明的起点}
+局部颜色等价、把孩子按边色划分的解释、颜色数充分大时的稳定性以及树和森林生成函数，分别见 [1] 第 2 页、第 11 页命题 3.3 的证明和第 12–15 页第 4 节。这里写成 $U=\log F$ 的隐式方程。一般的无标号多重集母函数见 [3] 第 27 页定理 I.1，复积分取系数与变形的背景可参见第 VI 章。
+
+本文需要另行论证的是对所有颜色数统一有效的延拓和数值界、带外圆余项的积分估计、$n=900$ 的截断及截断以下的逐项检验。这些步骤决定了前文的精确阈值与例外表。
+
+\subh{文献}
+[1] Eunmi Kim 与 Seonjeong Park，\textsf{Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds}。\par \arx{2612.15972v1}，2026 年 12 月 10 日。
+
+[2] Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park，\textsf{On the enumeration of Fano Bott manifolds}。\par \arx{2106.12788v1}，2021 年 6 月 24 日。另见 2024 年出版的章节，\textsf{Toric Topology and Polyhedral Products}，107–119，\href{https://doi.org/10.1007/978-3-031-57204-3_6}{doi:10.1007/978-3-031-57204-3\_6}。本文的问题编号、表号及页码以预印本 v1 为准。
+
+[3] Philippe Flajolet 与 Robert Sedgewick，\textsf{Analytic Combinatorics}，Cambridge University Press，2009。\href{https://doi.org/10.1017/CBO9780511801655}{doi:10.1017/CBO9780511801655}，另有\href{https://ac.cs.princeton.edu/home/AC.pdf}{作者提供的在线文本}。
 
 本文针对上述版本的表述。检索结果不能排除已有独立解答。本文是待审阅的研究草稿，不主张优先权。
 \end{document}

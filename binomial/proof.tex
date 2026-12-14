@@ -10,7 +10,7 @@
 \usepackage[colorlinks=true,urlcolor=sea,pdftitle={中央区间二项式公因数的反例与密度定理}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}初等数论\quad / \quad 二项式系数与互素下标}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.13}
+\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
 \fancyfoot[R]{\small\color{sea}\thepage}
 \fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -35,7 +35,7 @@
 \[
  G(n)=\gcd\left\{\binom nk : b<k<P,\ \gcd(k,n)=1\right\}.
 \]
-Chung 猜想 5.2 断言，当 $n>2$ 为奇数且不是素数幂时，$G(n)=np$。下面给出反例及其推广。第 2 页还回答了偶数情形的一个存在性问题，后半篇给出猜想 5.3 的密度结果。
+Chung [1，第 10 页] 猜想 5.2 断言，当 $n>2$ 为奇数且不是素数幂时，$G(n)=np$。下面给出反例及其推广。第 2 页还回答了偶数情形的一个存在性问题，后半篇给出猜想 5.3 的密度结果。
 
 \subh{反例}
 取 $n=3^{21}+3^6+3=10460353935$。经试除可验证
@@ -47,7 +47,7 @@ Chung 猜想 5.2 断言，当 $n>2$ 为奇数且不是素数幂时，$G(n)=np$�
  \nu_3\binom nk=1+\nu_3\binom{n-1}{k-1},
  \qquad n-1=3^{21}+3^6+2. \tag{1}
 \]
-由 Kummer 定理，右端第二项为零当且仅当三进制下从 $n-1$ 减去 $k-1$ 无须借位。又因 $3\nmid k$，只可能有 $k=c+i3^6+j3^{21}$，其中 $c=1,2$，$i,j=0,1$。这八个候选全部被排除。
+由 Kummer 定理 [2] 及 [1，引理 3.1]，右端第二项为零当且仅当三进制下从 $n-1$ 减去 $k-1$ 无须借位。又因 $3\nmid k$，只可能有 $k=c+i3^6+j3^{21}$，其中 $c=1,2$，$i,j=0,1$。这八个候选全部被排除。
 \begin{center}
 \begin{tabular}{c c l}
 \toprule
@@ -78,14 +78,14 @@ $1,1$ & $n-2,n-1$ & 过大\\ \bottomrule
 \]
 故 $5,43$ 都整除 $n$。又 $n\equiv7\pmod8$，所以 $n-1$ 是大于 $2$ 且不被 $4$ 整除的偶数，不能是素数幂。于是 $b\ge2$。和第 1 页完全相同，$k=1,2,n-2,n-1$ 均在区间外，$3^a+1,3^a+2$ 及其关于 $n$ 的补数与 $n$ 均不互素，故 $\nu_3(G(n))\ge2$。
 
-由素数定理，$b=o(n)$。而 $3^{a-1}/n\to1/(3^{16}+3)>0$。对充分大的 $j$，$b<3^{a-1}$，所以 $P>3^d$，$p\ne3$。取 $k=3^{a-1}+1$，它在中央区间内，由 $n-3k=3^d$ 知它与 $n$ 互素。从 $n-1$ 减去 $k-1=3^{a-1}$ 恰好借位一次。故 $\nu_3(G(n))=2$，$\nu_3(np)=1$。这证明了存在无穷多个反例。
+由素数定理 [3]，$b=o(n)$。而 $3^{a-1}/n\to1/(3^{16}+3)>0$。对充分大的 $j$，$b<3^{a-1}$，所以 $P>3^d$，$p\ne3$。取 $k=3^{a-1}+1$，它在中央区间内，由 $n-3k=3^d$ 知它与 $n$ 互素。从 $n-1$ 减去 $k-1=3^{a-1}$ 恰好借位一次。故 $\nu_3(G(n))=2$，$\nu_3(np)=1$。这证明了存在无穷多个反例。
 
 \subh{偶数问题}
-Chung 在猜想 5.3 后问，除 $2^r+2$ 以外，是否有无穷多个偶数满足 $G(n)\ne np$。答案是肯定的。取
+Chung [1，第 11 页] 在猜想 5.3 后问，除 $2^r+2$ 以外，是否有无穷多个偶数满足 $G(n)\ne np$。答案是肯定的。取
 \[
  u\ge3\text{ 为奇数},\qquad x=2^u,\qquad n=5x+2.
 \]
-$n-2$ 有两个非零二进制位，$n$ 被 $3$ 整除。由 Nagura 定理（$y\ge25$ 时 $(y,6y/5)$ 内有素数），取 $y=4x$ 得 $P>4x$，故 $p$ 为奇素数，$b<x+2$。
+$n-2$ 有两个非零二进制位，$n$ 被 $3$ 整除。由 Nagura 定理 [4]（$y\ge25$ 时 $(y,6y/5)$ 内有素数），取 $y=4x$ 得 $P>4x$，故 $p$ 为奇素数，$b<x+2$。
 
 对合格的奇数 $k$，$\nu_2\binom nk=1+\nu_2\binom{n-1}{k-1}$。因 $n-1=4x+x+1$，不借位只能是 $k=1,1+x,1+4x,n-1$。首尾不在区间内，另两个都被 $3$ 整除。再取 $k=2x+1$，显然 $b<k<P$，且 $n-2k=x$，所以它与 $n$ 互素。减去 $k-1=2x$ 恰好借位一次。因此
 \[
@@ -102,7 +102,7 @@ $n-2$ 有两个非零二进制位，$n$ 被 $3$ 整除。由 Nagura 定理（$y\
 特别地，猜想成立的 $t$ 具有自然密度 $1$。这个结论不排除稀疏的例外。
 
 \subh{化为三进制选位问题}
-先复述并核实原文定理 4.5 中所需的归约。$n-1=(4^t+1)(4^{2t}-4^t+1)$ 的两个因子互素且均大于 $1$（公因子整除 $3$，而 $4^t+1\equiv2\bmod3$）。$n$ 同时被 $2,3$ 整除，故 $P=2^r$，$b=2$。
+以下复述并核实 [1，定理 4.5 及第 11 页] 的归约。$n-1=(4^t+1)(4^{2t}-4^t+1)$ 的两个因子互素且均大于 $1$（公因子整除 $3$，而 $4^t+1\equiv2\bmod3$）。$n$ 同时被 $2,3$ 整除，故 $P=2^r$，$b=2$。
 \begin{itemize}
 \item $n-1=2^r+1$。若 $k$ 合格，$k-1$ 为正偶数，设其最低非零位在第 $j$ 位（从 $0$ 起）。则二进制借位数为 $r-j$。$j=r-1$ 只会给出 $k=n/2$，不合格。取 $k=2^{r-2}+1$ 则 $4k-n=2$，故 $\nu_2(G(n))=3$。
 \item 对任意奇素数 $q\le n$ 且 $q\nmid n$，取不超过 $n$ 的最大 $q$ 幂，和第 1 页一样可排除 $q$。若奇素数 $q\mid n$ 且 $q\ne3$，则 $q\ge7$，因为 $2^{6t}+2\not\equiv0\bmod5$。取 $k=5$，从 $n-1$ 减去 $4$ 无须在 $q$ 进制借位，故 $\nu_q(G(n))=\nu_q(n)$。
@@ -180,4 +180,24 @@ $n-2$ 有两个非零二进制位，$n$ 被 $3$ 整除。由 Nagura 定理（$y\
 这就证明了 (2)。\hfill$\square$
 
 {\small\color{sea}原问题见 Chung，\arx{2612.11603v1}，第 10–11 页。反例的整数检验见附件。本文未断言猜想 5.3 对全部 $t$ 成立，也未给出偶数例外全集或所有素数的指数上界。}
+\newpage
+\hd{附录\quad 问题来源与引用}
+\subh{沿用的结果}
+中央区间及互素下标的定义见 [1] 第 2–3 页，赋值等式 (1) 及其无借位条件见 [1] 第 4 页引理 3.1。第 1 页排除其他素数所用的最高位方法也见 [1] 第 3–4 页。第 2 页的偶数问题在 [1] 第 11 页，原文已列出 $42$，并指出二进制非零位稀少造成的限制。
+
+$2^r+2$ 这一族的归约见 [1] 第 8–9 页定理 4.5 及第 11 页猜想 5.3 后的讨论。特别是 $k=c+9m$、$c=1,2$、$m\preceq_3 M$ 的刻画出自 Chung。本文的 (3) 只取其中一支。
+
+\subh{本文承担的论证}
+第 1–2 页给出具体奇数反例、无穷族及相应赋值。第 3–5 页从上述归约出发，论证数字选取、筛选和例外集估计。另一份手稿 \texttt{ternary/proof.pdf} 进一步给出幂次界和有限范围的证书。两篇均未证明猜想 5.3 的全称命题。
+
+\subh{文献}
+[1] Chan-Liang Chung，\textsf{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}，\arx{2612.11603v1}，2026 年 12 月 7 日。以下页码均按该版正文。
+
+[2] E. E. Kummer，\textsf{Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen}，\textsf{J. Reine Angew. Math.} 44 (1852)，93–146。\href{https://doi.org/10.1515/crll.1852.44.93}{doi:10.1515/crll.1852.44.93}。本文采用 [1] 第 1–2、4 页的现代借位表述。
+
+[3] D. J. Newman，\textsf{Simple Analytic Proof of the Prime Number Theorem}。\par \textsf{Amer. Math. Monthly} 87 (1980)，693–696。\href{https://doi.org/10.1080/00029890.1980.11995126}{doi:10.1080/00029890.1980.11995126}。此处作为素数定理的一种证明。对任何固定 $0<\varepsilon<1$，$\pi(n)-\pi((1-\varepsilon)n)\sim\varepsilon n/\log n$，即得 $b=o(n)$。
+
+[4] Jitsuro Nagura，\textsf{On the interval containing at least one prime number}，\textsf{Proc. Japan Acad.} 28 (1952)，177–181。\href{https://doi.org/10.3792/pja/1195570997}{doi:10.3792/pja/1195570997}。
+
+{\small\color{sea}本文由 AI 辅助推导、撰写与编程。引用的版本与命题定位见上。独立解答可能已存在，本文不作优先权声明。}
 \end{document}

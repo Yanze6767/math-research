@@ -1,0 +1,302 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{sea}{HTML}{006D70}
+\definecolor{ink}{HTML}{162E44}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={三进制选位与 Chung 猜想 5.3 的例外集}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}解析数论\quad / \quad 三进制选位与例外集}
+\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.32}
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\newcounter{notesection}
+\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\coef}[1]{[z^{#1}]}
+\begin{document}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Pt}{\mathbb P_t}
+\newcommand{\Et}{\mathbb E_t}
+\newcommand{\alphaT}{\log_3 2}
+\pdfbookmark[1]{主要结论}{overview}
+{\sffamily\bfseries\color{ink}\fontsize{19}{26}\selectfont 三进制选位与 Chung 猜想 5.3 的例外集\par}
+{\color{sea}从密度为一到幂次界\quad / \quad \arx{2612.11603v1} 第 11 页\par}
+
+给定正整数 $t$，记 $r=6t$，$n=2^r+2$，并令
+\[
+ G(n)=\gcd\left\{\binom nk:2<k<2^r,\ \gcd(k,n)=1\right\}.
+\]
+Chung [1，第 11 页] 猜想 5.3 预言 $G(n)=4n$。这里的下标范围正是原文的中央区间。事实上，$n$ 同时被 $2,3$ 整除，而 $n-1=(4^t+1)(4^{2t}-4^t+1)$ 是两个互素且大于 $1$ 的整数之积，所以不超过 $n$ 的最大素数幂为 $2^r$。
+
+\subh{定理}
+下列估计成立，其中可以取 $\delta=10^{-12}$：
+\[
+ \boxed{\#\{1\le t\le X:G(2^{6t}+2)\ne4(2^{6t}+2)\}
+      \ll X^{1-\delta}.} \tag{1}
+\]
+这改进了本仓库前一篇手稿 \texttt{binomial/proof.pdf} 中的 $X\exp(-c(\log X)^{1/3})$ 型界。另外，第 6–7 节的有限证书验证所有 $1\le t\le 3^{105}$。两项结果都不能排除更大的例外。
+
+\subh{所用的充分条件}
+令 $M=(64^t-1)/9$，所以 $n=9M+3$。以 $\preceq_3$ 表示三进制逐位不超过。按 [1，第 11 页]，只需找到
+\[
+ 0<m<M,\quad m\preceq_3 M,\quad k=2+9m,\quad \gcd(k,n)=1. \tag{2}
+\]
+这是因为 $k$ 在所需区间内，且从 $n-1=9M+2$ 减去 $k-1$ 不借位。由 Kummer 定理 [2] 及 $k\binom nk=n\binom{n-1}{k-1}$，此时 $\nu_3\binom nk=1$。对任一合格 $k$，这个指数至少为 $1$。其他素数的归约见 Chung 定理 4.5，也可直接验证。
+\begin{itemize}
+\item 对 $2$，设 $j=\nu_2(k-1)$。从 $2^r+1$ 减去 $k-1$ 需借位 $r-j$ 次。$j=r-1$ 只会给出不合格的 $n/2$。取 $k=2^{r-2}+1$ 达到最小指数 $3$。
+\item 对奇素数 $q\mid n$ 且 $q\ne3$，因 $5\nmid n$，取 $k=5$ 即得最小指数 $\nu_q(n)$。对 $q\le n$ 为不整除 $n$ 的奇素数，取不超过 $n$ 的最大 $q$ 幂作 $k$，在所需区间内，减去它无借位。
+\end{itemize}
+因此 (2) 足以给出 $G(n)=4n$。下文所有无底数标记的对数为自然对数。
+\newpage
+\hd{1\quad 从参数到独立数字}
+令 $t$ 在 $1,\ldots,\lfloor X\rfloor$ 中均匀抽取。取
+\[
+ L=\left\lfloor\frac{\log_3 X}{3}\right\rfloor,\qquad
+ D=\exp(10^{-8}L),\qquad Y=D^{1/70}.
+\]
+下文均可假定 $X$ 充分大。记 $U_0,\ldots,U_{L-1}$ 为 $M$ 从低到高的前 $L$ 位三进制数字。提升指数引理给出
+\[
+ \nu_3(64^s-1)=2+\nu_3(s)\quad(s\ge1).
+\]
+因此 $t\mapsto M$ 在模 $3^L$ 意义下是双射。若取完整周期，$U_j$ 独立且均匀。在实际区间内，对于只依赖这些低位的非负量，平均值至多是完整周期平均值的两倍。
+
+\subh{选位规则}
+固定 $t$，按照下表独立选取 $V_j$，有两个选项时各取一半概率。
+\[
+\begin{array}{c|ccc}
+ U_j&0&1&2\\\hline
+ V_j&0&0,1&1,2
+\end{array}
+ \qquad m=\sum_{j=0}^{L-1}V_j3^j,\qquad k=2+9m.
+\]
+记固定 $t$ 后仅对选位取的概率和期望为 $\Pt,\Et$。必有 $m\preceq_3 M$。若 $t>L$，则 $M>3^L$。若还能避开素数 $2$，则 $m$ 为奇数且非零。$3$ 自动不整除 $k$。
+
+\subh{好参数}
+把最低的 $4N$ 位分为 $N=\lfloor L/4\rfloor$ 个四位块。称四位全为零的块为空块。若空块不超过 $N/40$ 个，称 $t$ 为好参数。完整周期下空块数 $Z$ 服从二项分布，成功概率为 $1/81$。对 $2^Z$ 用 Markov 不等式，
+\[
+ \PP(t\text{ 不好})\le2\left(\frac{82}{81}\,2^{-1/40}\right)^N
+ \ll \exp(-10^{-3}L). \tag{3}
+\]
+对于好参数，我们将证明所有与 $3$ 互素的模数直到 $D$ 的误差总和很小，
+\[
+ \sum_{\substack{d\le D\\3\nmid d}}
+ \left|\Pt(d\mid k)-1/d\right|\ll L^{-2}. \tag{4}
+\]
+关键是同时估计多个分母上的 Fourier 系数。把每个分母单独估计再相加，通常不能达到这里要求的范围。
+\newpage
+\hd{2\quad 小分母与单个频率}
+以下固定好参数 $t$。写 $e(x)=\exp(2\pi\ii x)$，$\norm{x}$ 为到最近整数的距离。设
+\[
+ F(\theta)=\big|\Et e(\theta k)\big|
+ =\prod_{j:U_j\ne0}|\cos(\pi\,9\cdot 3^j\theta)|.
+\]
+令 $B=81$，$x_s=9\cdot3^{4s+3}\theta\bmod1$，$0\le s<N$。则 $x_{s+1}=Bx_s\bmod1$。第 $s$ 块内任一非零位对应的频率到整数的距离，至少为 $\norm{x_s}/27$。由 $|\cos\pi x|\le\exp(-2\norm{x}^2)$ 得到
+\[
+ F(\theta)\le\prod_{s\ \text{非空}}
+     \exp\left(-2\norm{x_s}^2/27^2\right). \tag{5}
+\]
+
+\subh{小分母}
+设 $\theta=h/q$ 已约分，$2\le q\le L^6$，$3\nmid q$。取
+\[
+ H=\lceil\log_B q\rceil+2,\qquad R=\lfloor H/20\rfloor .
+\]
+在任何连续 $H$ 个块中，至少一次有 $\norm{x_s}\ge1/(2B)$。否则各距离从至少 $1/q$ 开始，每步恰乘以 $B$，不可能连续保持这么小。
+
+把所有块按顺序分成长度 $H+R$ 的组，舍去最后不足一组的部分。在每组最后 $H$ 个块中取上述位置 $s$。则它及前 $R$ 个位置都在本组内，距离均至少为 $1/(2B^{R+1})$。这些位置总数至少为
+\[
+ \left\lfloor\frac{N}{H+R}\right\rfloor(R+1)\ge N/21-O(\log L).
+\]
+即使减去全部空块，仍剩至少 $N/60$ 个非空位置。由于 $B^R\ll q^{1/20}$，(5) 给出一致估计
+\[
+ F(h/q)\le\exp(-c_1 Lq^{-1/10})\le\exp(-c_1L^{2/5}) \tag{6}
+\]
+其中 $c_1>0$ 为绝对常数。这里没有假设非空位置彼此独立。只要求空块比例至多为 $1/40$。
+
+\subh{为什么还需要另一种估计}
+当分母随 $L$ 指数增长时，(6) 的推导无法提供足够的衰减。下一页利用不同既约分数的间距，控制成组的频率总量。
+\newpage
+\hd{3\quad 大分母上的合计估计}
+给定 $L^6\le Q\le D$，令 $\mathcal R$ 为所有 $Q<q\le2Q$、$3\nmid q$、$1\le h<q$ 的既约分数 $h/q$ 的集合。我们证明
+\[
+ \sum_{\theta\in\mathcal R} F(\theta)\ll Q^{1/2}. \tag{7}
+\]
+取 $K=\lceil\log_B(4Q^2)\rceil+1$，把 $N$ 个块分成 $J=\lfloor N/K\rfloor$ 个长度为 $K$ 的区间，尾部舍去。对充分大的 $L$，
+\[
+ J\ge4\cdot10^7,\qquad \frac{N}{40JK}<\frac1{30}.
+\]
+这两式由 $K\le2\cdot10^{-8}L/\log B+O(1)$ 得到。每个区间 $I$ 在 (5) 中的乘积记为 $W_I$，空块对应因子为 $1$，空块数记为 $b_I$。由 Hölder 不等式，
+\[
+ \sum_{\theta\in\mathcal R}F(\theta)
+ \le\prod_I\left(\sum_{\theta\in\mathcal R}W_I(\theta)^J\right)^{1/J}.
+\]
+
+\subh{一段区间的估计}
+设 $I$ 从第 $s$ 块开始。$\theta\mapsto x_s$ 在 $\mathcal R$ 上是置换，因为乘数是 $3$ 的幂。不同 $x_s$ 的间距至少为 $1/(4Q^2)$。按 $x_s$ 在 $B$ 进制的前 $K$ 位分箱，每箱至多一个点。第 $j+1$ 位等于 $\lfloor B x_{s+j}\rfloor$。若该位既非 $0$ 也非 $B-1$，则 $\norm{x_{s+j}}\ge 1/B$。
+
+因此，将所有可能的数字串相加，每个空块的代价是 $B$，非空块的代价至多为
+\[
+ C=2+(B-2)\exp\left(-2J/(27^2B^2)\right)<2.1<B^{1/5}.
+\]
+于是 $\sum_{\mathcal R} W_I^J\le B^{b_I} C^{K-b_I}$。代回并用 $\sum_I b_I\le N/40$，得到
+\[
+ \sum_{\mathcal R} F\le B^{K/5+N/(40J)}
+ \le B^{K(1/5+1/30)}\le B^{K/4}\ll Q^{1/2}.
+\]
+\subh{合并分母}
+对 $d$ 进行 Fourier 反演，把 $h/d$ 约分为分母 $q$ 的分数。每个分数所获总权重为 $\sum_{d\le D,\ q\mid d}1/d\ll L/q$。因此 (4) 左侧至多为
+\[
+ O\left(L\left(L^6 e^{-c_1L^{2/5}}+
+ \sum_{j\ge0}(2^jL^6)^{-1/2}\right)\right)=O(L^{-2}),
+\]
+其中只对起点不超过 $D$ 的二倍区间使用 (7)。
+\newpage
+\hd{4\quad 用有限容斥筛掉小素数}
+对每个好参数，我们将证明
+\[
+ \Pt(k\text{ 没有不超过 }Y\text{ 的素因子})\gg 1/L. \tag{8}
+\]
+以下给出具体的筛权，以说明为什么只需要 (4) 中的模数。
+
+\subh{两个初等估计}
+对 $z\ge2$，由 $\log(\lfloor z\rfloor!)\ge\sum_{p\le z}\lfloor z/p\rfloor\log p$ 得 $\sum_{p\le z}(\log p)/p\le2\log z$，其中 $p$ 总表示素数。故
+\[
+ \sum_{\sqrt z<p\le z}1/p\le 4,\qquad
+ \prod_{p\le Y}(1-1/p)\gg 1/\log Y .
+\]
+第二式可取 $\sigma=1+1/\log Y$，比较两个 Euler 乘积。用 $1-e^{-u}\le u$，对数之差满足
+\[
+ \sum_{p\le Y}\sum_{j\ge1}\frac{p^{-j}-p^{-j\sigma}}{j}
+ \le\frac1{\log Y}\sum_{p\le Y}\frac{\log p}{p-1}\le4,
+\]
+而 $\zeta(\sigma)\le1+\log Y$。
+
+\subh{逐组容斥}
+按 $z_i=Y^{2^{-i}}$，$i\ge0$，分组 $\mathcal P_i=\{p\ne3:z_{i+1}<p\le z_i\}$，只取非空组。令 $u_i$ 为其中整除 $k$ 的素数个数，$r_i=32+2i$。定义
+\[
+ A_i=\sum_{j=0}^{r_i}(-1)^j\binom{u_i}j,\qquad
+ E_i=\binom{u_i}{r_i+1},\qquad I_i=\mathbf1_{u_i=0}.
+\]
+由 Bonferroni 不等式 $0\le A_i-I_i\le E_i$。将乘积之差逐项展开，得到
+\[
+ \prod_i I_i\ge W:=\prod_i A_i-\sum_i E_i\prod_{j\ne i}A_j.
+\]
+把 $W$ 展开为 $\mathbf1_{d\mid k}$ 的线性组合，每个系数的绝对值至多为 $1$。这是因为每个平方自由整数唯一确定它在各组所选的素数，主项和各修正项的支持互不相交。每个 $d$ 均与 $3$ 互素，且
+\[
+ d\le Y^{\sum_{i\ge0}(33+2i)2^{-i}}=Y^{70}=D.
+\]
+因此 (4) 允许把 $W$ 的期望换成各素数以概率 $1/p$ 独立入选的模型期望，误差为 $O(L^{-2})$。
+\newpage
+\hd{5\quad 合并大小素数的估计}
+在独立模型下用 $\EE_0$ 表示期望。由上一页两式，
+\[
+ \EE_0 A_i\ge\prod_{p\in\mathcal P_i}(1-1/p)\ge e^{-8},
+ \qquad \EE_0 E_i\le\frac{4^{33+2i}}{(33+2i)!}.
+\]
+其中用了 $\log(1-u)\ge-2u$（$0\le u\le1/2$）。故
+\[
+ \EE_0W=\prod_i\EE_0 A_i
+ \left(1-\sum_i\frac{\EE_0 E_i}{\EE_0 A_i}\right)
+ \ge\tfrac12\prod_{p\le Y,\ p\ne3}(1-1/p)\gg 1/L.
+\]
+括号的估计由 $e^8\sum_{i\ge0}4^{33+2i}/(33+2i)!<1/2$ 得到。扣除 $O(L^{-2})$ 后即得 (8)。
+
+\subh{大素数}
+只需考虑 $Y<q<9\cdot3^L$ 的素数。若 $q\mid n$，则 $2^{6t-1}\equiv-1\pmod q$，故 $2$ 的阶为 $2d_q$，其中 $d_q\mid 6t-1$，从而 $\gcd(d_q,6)=1$。忽略不可能的 $q$。条件 $d_q\mid6t-1$ 限定 $t$ 在模 $d_q$ 的一个余类，与模 $3^L$ 的条件在完整周期内独立。由于 $3^Ld_q\le9\cdot3^{2L}\le\lfloor X\rfloor$，从完整周期换回实际区间至多损失因子 $2$。
+
+完整周期下，选位后的 $V_j$ 相互独立，取 $0,1,2$ 的概率依次是 $1/2,1/3,1/6$。固定较高位，令 $\ell=\min(L,\lfloor\log_3 q\rfloor)$。因为 $3^\ell\le q$，$q\mid k$ 至多容许一个低 $\ell$ 位串。故令 $\alpha=\alphaT>1/2$，有
+\[
+ \PP_{t,V}(q\mid n,\ q\mid k)\le2\cdot2^{-\ell}/d_q\ll q^{-\alpha}/d_q .
+\]
+在 $Q<q\le2Q$ 中，$d_q>\sqrt Q$ 的项对 $\sum1/d_q$ 贡献 $O(\sqrt Q)$。每个 $d\le\sqrt Q$ 对应的素数整除 $2^d+1$，至多 $O(d)$ 个。故另一部分也是 $O(\sqrt Q)$。按二倍区间求和，大素数同时整除 $n,k$ 的概率至多为 $O(Y^{1/2-\alpha})$。
+
+\subh{结论}
+若好参数 $t>L$ 不存在 (2) 中的下标，则大素数事件的条件概率由 (8) 至少为 $c/L$。故失败比例为
+\[
+ O\left(L/X+\exp(-10^{-3}L)+LY^{1/2-\alpha}\right)=O(X^{-10^{-12}}),
+\]
+最后一步使用 $(\alpha-1/2)10^{-8}/(70\cdot3\log 3)>5\cdot10^{-12}$。这证明了 (1)。\hfill$\square$
+\newpage
+\hd{6\quad 一个可复核的有限范围}
+本节与前面的渐近估计互相独立。仍采用 [1] 的归约。现在允许 $k=c+9m$ 的两支，$c=1,2$。当 $0<m<M$ 且 $m\preceq_3 M$ 时，$k-1=(c-1)+9m$ 从 $n-1=2+9M$ 中减去不借位，故只需 $k$ 为奇数且与 $n$ 互素。
+
+\subh{有限结论}
+取 $L=105$，令
+\[
+ T=3^L=125236737537878753441860054533045969266612127846243.
+\]
+下文给出一项计算机辅助证明，
+\[
+ G(2^{6t}+2)=4(2^{6t}+2)\qquad(1\le t\le T). \tag{9}
+\]
+此外，若存在更大的例外，则 $t$ 在模 $T$ 意义下只能落入至多 $564112$ 个余类。这个结论只限制可能的例外，每个余类中仍有无穷多个正整数。
+
+\subh{与参数无关的证书}
+用一列位置 $i_1\le\cdots\le i_a$ 表示 $m=\sum_j3^{i_j}$，位置从 $0$ 到 $104$，同一位置最多出现两次。固定奇数 $k=9m+1+(m\bmod 2)$。若某个正整数 $E$ 满足
+\[
+ 2^E\equiv1\pmod k,\quad
+ E_0=E/(2^{\nu_2(E)}3^{\nu_3(E)}),\quad
+ \gcd(2^{E_0}+1,k)=1, \tag{10}
+\]
+那么对所有 $t$ 都有 $\gcd(k,2^{6t}+2)=1$。事实上，若有公共素因子 $q$，它必为奇数，且 $2$ 的阶为 $2d$，其中 $d\mid6t-1$。因此 $2d\mid E$，$d\mid E_0$ 且 $E_0/d$ 为奇数。这迫使 $2^{E_0}\equiv-1\bmod q$，与 (10) 矛盾。
+
+例如 $i_1=1$ 给出 $m=3$，$k=29$，取 $E=28$，$E_0=7$ 即可。凡 $M$ 的三进制第 $1$ 位非零且 $M>3$，都可以用同一见证。这解释了为何少量证书能处理远超逐个枚举的范围。
+
+\subh{证书规模}
+文件 \texttt{patterns.txt} 每行给出位置列与 $E$。按 $a$ 从 1 至 6 统计，分别有 21、1309、3008、13309、7733、798 行。每行都由程序重新验证 (10)。对 $t>L$，有 $m<3^L<M$。因此，若低位 $U=M\bmod T$ 包含某个证书，即 $m\preceq_3 U$，结论即成立。$1\le t\le L$ 另行直接检验。
+\newpage
+\hd{7\quad 穷尽其余的低位串}
+\subh{枚举}
+令 $U=\sum_{j<L} u_j3^j$。把 $u_j=0,1,2$ 分别编码为空集、$\{2j\}$、$\{2j,2j+1\}$。逐位比较等价于集合包含。程序 \texttt{check.py} 把每个证书的最后一个编码元素与前面的集合分开，存成一条规则。当前集合包含这条规则的前部时，禁止添加它的最后一个元素。
+
+从空集开始，按编码严格递增地添加元素。允许开始更高的位置，或把刚取的 $2j$ 补为一对。每个节点本身也是一个低位串。每次添加元素时，只需检查包含新增元素的前部，此前触发的规则全部保留。每个合法串有唯一的递增添加顺序，碰到证书的那一步恰会被禁止。这样共余 $564112$ 个串，含全零串。
+
+\subh{逐个核验}
+第 1 节的双射表明，每个余串恰对应一个 $1\le t\le T$。程序每次提升七个三进制位求 $t$，最后直接检验
+\[
+ 64^t\bmod (9T)=1+9U.
+\]
+试取 $m$ 为一个或两个可用的三进制单位之和。必要时把位数增至 $169$，以模幂计算更多位。每一行都检验 $2<k<2^{6t}$，$k-1\preceq_3 n-1$ 及 $\gcd(k,64^t+2)=1$。位数固定只限制搜索手段，找不到见证时程序会报错。特别地，零串对应 $t=T$，也通过了检验。
+
+\subh{两条核对路径}
+在仓库根目录运行 \texttt{make check-ternary}。第二个程序 \texttt{audit.cpp} 直接按最高非零位和该位的重数分组。逐个尝试添加完整的非零数字，检查所有在该位置终止的模式。若数字 $1$ 已触发某个模式，就同时排除数字 $2$。这一方法不使用上面的递增编码搜索。两种算法所得的完整列表排序后逐项相同。
+
+第二个程序也用 GMP 重算 (10)、每个 $t$ 的模幂、区间、互素性和三进制借位。因核验了 $k<9\cdot3^{169}$，借位检验只需 $n-1$ 的相应低位。这就完成了 (9) 的有限核验。超出 $T$ 时，只有第 6 节的通用证书能直接复用，逐串所选的见证未必仍成立。\hfill$\square$
+\newpage
+\hd{8\quad 补充判据与文献}
+\subh{一类无限制大小的参数}
+若 $6t-1$ 为素数，则猜想成立。对 $t=1$ 取 $k=29$。对 $t\ge2$，置 $j=\nu_3(t)$，则 $M$ 的第 $j$ 位非零，取 $m=3^j$，得到
+\[
+ k=9\cdot3^j+2\le 9t+2<12t-1<2^{6t}.
+\]
+每个整除 $n$ 的奇素数 $q\ne3$ 对应的阶是 $2d$，$d\mid6t-1$。$d=1$ 只可能给出 $q=3$，故 $q\ge2(6t-1)+1=12t-1$。从而 $k$ 与 $n$ 互素。相同论证表明，只要 $6t-1$ 的最小素因子 $p_0$ 满足 $9\cdot3^j+2<2p_0+1$ 就够了。
+
+\subh{出处与范围}
+中央区间的定义、借位归约、猜想与原先的计算范围分别见 [1] 第 2–4 页、第 8–9 页以及第 11 页。特别是两支 $k=c+9m$ 均出自 [1]。原文报告对 $r\le6000$、$6\mid r$ 找到了小下标，这里用 $t=r/6$ 记参数。
+
+第 1–5 节的 Fourier 估计、分组筛选及其在此问题的应用和第 6–7 节的证书是本稿需要单独审阅的内容。所用提升式也可直接验证：若 $3\mid a$，则 $(1+a)^3-1$ 的 $3$ 进赋值比 $a$ 多一，而取与 $3$ 互素的正整数次幂时赋值不变。从 $64=1+63$ 出发即可。
+
+\subh{文献与软件}
+[1] Chan-Liang Chung，\textsf{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}，\arx{2612.11603v1}，2026 年 12 月 7 日。以下页码均按该版正文。
+
+[2] E. E. Kummer，\textsf{Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen}，\textsf{J. Reine Angew. Math.} 44 (1852)，93–146。\href{https://doi.org/10.1515/crll.1852.44.93}{doi:10.1515/crll.1852.44.93}。本文采用 [1] 第 1–2、4 页的现代借位表述。
+
+[3] Aaron Meurer 等，\textsf{SymPy: symbolic computing in Python}，\textsf{PeerJ Comput. Sci.} 3 (2017)，e103。\href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}。生成候选指数时用过 SymPy 1.14.0 的部分分解。复核只用 Python 标准库及 \href{https://gmplib.org/}{GNU MP}，不依赖分解结果或概率素性判断。
+
+{\small\color{sea}本文由 AI 辅助推导、撰写与编程。两种算法的比对是实现层面的交叉检查。全文仍需独立同行审阅，不主张优先权。}
+\end{document}

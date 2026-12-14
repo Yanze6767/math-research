@@ -1,0 +1,5 @@
+Certified universal patterns: 26178
+Low words checked individually: 564112
+Largest individual witness: 10144175740568179028790664417176723510595582355545685
+Covered every positive t through 125236737537878753441860054533045969266612127846243
+Independent C++ audit: 105 small exponents and 564112 surviving words, all witnesses valid.
