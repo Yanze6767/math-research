@@ -1,6 +1,6 @@
 # The first failure of Arredondo's shortest-word conjecture
 
-[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md)
+[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Lean refutation](../formal/MathResearch/Arredondo.lean) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md)
 
 **Result.** The minimum length for nesting index 17 is **40**, two characters below the prediction. The conjectured minimum holds at every smaller positive index. This is an AI-assisted draft awaiting independent review.
 
@@ -43,6 +43,8 @@ Write $m(k)$ for the minimum number of **distinct letters**, half the length. Th
 The note also answers the separate bounded-multiplicity question on p. 14 of the 2013 preprint. Concatenating returns according to compositions of $n$ gives $2^{n-1}$ distinct normalized words with the same edgeless circle graph and index one.
 
 ## Reproduction
+
+The [Lean project](../formal/) checks the exact index of the 40-character witness and formally refutes Conjecture 1. Run `make lean` to build the proofs and display their axiom dependencies.
 
 Run `make check-nesting` at the repository root with Python 3.8+ and a C++17 compiler.
 
