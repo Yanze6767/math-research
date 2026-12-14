@@ -1,6 +1,6 @@
 # A single change of sign for two counts of double partitions
 
-[Chinese manuscript](proof.pdf) · [Reproduction](check.py) · [Independent audit](audit.cpp) · [Results](checks.txt) · [Repository](../README.en.md)
+[full manuscript](proof.pdf) · [Reproduction](check.py) · [Independent audit](audit.cpp) · [Results](checks.txt) · [Repository](../README.md)
 
 **Status.** AI-assisted research draft. The proof below includes a finite computation. It has not been independently peer reviewed. No claim of priority is intended.
 
@@ -86,4 +86,4 @@ Since $k\le9\ell^2/4$ and $n>2^{\ell-1}\ge(45/2)\ell^2$, we have $m\ge2n/(5\ell^
 
 Run `python3 partitions/check.py` from the repository root. All arithmetic uses integers. To check the product upper bounds, start with $Z_0=2^{100}$ and compute $Z_j=Z_{j-1}+\lceil Z_{j-1}p(j)x^j\rceil$. Then $Z_H/2^{100}$ bounds the truncated product from above. Test $4Z_H<2^{100+h}$. Each $S(x)$ is evaluated with denominator $100^{255}$.
 
-Run `make check-partitions` for a second implementation using GMP. This reverses the roles of product expansion and logarithmic differentiation, compares every coefficient and bounds the product by rounding powers of $x$ upwards on a grid of spacing $2^{-512}$. The optional growth estimates in the Chinese manuscript, pp. 5–6, are independent of the sign proof.
+Run `make check-partitions` for a second implementation using GMP. This reverses the roles of product expansion and logarithmic differentiation, compares every coefficient and bounds the product by rounding powers of $x$ upwards on a grid of spacing $2^{-512}$. The optional growth estimates in the full manuscript, pp. 5–6, are independent of the sign proof.

@@ -1,33 +1,39 @@
-# 八个下标就能排除的猜想
+# Eight indices refute Chung's Conjecture 5.2
 
-[中文手稿 · 6 页](proof.pdf) · [LaTeX](proof.tex) · [Python 复核](check.py) · [预期输出](checks.txt) · [返回总览](../README.md)
+[Manuscript](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Counterexample.lean) · [Python](check.py) · [Results](checks.txt) · [All notes](../README.md)
 
-## 具体反例
+Let $P=p^e$ be the largest prime power at most $n$, put $b=n-P$ and take $G(n)$ to be the gcd of $\binom nk$ over all $b<k<P$ with $\gcd(k,n)=1$. [Chan-Liang Chung, Conjecture 5.2](https://arxiv.org/pdf/2612.11603v1#page=10) predicts $G(n)=np$ for odd $n>2$ that are not prime powers.
 
-设 $P=p^e$ 为不超过 $n$ 的最大素数幂，$b=n-P$。取所有满足 $b<k<P$ 且 $\gcd(n,k)=1$ 的二项式系数 $\binom{n}{k}$，记它们的最大公因数为 $G(n)$。[Chung 猜想 5.2](https://arxiv.org/abs/2612.11603v1) 预言，对于大于 2 且不是素数幂的奇数，$G(n)=np$。
+## The counterexample
 
-取 $n=3^{21}+3^6+3=10460353935$。试除得到 $P=p=10460353873$，故 $b=62$。这个 $n$ 能被 3 整除，不能被 9 整除。由于合格的 $k$ 与 $n$ 互素，用 $\nu_3$ 表示因子 3 的指数，则
+Take $n=3^{21}+3^6+3=10460353935$. Here $P=p=10460353873$ and $b=62$. Exactly one factor of 3 divides $n$. For every admissible $k$,
 
 $$
-\nu_3\binom{n}{k}=1+\nu_3\binom{n-1}{k-1}.
+\nu_3\binom nk=1+\nu_3\binom{n-1}{k-1}.
 $$
 
-根据 [Kummer 定理与 Chung 引理 3.1](../SOURCES.md)，右边第二项等于三进制下从 $n-1$ 减去 $k-1$ 的借位次数。注意 $n-1=3^{21}+3^6+2$。如果不借位，$k-1$ 在第 21 位和第 6 位只能取 0 或 1，个位只能取 0、1 或 2，其余位都为 0。个位取 2 会使 $k$ 被 3 整除。剩下的八个候选也都不符合条件。
+By [Kummer's theorem and Chung's Lemma 3.1](../SOURCES.md), the second term counts borrows when subtracting $k-1$ from $n-1=3^{21}+3^6+2$ in base three. A subtraction with no borrows would require $k=c+i3^6+j3^{21}$ with $c=1,2$ and $i,j=0,1$. The remaining possible units digit of $k-1$ would make $3\mid k$.
 
-| 候选 $k$ | 排除理由 |
+| Candidate indices | Obstruction |
 | --- | --- |
-| $1,2$ | 不大于 62 |
-| $730,731$ | 分别与 $n$ 共有因子 5、43 |
-| $n-731,n-730$ | 分别与 $n$ 共有因子 43、5 |
-| $n-2,n-1$ | 不小于 $P$ |
+| $1,2$ | Below the band |
+| $730,731$ | Share factors 5 and 43 with $n$, respectively |
+| $n-731,n-730$ | Share factors 43 and 5 with $n$, respectively |
+| $n-2,n-1$ | Above the band |
 
-所以每个合格系数都能被 9 整除，而 $np$ 不能。这就足以反驳原猜想。手稿第 1 页进一步逐类处理其他素因子，得到精确值 $G(n)=3np=328257011390784120765$。
+Thus 9 divides $G(n)$ but does not divide $np$. The [first page](proof.pdf) proves the stronger exact value
 
-## 如何核对
+$$
+G(n)=3np=328257011390784120765.
+$$
 
-从仓库根目录运行 `python3 binomial/check.py`。程序只使用 Python 标准库，检查素数幂边界、八个候选下标和五个素数的指数见证。对其他素数的统一排除见手稿第 1 页。程序还直接求出三个小偶数例子的最大公因数。
+## Verification
 
-## 两个推广和一个仍然开放的问题
+- `python3 binomial/check.py` uses the standard library. It checks the prime power gap, the eight candidates, five valuation witnesses and three small even gcds.
+- The [Lean project](../formal/) proves the negation of Conjecture 5.2 and the numerical gcd, including the uniform argument for all other primes.
 
-- 第 2 页把上面的奇数反例推广到 $3^{21+84j}+3^{6+84j}+3$，对充分大的 $j$ 成立。它还构造出另一类偶数例外 $5\cdot 2^u+2$，其中 $u\ge3$ 为奇数。
-- 第 3–5 页研究 [Chung 猜想 5.3](https://arxiv.org/abs/2612.11603v1)。对于 $n=2^{6t}+2$，手稿给出 $G(n)=4n$ 的密度为 1 的结果。例外比例趋于零仍容许无穷多个稀疏例外。参见[后续的幂次界与有限证书](../ternary/README.md)。
+## Related results
+
+Page 2 gives infinitely many odd counterexamples $3^{21+84j}+3^{6+84j}+3$ for all sufficiently large $j$. It also answers the even question on p. 11 of Chung's paper using $5\cdot2^u+2$ for odd $u\ge3$. Chung already gave the example 42.
+
+Pages 3–5 give a density-one estimate for Conjecture 5.3 on $n=2^{6t}+2$. The [follow-up note](../ternary/) sharpens that estimate and includes finite verification. The universal claim for all $t$ remains open here.

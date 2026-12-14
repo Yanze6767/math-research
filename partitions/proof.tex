@@ -1,71 +1,45 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
-\setmainfont{Noto Serif CJK SC}
-\setsansfont{Noto Sans CJK SC}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip=0pt plus 1pt
-\definecolor{sea}{HTML}{006D70}
-\definecolor{ink}{HTML}{162E44}
-\usepackage[colorlinks=true,urlcolor=sea,pdftitle={双重分拆中两类计数之差只变号一次}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}组合数学\quad / \quad 双重分拆}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
-\fancyfoot[R]{\small\color{sea}\thepage}
-\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
-\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.32}
-\pdfstringdefDisableCommands{\def\quad{\space}}
-\newcounter{notesection}
-\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
-\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
-\newcommand{\ii}{\mathrm i}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\Ima}{\operatorname{Im}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\coef}[1]{[z^{#1}]}
+\input{preamble.tex}
+\paper{Enumerative combinatorics\quad / \quad Double partitions}{A single sign change for two counts of double partitions}
 \begin{document}
-\pdfbookmark[1]{问题与答案}{overview}
-{\sffamily\bfseries\color{ink}\fontsize{20}{26}\selectfont 双重分拆中两类计数之差只变号一次\par}
-{\color{sea}关于 William J. Keith，\arx{2612.09320v1}，第 19 页的公开问题\par}
+\titleblock{A single sign change for two counts of double partitions}{An answer to William J. Keith's open question on p.~19 of [1]}
 
-\subh{问题}
-把 $n$ 分拆成若干正整数，再为每个部件 $k$ 选一种 $k$ 的普通整数分拆。外层部件叫作粗部件（rough part）。同一大小出现多次时，所选内层分拆构成无序多重集。例如 $n=3$ 时，外层为 $(3)$ 有三种选择，$(2,1)$ 有两种，$(1,1,1)$ 有一种。
 
-记粗部件两两不同的计数为 $a_n$，粗部件均为奇数的计数为 $b_n$。上例给出 $a_3=5$ 和 $b_3=4$。Keith 在 [1] 第 19 页报告两者的大小关系在 $1126$ 处反转，并问以后是否再反转。以下给出否定答案。
 
-\subh{定理}
-以 $p(k)$ 表示普通分拆数，$p(0)=1$。取 [1] 第 10 页定理 17 去掉第零个因子后的母函数，以及同页定理 18 的母函数，
+\subh{The question}
+Partition $n$ into positive integers, then choose an ordinary partition of each part $k$. Call each outer part a \emph{rough part}. For equal rough parts, the corresponding inner partitions form an unordered multiset. For $n=3$, the outer partition $(3)$ gives three choices, $(2,1)$ gives two and $(1,1,1)$ gives one.
+
+Let $a_n$ count double partitions with distinct rough parts and $b_n$ those with odd rough parts. Thus $a_3=5$ and $b_3=4$. Keith [1, p.~19] observes a reversal at $1126$ and asks if the order ever reverses again. We show it never does.
+
+\subh{Theorem}
+Write $p(k)$ for the ordinary partition numbers, with $p(0)=1$. Take the product in [1, Theorem 17, p.~10] without its zeroth factor, and the product from Theorem 18 on the same page.
 \[
  A(z)=\sum_{n\ge0}a_nz^n=\prod_{k\ge1}(1+p(k)z^k),\qquad
- B(z)=\sum_{n\ge0}b_nz^n=\prod_{\substack{k\ge1\\k\ \text{奇}}}(1-z^k)^{-p(k)} .
+ B(z)=\sum_{n\ge0}b_nz^n=\prod_{\substack{k\ge1\\k\ \text{odd}}}(1-z^k)^{-p(k)} .
 \]
-则 $a_0=b_0=a_1=b_1=1$，其余情形精确如下。
+Then $a_0=b_0=a_1=b_1=1$. The complete sign table is
 \begin{center}
 \begin{tabular}{c c c}
 \toprule
-所比的差 & 严格为正 & 严格为负\\ \midrule
+Difference & Strictly positive & Strictly negative\\ \midrule
 $a_n-b_n$ & $2\le n\le1125$ & $n\ge1126$\\
 $2a_n-b_n$ & $0\le n\le1180$ & $n\ge1181$\\ \bottomrule
 \end{tabular}
 \end{center}
 
-\subh{为什么有第二行}
-原文定理 17 的乘积从 $k=0$ 起。空分拆可取或不取，恰好多出因子 $1+p(0)=2$。原文在定理 17 的证明之后明确讨论了除以 $2$ 的约定。第 19 页报告的 $1126$ 与第一行吻合。若按定理 17 的完整乘积与定理 18 比较，应使用第二行。
+\subh{Why two rows?}
+The product in Theorem 17 starts at $k=0$. The empty partition may be taken or omitted, giving the extra factor $1+p(0)=2$. Keith discusses division by two after that theorem. The first row agrees with the crossing at 1126 on p.~19. The second row compares the full products as printed.
 
-\subh{证明安排}
-小范围内精确计算至 $2054$。中间范围用四个几何数列作比较，把有限检验延续到 $2^{36}$。最后用初等计数覆盖所有更大的 $n$。第 4 节另给出两种增长率的解析解释，不参与分界点的证明。
+\subh{Outline}
+Compute exactly through 2054. Four geometric comparisons extend the inequalities to $2^{36}$. Elementary counting covers the remaining indices. Sections 4 and 5 derive growth estimates independently of the sign proof.
 \newpage
-\hd{1\quad 小下标与一个归纳引理}
-\subh{直接计算}
-将 $A$ 的乘积截到 $k=n$ 即可求 $a_n$。对 $B$ 作对数求导，得到
+\hd{1\quad Small indices and a propagation lemma}
+\subh{Exact calculation}
+Truncate the product for $A$ at $k=n$ to find $a_n$. Logarithmic differentiation of $B$ gives
 \[
  n b_n=\sum_{j=1}^{n}s_jb_{n-j},\qquad
- s_j=\sum_{\substack{k\mid j\\k\ \text{奇}}} k p(k),\qquad b_0=1. \tag{1}
+ s_j=\sum_{\substack{k\mid j\\k\ \text{odd}}} k p(k),\qquad b_0=1. \tag{1}
 \]
-所有系数非负。用整数计算可验证首页的符号表直到 $n=2054$。列出变号两侧的比值，表内取整只为便于阅读，程序直接比较原整数。
+All terms are nonnegative. Integer arithmetic verifies the sign table through $n=2054$. The following ratios illustrate the two crossings. The program compares the integers directly.
 \begin{center}
 \begin{tabular}{r r r r}
 \toprule
@@ -74,48 +48,48 @@ $n$ & $\lfloor10^6b_n/a_n\rfloor$ & $n$ & $\lfloor10^6b_n/a_n\rfloor$\\ \midrule
 1126 & 1002930 & 1181 & 2007642\\ \bottomrule
 \end{tabular}
 \end{center}
-还可验证后面归纳所需的 $255$ 个初值，
+The same computation supplies 255 consecutive initial values for the induction,
 \[
  b_n(4/5)^n>2^{164}\qquad(1800\le n\le2054). \tag{2}
 \]
-本页和下页的有限检验详见第 6 页，均可仅用整数四则运算完成。
+Page 6 explains the finite checks on this page and the next. They require only integer arithmetic.
 
-\subh{归纳引理}
-固定 $K=255$。对 $0<x<1$ 写
+\subh{Propagation lemma}
+Fix $K=255$. For $0<x<1$ put
 \[
- S(x)=\sum_{\substack{1\le k\le K\\k\ \text{奇}}} k p(k)x^k .
+ S(x)=\sum_{\substack{1\le k\le K\\k\ \text{odd}}} k p(k)x^k .
 \]
-若在某个连续 $K$ 项区间 $M-K+1\le n\le M$ 上有 $b_nx^n>C$，则此不等式一直成立到 $n=\lfloor S(x)\rfloor$（假定 $M\ge K$ 且 $M<S(x)$）。
+Suppose $C>0$, $K\le M<S(x)$ and $b_n x^n>C$ for $M-K+1\le n\le M$. Then this inequality persists up to $n=\lfloor S(x)\rfloor$.
 
-事实上，若 $M<n\le S(x)$ 且前 $K$ 项均已满足不等式，(1) 给出
+Indeed, let $M<n\le S(x)$ and suppose the previous $K$ terms satisfy the inequality. By (1),
 \[
- n b_nx^n\ \ge\sum_{\substack{k\le K\\k\ \text{奇}}}
+ n b_nx^n\ \ge\sum_{\substack{k\le K\\k\ \text{odd}}}
  k p(k)x^k\, b_{n-k}x^{n-k}>C S(x)\ge C n ,
 \]
-这里取 $C>0$。于是归纳成立。另一方面，由系数非负，$2a_nx^n\le 2A(x)$。只要选到 $2A(x)<C$，整个延伸区间内就有 $2a_n<b_n$。下一页给出 $x$ 和 $C$ 的四组具体取值。
+This proves the induction. Nonnegative coefficients give $2a_nx^n\le2A(x)$. Consequently if $2A(x)<C$ then $2a_n<b_n$ on the entire interval. We give four explicit choices of $x,C$.
 \newpage
-\hd{2\quad 四组有理数覆盖中间范围}
-\subh{乘积的统一尾界}
-先证 $p(k)\le2^{4\sqrt{k}}$。记 $P(z)=\sum_{k\ge0}p(k)z^k=\prod_{k\ge1}(1-z^k)^{-1}$。对 $u>0$，
+\hd{2\quad Four rational points cover the middle range}
+\subh{A uniform tail estimate}
+First, $p(k)\le2^{4\sqrt{k}}$. Indeed, let $P(z)=\sum_{k\ge0}p(k)z^k=\prod_{k\ge1}(1-z^k)^{-1}$. For $u>0$,
 \[
  \log p(k)\le ku+\log P(e^{-u})
  =ku+\sum_{j\ge1}\frac1{j(e^{ju}-1)}
  \le ku+\frac1u\sum_{j\ge1}\frac1{j^2}.
 \]
-最后的和至多为 $1+1/4+\int_2^\infty v^{-2}\,\dd v=7/4$。取 $u=4/(3\sqrt{k})$，用 $\log2>2/3$ 即得所需界。这也保证了前页所用母函数在单位圆内收敛。
+The last sum is at most $1+1/4+\int_2^\infty v^{-2}\,\dd v=7/4$. Take $u=4/(3\sqrt{k})$ for $k\ge1$ and use $\log2>2/3$. This bound also proves convergence of the products inside the unit disk.
 
-取 $H=4096=64^2$，$x\le94/100$。因 $2\cdot94^{16}<99^{16}$，对 $k>H$ 有 $p(k)x^k\le (2^{1/16}x)^k\le(99/100)^k$。从而
+Let $H=4096=64^2$, $x\le94/100$. Since $2\cdot94^{16}<99^{16}$, for $k>H$ we have $p(k)x^k\le (2^{1/16}x)^k\le(99/100)^k$. Thus
 \[
  \sum_{k>H}\log(1+p(k)x^k)\le100(99/100)^{H+1}<1/2<\log 2.
 \]
-故 $2A(x)<4\prod_{k=1}^H(1+p(k)x^k)$。下表每一行均已检验
+Therefore $2A(x)<4\prod_{k=1}^H(1+p(k)x^k)$. Each row of the following table satisfies
 \[
  4\prod_{k=1}^H(1+p(k)x^k)<2^h,\qquad M\le\lfloor S(x)\rfloor . \tag{3}
 \]
 \begin{center}
 \begin{tabular}{c r r r c}
 \toprule
-$x$ & $h$ & $\lfloor S(x)\rfloor$ & 本行延伸到 $M$ & $d$\\ \midrule
+$x$ & $h$ & $\lfloor S(x)\rfloor$ & Endpoint $M$ & $d$\\ \midrule
 $80/100$ & 164 & 4572 & 4000 & 19\\
 $83/100$ & 357 & 26069 & 20000 & 15\\
 $87/100$ & 1210 & 810660 & 400000 & 9\\
@@ -123,110 +97,110 @@ $94/100$ & 25274 & 250004841125 & $2^{36}$ & ---\\ \bottomrule
 \end{tabular}
 \end{center}
 
-\subh{衔接}
-首行由 (2) 启动。每行以 $C=2^h$ 用归纳引理推到 $M$。若下一行的参数为 $y,g$，直接计算可见
+\subh{Moving from one row to the next}
+Equation (2) starts the first row. In each row, take $C=2^h$ and propagate to $M$. If the next row has parameters $y,g$ in place of $x,h$, direct arithmetic gives
 \[
  (y/x)^d\ge2,\qquad M-K\ge d(g-h).
 \]
-因此在本行末尾的 $K$ 个下标上，$b_ny^n>2^h(y/x)^n\ge2^g$。这恰好是下一行所需的起始条件。由 (3)，在所有这些区间都有 $b_n>2a_n$。合并首页的有限计算，我们已覆盖所有 $n\le2^{36}$。
+Hence for the last $K$ indices of this row, $b_n y^n>2^h(y/x)^n\ge2^g$. These are the initial inequalities required by the next row. By (3), all these intervals have $b_n>2a_n$. Together with the direct computation this covers every $n\le2^{36}$.
 \newpage
-\hd{3\quad 大下标的初等比较}
-现在令 $n\ge2^{36}$，本页的对数全部取底 $2$。我们证明
+\hd{3\quad Elementary bounds for large indices}
+Now take $n\ge2^{36}$. All logarithms on this page are to base two. We will prove
 \[
  \boxed{\log_2(2a_n)<5n^{3/4}\le\log_2 b_n.} \tag{4}
 \]
 
-\subh{粗部件互异给出的上界}
-若粗部件 $k_1,\ldots,k_s$ 两两不同，则 $s(s+1)/2\le n$。固定这组部件，内层选择数的对数不超过
+\subh{Distinct rough parts}
+Distinct rough parts $k_1,\ldots,k_s$ satisfy $s(s+1)/2\le n$. Fixing them, the logarithm of the number of inner choices is at most
 \[
  \sum_{i=1}^s\log_2 p(k_i)\le4\sum_{i=1}^s\sqrt{k_i}
  \le4\sqrt{sn}\le4\cdot2^{1/4}n^{3/4}.
 \]
-粗部件方案至多有 $p(n)$ 种。因此 $\log_2(2a_n)\le1+4\sqrt n+4\cdot2^{1/4}n^{3/4}<5n^{3/4}$，这里用到了 $n^{1/4}\ge512$ 及 $2^{1/4}<6/5$。
+There are at most $p(n)$ outer choices. Therefore $\log_2(2a_n)\le1+4\sqrt n+4\cdot2^{1/4}n^{3/4}<5n^{3/4}$, using $n^{1/4}\ge512$ and $2^{1/4}<6/5$.
 
-\subh{只用一种奇数和若干个一}
-记 $\ell=\lceil\log_2 n\rceil$。取 $k$ 为不小于 $2\ell^2+3\ell$ 的最小奇数。集合 $\{2,3,\ldots,2\ell+1\}$ 的所有元素之和为 $2\ell^2+3\ell$。取其任意子集，再用 $1$ 补足 $k$，所得普通分拆互不相同。故
+\subh{One odd size and some ones}
+Put $\ell=\lceil\log_2 n\rceil$. Take the least odd integer $k\ge 2\ell^2+3\ell$. The set $\{2,3,\ldots,2\ell+1\}$ sums to $2\ell^2+3\ell$. Each subset gives a distinct partition of $k$ by filling the remaining weight with ones. Hence
 \[
  p(k)\ge2^{2\ell},\qquad k\le 2\ell^2+3\ell+1\le9\ell^2/4 .
 \]
-置 $m=\lfloor n/k\rfloor$。单取 $m$ 个大小为 $k$ 的粗部件和 $n-mk$ 个 $1$，就有
+Set $m=\lfloor n/k\rfloor$. Taking $m$ rough parts of size $k$ and $n-mk$ ones gives
 \[
  b_n\ge\binom{p(k)+m-1}{m}\ge(p(k)/m)^m\ge2^{\ell m},
 \]
-末步使用 $m\le n\le2^\ell$。而 $n>2^{\ell-1}\ge(45/2)\ell^2$，所以
+using $m\le n\le2^\ell$ in the last step. Since $n>2^{\ell-1}\ge(45/2)\ell^2$,
 \[
  m\ge\frac{4n}{9\ell^2}-1\ge\frac{2n}{5\ell^2}.
 \]
-由此 $\log_2 b_n\ge 2n/(5\ell)\ge5n^{3/4}$。最后一步等价于 $n^{1/4}\ge25\ell/2$，在 $\ell=36,37$ 可用 $n^{1/4}\ge512$，以后 $2^{(\ell-1)/4}/\ell$ 递增。故 (4) 成立，首页定理得证。\hfill$\square$
+Thus $\log_2 b_n\ge 2n/(5\ell)\ge5n^{3/4}$. For the last step we need $n^{1/4}\ge25\ell/2$. At $\ell=36,37$ we have $n^{1/4}\ge512$, and thereafter $2^{(\ell-1)/4}/\ell$ increases. This proves (4) and the sign theorem.\hfill$\square$
 \newpage
-\hd{4\quad 两种计数的增长率}
-本节只解释长期差异，不用于定理的有限分界。对数恢复自然底。设 $C=\pi\sqrt{2/3}$，$D=4\sqrt3$，$R=\sqrt{2n}$。我们有
+\hd{4\quad Growth of the two counting sequences}
+The rest of the analysis is independent of the exact sign theorem. Return to natural logarithms. Set $C=\pi\sqrt{2/3}$, $D=4\sqrt3$ and $R=\sqrt{2n}$. Then
 \[
  \begin{split}
  \log a_n&=\frac{2C}{3}R^{3/2}-R\log R+(1-\log D)R+o(R),\\
  \log b_n&\sim\frac{\pi^2}{6}\frac{n}{\log n}.
  \end{split} \tag{5}
 \]
-用到的普通分拆公式是 Hardy 与 Ramanujan [2] 的经典结果，亦见 [3] 第 578 页命题 VIII.6，
+The ordinary partition estimate of Hardy and Ramanujan [2], also given in [3, Proposition VIII.6, p.~578], yields
 \[
  \log p(j)=C\sqrt j-\log(Dj)+o(1)\qquad(j\to\infty). \tag{6}
 \]
 
-\subh{互异一侧}
-令 $r$ 最大使 $r(r+1)/2\le n$。取粗部件 $1,\ldots,r-1$，剩余重量作一个不小于 $r$ 的部件，即得 $\log a_n\ge\sum_{j<r}\log p(j)$。因 $r=R+O(1)$，求和 (6) 并作积分比较便给出 (5) 第一行所需的下界。
+\subh{Distinct rough parts}
+Let $r$ be maximal with $r(r+1)/2\le n$. Take the rough parts $1,\ldots,r-1$ and a last part of size at least $r$ for the remaining weight. Then $\log a_n\ge\sum_{j<r}\log p(j)$. Since $r=R+O(1)$, summing (6) by integral comparison gives the lower bound in the first line of (5).
 
-为求上界，设 $t=(C\sqrt R-\log(DR))/R$，$f(j)=\log p(j)-tj$，取 $n$ 充分大。由母函数上界，
+For the upper bound take $t=(C\sqrt R-\log(DR))/R$, $f(j)=\log p(j)-tj$ and $n$ sufficiently large. The generating function gives
 \[
  \log a_n\le nt+\sum_{1\le j\le R}f(j)+
  \underbrace{\sum_{1\le j\le R}\log(1+e^{-f(j)})
  +\sum_{j>R}\log(1+e^{f(j)})}_{E}.
 \]
-函数 $(C\sqrt x-\log(Dx))/x$ 在充分大的 $x$ 上递减。故由 (6)，$j\le R$ 时 $f(j)$ 有一致下界，$j>R$ 时有一致上界。有限个小 $j$ 也满足所需界。
+The function $(C\sqrt x-\log(Dx))/x$ decreases for sufficiently large $x$. Thus (6) bounds $f(j)$ uniformly from below for $j\le R$ and from above for $j>R$. Finitely many small $j$ cause no difficulty.
 
-对 $j\le4R$，令 $u=j/R$，则 $f(j)/\sqrt R=C(\sqrt u-u)+O(\log R/\sqrt R)$。固定 $0<\epsilon<1/2$，在 $[\epsilon,1-\epsilon]$ 和 $[1+\epsilon,4]$ 上，$E$ 对应的各项一致趋零。其余至多 $3\epsilon R+O(1)$ 项一致有界。又对 $j>4R$，由 $t\ge 3C/(4\sqrt R)$ 可得 $f(j)\le -C\sqrt j/3$，尾和趋零。先令 $n\to\infty$，再令 $\epsilon\to0$，便有 $E=o(R)$。
+For $j\le4R$, write $u=j/R$. Then $f(j)/\sqrt R=C(\sqrt u-u)+O(\log R/\sqrt R)$. Fix $0<\epsilon<1/2$. On $[\epsilon,1-\epsilon]$ and $[1+\epsilon,4]$, the corresponding terms of $E$ tend to zero uniformly. The remaining $3\epsilon R+O(1)$ terms in this range are uniformly bounded. For $j>4R$ we have $t\ge 3C/(4\sqrt R)$ and hence $f(j)\le-C\sqrt j/3$ for large $n$. The tail tends to zero. Let $n\to\infty$ and then $\epsilon\to0$ to get $E=o(R)$.
 
-最后 $t(n-\sum_{j\le R}j)=O(\sqrt R)$。所以上界与前面的下界都等于 $\sum_{j\le R}\log p(j)+o(R)$。代入 (6) 即得第一行。
+Finally $t(n-\sum_{j\le R}j)=O(\sqrt R)$. Both bounds are therefore $\sum_{j\le R}\log p(j)+o(R)$. Inserting (6) proves the first line.
 \newpage
-\hd{5\quad 奇数粗部件与复算细节}
-\subh{奇数一侧}
-令 $L=\log n$，$\lambda=\pi^2/6=C^2/4$。取与 $4L^2/C^2$ 最接近的奇数 $k$，再取 $m=\lfloor n/k\rfloor$。由 (6)，$\log p(k)\sim2L$，$\log m\sim L$。用第 3 节的同一构造，
+\hd{5\quad Odd rough parts and verification}
+\subh{Odd rough parts}
+Let $L=\log n$ and $\lambda=\pi^2/6=C^2/4$. Take an odd $k$ nearest to $4L^2/C^2$ and $m=\lfloor n/k\rfloor$. By (6), $\log p(k)\sim2L$ and $\log m\sim L$. The construction from Section 3 yields
 \[
  \log b_n\ge m(\log p(k)-\log m)\sim\lambda n/L .
 \]
-另一方面，$-\log(1-v)\le v/(1-v)$，而第 2 节的 Euler 乘积估计配合 $\sum_{j\ge1}1/j^2=\lambda$ 给出 $P(e^{-t})\le e^{\lambda/t}$。于是
+Conversely $-\log(1-v)\le v/(1-v)$, and the Euler product estimate from Section 2 with $\sum_{j\ge1}1/j^2=\lambda$ gives $P(e^{-t})\le e^{\lambda/t}$. Hence
 \[
  \log b_n\le nt+\log B(e^{-t})
  \le nt+\frac{P(e^{-t})}{1-e^{-t}}
  \le nt+\frac{\exp(\lambda/t)}{1-e^{-t}} .
 \]
-对任意固定 $\epsilon>0$ 取 $t=(1+\epsilon)\lambda/L$，最后一项为 $O_\epsilon(L n^{1/(1+\epsilon)})=o(n/L)$。再令 $\epsilon\to0$ 即得 (5) 的第二行。特别地，$b_n/a_n$ 趋于无穷。仅凭此极限还无法确定最后一次变号的位置。
+Fix $\epsilon>0$ and take $t=(1+\epsilon)\lambda/L$. The last term is $O_\epsilon(L n^{1/(1+\epsilon)})=o(n/L)$. Letting $\epsilon\to0$ proves the second line of (5). In particular $b_n/a_n$ tends to infinity. The limit alone cannot locate the last sign change.
 
-\subh{怎样复核 (3)}
-设 $x=u/100$。多项式 $S(x)$ 可用分母 $100^{255}$ 精确计算。对乘积，令 $Z_0=2^{100}$，
+\subh{Checking (3)}
+Write $x=u/100$. Compute $S(x)$ exactly with denominator $100^{255}$. For the product let $Z_0=2^{100}$ and use
 \[
  Z_j=Z_{j-1}+\left\lceil Z_{j-1} p(j)u^j/100^j\right\rceil .
 \]
-则 $Z_H/2^{100}$ 是前 $H$ 个因子乘积的上界。四个检验均为 $4Z_H<2^{100+h}$。每次都向上取整，误差方向与上界一致。
+Then $Z_H/2^{100}$ bounds the first $H$ factors from above. The four tests are $4Z_H<2^{100+h}$. Rounding up at every step preserves the required inequality.
 
-\subh{怎样复核系数}
-在仓库根目录运行 \texttt{make check-partitions}。程序 \texttt{check.py} 按部件由小到大计算 $p(n)$，直接展开 $A$，用 (1) 计算 $b_n$。只运行这一程序已可完成全部有限检验。另一程序 \texttt{audit.cpp} 改用对数求导求 $p(n),a_n$，直接展开 $B$ 的负二项式因子，逐一比对 $4097$ 个 $p(n)$ 及 $2055$ 对 $(a_n,b_n)$。它还在分母 $2^{512}$ 上逐次上取整计算 $x^j$ 的上界，再将所有乘积因子精确相乘，复核 (3)。
+\subh{Checking the coefficients}
+Run \texttt{make check-partitions} from the repository root. The program \texttt{check.py} adds parts in increasing order to obtain $p(n)$, expands $A$ and uses (1) for $b_n$. It performs every finite check. The second program \texttt{audit.cpp} uses logarithmic differentiation for $p(n),a_n$ and expands the negative binomial factors of $B$ directly. It compares all 4097 ordinary counts and 2055 pairs $(a_n,b_n)$. To recheck (3) it rounds powers $x^j$ upward on a grid of spacing $2^{-512}$ and multiplies the resulting factors exactly.
 \newpage
-\hd{附录\quad 文献与论证边界}
-\subh{原问题}
-[1] William J. Keith，\textsf{Multisets of partitions, or, double partitions}。\par \arx{2612.09320v1}，2026 年 12 月 6 日。
+\hd{Appendix\quad Sources and scope}
+\subh{Original question}
+[1] William J. Keith, \emph{Multisets of partitions, or, double partitions}, \arx{2612.09320v1}, 6 December 2026.
 
-双重分拆与粗部件的定义见第 1–2 页。第 10 页定理 17、18 及中间关于 $pdp'(n)$ 的说明分别给出 $2A(z)$、$B(z)$ 和去掉空分拆后使用 $A(z)$ 的约定。第 19 页第 5 节报告 $1126$ 并提出是否还会变号的问题。原文将其列作公开问题，没有正式提出不再变号的猜想。
+Pages 1--2 define double partitions and rough parts. Theorems 17--18 and the intervening discussion of $pdp'(n)$ on p.~10 give $2A(z)$, $B(z)$ and the convention of using $A(z)$ when omitting the empty partition. Section 5, p.~19, reports the crossing at 1126 and asks about future changes. Keith presents an open question.
 
-\subh{增长率所用的结果}
-[2] G. H. Hardy 与 S. Ramanujan，\textsf{Asymptotic Formulae in Combinatory Analysis}，\textsf{Proc. London Math. Soc.} (2) 17 (1918)，75–115。\href{https://doi.org/10.1112/plms/s2-17.1.75}{doi:10.1112/plms/s2-17.1.75}。
+\subh{Growth estimates}
+[2] G. H. Hardy and S. Ramanujan, \emph{Asymptotic Formulae in Combinatory Analysis}, Proc. London Math. Soc. (2) 17 (1918), 75--115. \href{https://doi.org/10.1112/plms/s2-17.1.75}{DOI 10.1112/plms/s2-17.1.75}.
 
-[3] Philippe Flajolet 与 Robert Sedgewick，\textsf{Analytic Combinatorics}，Cambridge University Press，2009。\href{https://doi.org/10.1017/CBO9780511801655}{doi:10.1017/CBO9780511801655}。所用分拆数公式见\href{https://ac.cs.princeton.edu/home/AC.pdf}{作者在线文本}第 578 页命题 VIII.6，式 (72)。
+[3] Philippe Flajolet and Robert Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009. \href{https://doi.org/10.1017/CBO9780511801655}{DOI 10.1017/CBO9780511801655}. See the \href{https://ac.cs.princeton.edu/home/AC.pdf}{authors' text}, p.~578, Proposition VIII.6, equation (72).
 
-\subh{本稿的范围}
-这里研究的是粗部件的大小互异或为奇数，与内层分拆彼此不同、内层各自分成互异部件等条件有别。$1126$ 这一观察和两个母函数均应归于 [1]。本稿需要审阅的主论证是第 1–3 节的区间衔接、有限检验及大下标证明，同时处理两种空分拆约定。第 4–5 节的增长率推导使用 (6)，其正确性不影响首页定理。
+\subh{Scope}
+Distinctness and oddness here constrain the sizes of rough parts. Neither condition is imposed on the parts of an inner partition. The observation of 1126 and the generating functions are due to [1]. Sections 1--3 establish all signs under both conventions by finite checks, propagation and large-index estimates. The growth estimates in Sections 4--5 use (6) separately.
 
-\subh{复核材料}
-整数核验的摘要见 \texttt{checks.txt}。第一套程序只需 Python 标准库，第二套程序使用 \href{https://gmplib.org/}{GNU MP}。程序的比对属于两条实现路径的内部交叉检查。
+\subh{Computation}
+See \texttt{checks.txt} for a summary. The first check needs only the Python standard library. The second uses \href{https://gmplib.org/}{GNU MP}. Agreement of two implementations is an internal check.
 
-{\small\color{sea}本文由 AI 辅助推导、撰写与编程，尚未经独立同行评审。上述引文指明使用的版本与结果，不能排除其他研究者已有独立解答。本文不主张优先权。}
+{\small\color{sea}This AI-assisted manuscript has not undergone independent peer review. No claim of priority is made.}
 \end{document}

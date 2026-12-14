@@ -1,37 +1,35 @@
-# 双重分拆的两类计数只交换一次大小
+# One sign change for double partitions
 
-[中文手稿 · 7 页](proof.pdf) · [English proof](proof.en.md) · [LaTeX](proof.tex) · [复算输出](checks.txt) · [文献定位](../SOURCES.md) · [返回总览](../README.md)
+[Manuscript](proof.pdf) · [Read the proof online](proof.en.md) · [LaTeX](proof.tex) · [Checks](checks.txt) · [All notes](../README.md)
 
-先把整数 $n$ 拆成若干正整数，再给每个正整数选一个普通分拆。第一层的整数称为**粗部件**。例如 $n=3$ 时，第一层是 $(3)$ 有三种选择，$(2,1)$ 有两种，$(1,1,1)$ 有一种。粗部件两两不同的方案有 $3+2=5$ 种，粗部件全是奇数的有 $3+1=4$ 种。
+A double partition is a partition of an integer together with an ordinary partition of each outer part, called a *rough part*. For $n=3$ the outer partitions $(3)$, $(2,1)$ and $(1,1,1)$ allow three, two and one choices. Distinct rough parts give $a_3=5$, while odd rough parts give $b_3=4$.
 
-[William J. Keith 在第 19 页](https://arxiv.org/pdf/2612.09320v1#page=19)报告，两类计数在 $1126$ 处交换大小，并问以后是否还会交换。手稿给出的答案是**此后不再交换**。
+[William J. Keith, p. 19](https://arxiv.org/pdf/2612.09320v1#page=19) reports that the order reverses at 1126 and asks whether it ever reverses again. The proposed answer is **no**. At $n=0,1$ the two counts both equal one.
 
-记两种计数依次为 $a_n,b_n$。两者在 $n=0,1$ 时均为 $1$。
-
-| 所比较的差 | 严格为正 | 严格为负 |
+| Difference | Strictly positive | Strictly negative |
 | --- | --- | --- |
 | $a_n-b_n$ | $2\le n\le1125$ | $n\ge1126$ |
 | $2a_n-b_n$ | $0\le n\le1180$ | $n\ge1181$ |
 
-第二行对应 [Keith 定理 17](https://arxiv.org/pdf/2612.09320v1#page=10) 的乘积从 $k=0$ 开始的写法。空分拆可以取或不取，多出一个因子 2。Keith 在同页说明了去掉该因子的约定。第一行对应文末报告的变号点。本文不把 Keith 的计算观察列为自己的发现。
+The second row retains the optional empty component in [Keith's Theorem 17](https://arxiv.org/pdf/2612.09320v1#page=10). Keith also describes the normalization in the first row.
 
-## 从有限计算到所有下标
+## How the proof covers every index
 
-- **至 2054**。使用整数递推逐项核对，并准备连续 255 个归纳初值。
-- **至 $2^{36}$**。在 $x=0.80,0.83,0.87,0.94$ 四个有理点上，用 $a_n$ 母函数的上界和 $b_n$ 的正系数递推衔接。每步向上舍入以保证上界，详见手稿第 2–3 页。
-- **更大的下标**。互异粗部件至多有 $\sqrt{2n}$ 个。奇数一侧只取同一种奇数及若干个 1 就足以胜过前者，详见第 4 页。
+1. Exact integer recurrences through 2054 supply 255 consecutive starting values.
+2. At $x=0.80,0.83,0.87,0.94$ a product bound for $a_n$ and a positive recurrence for $b_n$ propagate the inequalities to $2^{36}$. Directed rounding preserves the upper bounds.
+3. At larger indices, distinct rough parts number at most $\sqrt{2n}$. On the odd side, one repeated odd size and some ones suffice to beat the resulting upper bound.
 
-第 5–6 页另行推导增长率，分界点的证明独立于这部分渐近论证。
+Pages 5–6 separately derive growth rates. The sign proof does not use those asymptotics.
 
-## 复核
+## Reproduction
 
-在仓库根目录运行 `python3 partitions/check.py` 即可检查所有有限步骤，只用 Python 标准库。运行 `make check-partitions` 还会用 C++ 和 GMP 再检查一次。
+Run `python3 partitions/check.py` from the root to check all finite steps using the standard library. Run `make check-partitions` for both implementations.
 
-| 计算对象 | [Python](check.py) | [C++](audit.cpp) |
+| Quantity | [Python](check.py) | [C++ with GMP](audit.cpp) |
 | --- | --- | --- |
-| 普通分拆数 $p(n)$ | 逐个加入部件 | 除数和递推 |
-| $a_n$ | 展开有限乘积 | 对数求导递推 |
-| $b_n$ | 对数求导递推 | 逐个展开负二项式因子 |
-| 母函数上界 | 每次乘法后向上取整 | 对 $x^j$ 向上取整，再精确相乘 |
+| Ordinary counts | Add parts in order | Divisor-sum recurrence |
+| $a_n$ | Product expansion | Logarithmic derivative |
+| $b_n$ | Logarithmic derivative | Negative binomial expansion |
+| Product bounds | Round up after each product | Round powers up and multiply exactly |
 
-程序逐项比对 4,097 个普通分拆数和 2,055 对双重分拆数。手稿与程序均由 AI 辅助完成，尚未经独立同行评审。
+The programs compare 4,097 ordinary counts and 2,055 pairs of double partition counts. The AI-assisted proof awaits independent review.

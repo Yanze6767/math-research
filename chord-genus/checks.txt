@@ -1,0 +1,11 @@
+n  matchings  orbits  assignments  no-123321  [0,1]  [1,2]
+1          1       1            4          1      1      0
+2          3       2           32          2      2      0
+3         15       5          320          4      1      1
+4        105      17         4352         10      1      4
+5        945      79        80896         25      1      1
+6      10395     554      2269184         77      1      1
+7     135135    5283     86556672        238      1      1
+Total representatives: 5941
+Total attachment choices on representatives: 88911460
+All mixed constructions, separated triples and two-value classes agree.

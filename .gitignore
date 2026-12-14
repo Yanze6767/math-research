@@ -11,3 +11,5 @@ __pycache__/
 /forest/product
 /forest/verify
 .DS_Store
+
+/formal/.lake/

@@ -3,15 +3,33 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := binomial forest ternary partitions quadratic
+NOTES := chord-genus nesting binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: check check-binomial check-forest check-ternary check-partitions check-quadratic pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean check check-chord-genus check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-binomial check-forest check-ternary check-partitions check-quadratic
+check: check-chord-genus check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
+
+build/chord-audit: chord-genus/audit.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-chord-genus: build/chord-audit
+	./build/chord-audit > build/chord-ranges.txt
+	$(PYTHON) chord-genus/check.py build/chord-ranges.txt > build/chord-genus.txt
+	diff -u chord-genus/checks.txt build/chord-genus.txt
+	@echo "Chord genus checks passed."
+
+build/nesting-audit: nesting/audit.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-nesting: build/nesting-audit
+	$(PYTHON) nesting/check.py > build/nesting.txt
+	./build/nesting-audit < nesting/witnesses.txt >> build/nesting.txt
+	diff -u nesting/checks.txt build/nesting.txt
+	@echo "Nesting-index checks passed."
 
 check-binomial: | build
 	$(PYTHON) binomial/check.py > build/binomial.txt
@@ -56,6 +74,15 @@ check-quadratic: build/quadratic-audit
 	diff -u quadratic/checks.txt build/quadratic.txt
 	@echo "Quadratic checks passed."
 
+build/word-audit: double-words/audit.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-double-words: build/word-audit
+	$(PYTHON) double-words/check.py build/words.txt > build/double-words.txt
+	./build/word-audit < build/words.txt >> build/double-words.txt
+	diff -u double-words/checks.txt build/double-words.txt
+	@echo "Double occurrence word checks passed."
+
 pdf: $(addprefix pdf-,$(NOTES))
 
 $(addprefix pdf-,$(NOTES)): pdf-%: | build
@@ -67,3 +94,6 @@ $(addprefix pdf-,$(NOTES)): pdf-%: | build
 	      { tail -n 40 build/$*/compile.txt; exit 1; }; \
 	done
 	@cp build/$*/proof.pdf $*/proof.pdf
+
+lean:
+	cd formal && lake build

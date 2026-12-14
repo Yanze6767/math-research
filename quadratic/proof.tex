@@ -1,309 +1,283 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
-\setmainfont{Noto Serif CJK SC}
-\setsansfont{Noto Sans CJK SC}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip=0pt plus 1pt
-\definecolor{sea}{HTML}{006D70}
-\definecolor{ink}{HTML}{162E44}
-\usepackage[colorlinks=true,urlcolor=sea,pdftitle={代数底分拆的值域与首个缺失值 3109}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}代数数论\quad / \quad 代数底分拆的值域}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
-\fancyfoot[R]{\small\color{sea}\thepage}
-\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
-\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.32}
-\pdfstringdefDisableCommands{\def\quad{\space}}
-\newcounter{notesection}
-\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
-\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
-\newcommand{\ii}{\mathrm i}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\Ima}{\operatorname{Im}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\coef}[1]{[z^{#1}]}
+\input{preamble.tex}
+\paper{Number theory\quad / \quad Algebraic bases}{Partitions into powers of an algebraic number}
 \begin{document}
 \newfontfamily\latin{Latin Modern Roman}
 \newcommand{\NN}{\mathbb N}
 \newcommand{\NZ}{\mathbb N_0}
 \newcommand{\rr}{\mathcal R}
 \newcommand{\bb}{b_\beta}
-\pdfbookmark[1]{问题与结论}{overview}
-{\sffamily\bfseries\color{ink}\fontsize{19}{26}\selectfont 代数底分拆的值域与首个缺失值 3109\par}
-{\color{sea}关于 Kala–Zindulka [1] 第 8 页问题 2、3 与 Zindulka [2] 第 10 页问题 4\par}
+\titleblock{Partitions into powers of an algebraic number}{Range questions of Kala and Zindulka [1, p.~8] and Zindulka [2, p.~10]}
 
-\subh{定义}
-给定实数 $\beta>1$，记 $\bb(\alpha)$ 为使 $P(\beta)=\alpha$ 的非负整数系数多项式 $P$ 的个数。次数和系数都没有预设上限。对给定的 $\alpha\ge0$ 计数有限，因为每个非零项都不超过 $\alpha$。本文研究正值集合
+
+
+\subh{Definition}
+Fix $\beta>1$. Let $\bb(\alpha)$ count all polynomials $P$ with nonnegative integer coefficients satisfying $P(\beta)=\alpha$. There is no prior bound on degrees or coefficients. For any $\alpha\ge0$ there are only finitely many choices because every term is at most $\alpha$. We study the positive counts
 \[
  \rr_\beta=\{\bb(\alpha):\alpha\in\NZ[\beta]\},\qquad
  \NN=\{1,2,\ldots\},\quad \NZ=\NN\cup\{0\}.
 \]
-若允许任意实数作自变量，负数自动给出计数 $0$。这与 [1] 的提问方式等价。
+Negative real inputs automatically give count zero, so this formulation is equivalent to that in [1].
 
-\subh{定理一}
-对 $\beta=2+\sqrt 2$，$\rr_\beta$ 缺少无穷多个正整数，且
+\subh{Theorem 1}
+For $\beta=2+\sqrt 2$, the set $\rr_\beta$ misses infinitely many positive integers, and
 \[
  \boxed{\min(\NN\setminus\rr_{2+\sqrt2})=3109.}
 \]
-[1] 问题 2 特别提及此底数。无穷多个缺失值由纯数学论证得出。确定最小值还用到有限整数运算，并给出 $1$ 至 $3108$ 的全部见证。
+Question 2 of [1] singles out this base. The existence of infinitely many gaps is proved without computation. Locating the first one uses finite integer calculations, with a witness for each count from 1 to 3108.
 
-\subh{定理二}
-设 $\beta>1$ 为二次代数整数，$\gamma$ 为其共轭。令 $E=\beta+\gamma$，$C=\beta\gamma$。下表中“稀疏”均指当 $X\to\infty$ 时，
+\subh{Theorem 2}
+Let $\beta>1$ be a quadratic algebraic integer with conjugate $\gamma$. Set $E=\beta+\gamma$, $C=\beta\gamma$. In the table, \emph{sparse} means that as $X\to\infty$,
 \[
  \#(\rr_\beta\cap[1,X])\le\exp\big(O_\beta(\sqrt{\log X})\big). \tag{1}
 \]
 \begin{center}
 \begin{tabular}{l l l}
 \toprule
-共轭 & 附加条件 & 值域\\ \midrule
-$0<\gamma<1$ & $E<2C$ & 全部正整数\\
-$0<\gamma<1$ & $E\ge2C$ & 稀疏\\
-$\gamma<0$ & $E<0$ & 全部正整数\\
-$\gamma<0$ & $E\ge0$ & 稀疏\\ \bottomrule
+Conjugate & Condition & Range\\ \midrule
+$0<\gamma<1$ & $E<2C$ & All positive integers\\
+$0<\gamma<1$ & $E\ge2C$ & Sparse\\
+$\gamma<0$ & $E<0$ & All positive integers\\
+$\gamma<0$ & $E\ge0$ & Sparse\\ \bottomrule
 \end{tabular}
 \end{center}
-此外，对每个 $d\ge2$ 都有次数为 $d$ 的满值域例子。若两共轭均大于 $1$ 且至少一个小于 $2$，满值域已由 [1，定理 2] 给出。本文尚未分类两共轭均大于 $2$ 的情形。
+There are also full-range examples in every degree $d\ge2$. If both conjugates exceed 1 and one lies below 2, full range follows from [1, Theorem 2]. Both conjugates above 2 remain unclassified here.
 \newpage
-\hd{1\quad 正共轭与坐标逐项最大的表示}
-设 $\beta>1$，$0<\gamma<1$，最小多项式为 $x^2-Ex+C$。这里 $C\ge1$，且 $E\ge C+2$，后者可由 $(1-\beta)(1-\gamma)<0$ 得到。
+\hd{1\quad A coordinatewise maximal representation}
+Suppose $\beta>1$ and $0<\gamma<1$ with minimal polynomial $x^2-Ex+C$. Then $C\ge1$ and $E\ge C+2$, the latter because $(1-\beta)(1-\gamma)<0$.
 
-\subh{把多项式等式改写为整数不等式}
-固定一个表示 $a(x)=\sum a_i x^i$。由最小多项式的整除性，所有其他表示的系数都唯一地写成
+\subh{From identities to inequalities}
+Fix a representation $a(x)=\sum a_i x^i$. By divisibility by the monic minimal polynomial every representation has coefficients uniquely expressible as
 \[
  a_i-E c_i+c_{i-1}+C c_{i+1}\ge0\quad(i\ge0),\qquad c_{-1}=c_0=0. \tag{2}
 \]
-其中 $c_1,c_2,\ldots$ 为有限支撑整数列，对应加上 $(x^2-Ex+C)\sum_{i\ge1}c_i x^{i-1}$。[1] 第 6–7 页证明定理 2 时也用最小多项式比较系数，那里处理的是特定输入 $E\beta^n$，本节允许任意输入。
+Here $c_1,c_2,\ldots$ is a finitely supported integer sequence. We have added $(x^2-Ex+C)\sum_{i\ge1}c_i x^{i-1}$. Kala and Zindulka [1, pp.~6--7] compare coefficients using the minimal polynomial for the special inputs $E\beta^n$. We allow arbitrary inputs.
 
-\subh{一个最大的可行向量}
-任取两个满足 (2) 的向量，它们的逐项最大值仍满足 (2)。事实上，在位置 $i$ 取给出较大 $c_i$ 的那个向量，不等式的两个邻项都只能增加。可行向量非空且有限，故有一个向量同时达到每个坐标的最大值。取它对应的多项式作为新的 $a$，称为标准表示。此后每个可行 $c$ 均逐项非正。令 $w=-c$，计数变为下列向量的个数，
+\subh{A largest feasible vector}
+The coordinatewise maximum of two solutions of (2) is feasible. At position $i$ take the vector giving the larger $c_i$. Both neighboring terms can only increase. By finiteness and nonemptiness one vector attains every coordinate maximum. Take its polynomial as the new $a$, called the canonical representation. All feasible changes $c$ are now nonpositive in each coordinate. With $w=-c$ we count solutions of
 \[
  \boxed{w_{i-1}+Cw_{i+1}\le a_i+Ew_i,\quad i\ge0,\quad
           w_{-1}=w_0=0,\quad w_i\in\NZ.} \tag{3}
 \]
-向量仍要求有限支撑。若 $i\ge1$ 且 $a_i\ge E$，单独取 $c_i=1$、其余为零即可反驳标准性。因此
+We require finite support. If $i\ge1$ and $a_i\ge E$, taking $c_i=1$ alone would contradict maximality. Thus
 \[
  0\le a_i<E \quad(i\ge1).
 \]
 
-\subh{怎样截去无关的低位}
-设 $l$ 为标准表示的最高非零位。非零 $w$ 的最后一个正坐标至多为 $l-1$，因为若其下标为 $r$，则 $a_{r+1}\ge w_r>0$。第一个正坐标若为 $s$，则 $a_{s-1}\ge C$。令 $j$ 为最小的满足 $0\le j\le l-2$ 且 $a_j\ge C$ 的位置。如果不存在，则计数为 $1$，零多项式也如此。否则所有 $w_1,\ldots,w_j$ 必为零。下页只保留 $a_j,\ldots,a_l$。
+\subh{Discarding irrelevant lower digits}
+Let $l$ be the highest nonzero position in the canonical representation. The last positive coordinate of any nonzero $w$ has index $r\le l-1$, since $a_{r+1}\ge w_r>0$. If its first positive index is $s$, then $a_{s-1}\ge C$. Take the least $j$ with $0\le j\le l-2$ and $a_j\ge C$. If none exists, the count is one, as it is for the zero polynomial. Otherwise $w_1,\ldots,w_j$ all vanish. We retain just $a_j,\ldots,a_l$.
 \newpage
-\hd{2\quad 共轭在零与一之间时的分界}
-将 $a_j,\ldots,a_l$ 移到第 $0$ 位起，记 $h=l-j-1$。等价地研究 (3) 中的 $w_1,\ldots,w_h$ 和新系数 $a_0,\ldots,a_{h+1}$，其中
+\hd{2\quad The transition for a conjugate between zero and one}
+Shift $a_j,\ldots,a_l$ down to start at zero and put $h=l-j-1$. Now (3) concerns $w_1,\ldots,w_h$ and the shifted coefficients $a_0,\ldots,a_{h+1}$ with
 \[
  t=\lfloor a_0/C\rfloor\ge1,\qquad 0\le a_i<E\ (i\ge1),\qquad a_{h+1}\ge1.
 \]
-移动后仍为标准表示。否则把违反标准性的可行变化乘以 $x^j$ 加回原表示就得到矛盾。把 $a_0$ 换成 $Ct$ 也不改变计数，因为 (3) 在第 $0$ 位仅要求 $w_1\le t$，减少 $a_0$ 不会新增任何可行 $c$。
+The shifted polynomial is canonical. Otherwise multiplying the violating change by $x^j$ gives a contradiction for the original representation. Replacing $a_0$ by $Ct$ preserves the count since (3) at position zero requires only $w_1\le t$, and decreasing $a_0$ cannot add feasible changes $c$.
 
-\subh{当 $E<2C$ 时}
-给定 $n\ge1$，取
+\subh{Case $E<2C$}
+For any $n\ge1$ take
 \[
  a(x)=C+\sum_{i=2}^n x^i .
 \]
-先证它是标准表示。若 (2) 有正坐标，取最大值 $M\ge1$ 且取最靠右达到 $M$ 的位置 $i$。则
+The polynomial is canonical. Otherwise choose the rightmost position $i$ attaining a positive maximum $M$ in a solution of (2). Then
 \[
  a_i\ge EM-M-C(M-1)=(E-C-1)M+C>1,
 \]
-与 $a_i\le1$ 矛盾。故只需数 (3) 的解。$n=1$ 时只有零向量。对 $n\ge2$，$w_1\le1$。若 $w_i=0$，由 $a_i\le1<C$ 可知 $w_{i+1}=0$，以后全零。若 $w_1=1$，则 $Cw_2\le E<2C$。此后只要 $w_{i-1}=w_i=1$，就有 $Cw_{i+1}\le a_i+E-1\le E<2C$。所以所有解都是从第 $1$ 位起连续若干个 $1$，长度为 $0,\ldots,n-1$。反之，每个这样的串都可行，因为 $E\ge C+2$，且末尾有相应的 $a_i=1$。故 $\bb(a(\beta))=n$。
+contradicting $a_i\le1$. We need only count (3). For $n=1$ only the zero vector works. For $n\ge2$, $w_1\le1$. If $w_i=0$ then $w_{i+1}=0$ since $a_i\le1<C$ for $i\ge1$. If $w_1=1$, then $Cw_2\le E<2C$. Subsequently, if $w_{i-1}=w_i=1$ then $Cw_{i+1}\le a_i+E-1\le E<2C$. Thus all solutions are initial runs of ones of lengths zero through $n-1$, followed by zeros. Each works since $E\ge C+2$ and the position after a nonempty run has $a_i=1$. Hence $\bb(a(\beta))=n$.
 
-\subh{当 $E\ge2C$ 时}
-对固定 $h$，(3) 至多给出 $\exp(O_\beta(h))$ 种不同的计数。事实上，$w_h\le a_{h+1}\le E-1$，逐次用 $w_{i-1}\le E-1+Ew_i$ 得 $w_1\le E^h-1$。因此把 $t$ 截在 $E^h-1$ 不影响解集，其他 $h+1$ 个系数各有至多 $E$ 种可能。
+\subh{Case $E\ge2C$}
+At fixed $h$, (3) yields at most $\exp(O_\beta(h))$ distinct counts. Indeed $w_h\le a_{h+1}\le E-1$. Iterating $w_{i-1}\le E-1+Ew_i$ gives $w_1\le E^h-1$. Capping $t$ at $E^h-1$ preserves feasibility. The other $h+1$ coefficients have at most $E$ choices each.
 
-要证 (1)，只须说明：不论中间系数如何，充分长的区间至少允许 $\exp(c h^2)$ 种 $w$，其中 $c>0$。下一页用两端为 $1$ 的向量实现这一点。
+To prove (1), we now produce $\exp(c h^2)$ different vectors $w$ for some $c>0$ and all sufficiently large $h$, independently of the interior coefficients.
 \newpage
-\hd{3\quad 任意长区间都会给出大量表示}
-在 (3) 中，内部系数全部改成 $0$ 只会收紧条件。设 $w_1=w_h=1$，$w_0=w_{h+1}=0$，只需满足
+\hd{3\quad Long intervals give many representations}
+Replacing all interior coefficients in (3) by zero can only tighten its constraints. Put $w_1=w_h=1$ and $w_0=w_{h+1}=0$. It suffices to satisfy
 \[
  w_{i-1}+Cw_{i+1}\le Ew_i\quad(1\le i\le h). \tag{4}
 \]
-两端外侧的条件由 $t\ge1$ 和 $a_{h+1}\ge1$ 保证。假设 $E\ge2C$ 且 $E\ge C+2$。
+The outer conditions follow from $t\ge1$ and $a_{h+1}\ge1$. Assume $E\ge2C$ and $E\ge C+2$.
 
-\subh{两端固定}
-取 $r=\lfloor h/4\rfloor\ge2$。定义
+\subh{Fixed ends}
+Take $r=\lfloor h/4\rfloor\ge2$. Define
 \[
  u_1=1,\quad u_2=2,\quad
  u_{i+1}=\lfloor 3u_i/2\rfloor\quad(2\le i<r),\qquad V=u_r.
 \]
-令 $w_i=w_{h+1-i}=u_i$（$1\le i\le r$）。中间每个 $w_i$ 都可独立取区间 $[V,\lfloor4V/3\rfloor]$ 中任一整数。
+Set $w_i=w_{h+1-i}=u_i$ for $1\le i\le r$. Each middle position may independently take any integer in $[V,\lfloor4V/3\rfloor]$.
 
-\subh{逐段检查}
-在 $i=1,h$ 两端分别只需 $2C\le E$ 和 $2\le E$。在上升段除端点以外，前一项至多为当前值，后一项至多为当前值的 $3/2$，接入中间段时依然如此。下降段相反。由假设有
+\subh{Checking the segments}
+At $i=1,h$ we need only $2C\le E$ and $2\le E$ respectively. Elsewhere on the rising segment the previous term is at most the current term and the next at most $3/2$ times the current term. This includes the transition to the middle. The falling segment satisfies the reversed bounds. The assumptions give
 \[
  1+3C/2\le E,\qquad 3/2+C\le E .
 \]
-中间段每个位置的两个邻项都不超过 $4V/3$，且 $4(C+1)/3\le E$。这就验证了 (4)。
+At each middle position both neighbors are at most $4V/3$, and $4(C+1)/3\le E$. This proves (4).
 
-\subh{计数}
-对整数 $u\ge2$ 有 $\lfloor3u/2\rfloor\ge4u/3$，故 $V\ge2(4/3)^{r-2}$。上述构造给出的不同选择至少有
+\subh{Counting}
+For integers $u\ge2$, $\lfloor3u/2\rfloor\ge4u/3$, so $V\ge2(4/3)^{r-2}$. The number of choices is at least
 \[
  (V/3)^{h-2r}\ge\exp(c h^2)
 \]
-种，最后一个不等式在 $h$ 充分大时成立。若计数至多为 $X$，就有 $h=O_\beta(1+\sqrt{\log X})$。结合上一页对固定 $h$ 的上界，求和即得 (1)。
+for sufficiently large $h$. Counts at most $X$ therefore require $h=O_\beta(1+\sqrt{\log X})$. Summing the fixed-$h$ bound from Section 2 proves (1).
 
-特别地，$2+\sqrt2$ 满足 $E=4,C=2$，恰落在分界 $E=2C$ 上。因此原文 [1] 问题 2 的普遍断言不成立。下一节进一步定位首个缺失值。
+In particular $2+\sqrt2$ has $E=4,C=2$, exactly at the transition $E=2C$. This gives a negative answer to the universal question in [1, Question 2]. Next we locate the first gap.
 \newpage
-\hd{4\quad 为什么只需核对有限个坐标}
-以下取 $\beta=2+\sqrt2$，$\gamma=2-\sqrt2$。把候选计数 $3109$ 代入前一节的思路。我们先排除 $h\ge10$，再把其余情况化为整数坐标上的递推。
+\hd{4\quad A finite range of second coordinates}
+Take $\beta=2+\sqrt2$ and $\gamma=2-\sqrt2$. For a possible count of 3109 we first exclude $h\ge10$, then reduce the remaining cases to a recurrence on integer coordinates.
 
-\subh{排除长区间}
-在 (4) 中取 $w_1=w_h=1$。只考虑 $1\le w_i\le8$，其余解均可忽略。从左边的 $(0,1)$ 开始，每次把 $(x,y)$ 换成 $(y,z)$，其中
+\subh{Excluding long intervals}
+In (4) set $w_1=w_h=1$ and retain only $1\le w_i\le8$. Start with $(0,1)$ and replace $(x,y)$ by $(y,z)$ whenever
 \[
  1\le z\le 8,\qquad x+2z\le4y .
 \]
-相同末两项的路径数相加。精确计数如下，
+Add the path counts at identical terminal pairs. This gives
 \begin{center}
 \begin{tabular}{c c c r}
 \toprule
-$h$ & 步数 & 最后的 $(x,y)$ & 路径数\\ \midrule
+$h$ & Steps & Last $(x,y)$ & Paths\\ \midrule
 10 & 9 & $y=1,\ x\le4$ & 3677\\
 11 & 10 & $y=1,\ x\le2$ & 5989\\ \bottomrule
 \end{tabular}
 \end{center}
-首行允许下一个数为 $0$。第二行可先接任意多个 $1$，再接 $0$，因为 $x+2\le4$ 及 $1+2\le4$。故每个 $h\ge10$ 的计数都严格大于 $3109$。不必假设最小计数随 $h$ 单调。
+The first row permits a final zero. In the second row we may append any number of ones before the zero, since $x+2\le4$ and $1+2\le4$. Thus every $h\ge10$ gives strictly more than 3109 representations. No monotonicity assumption on the minimum is necessary.
 
-\subh{坐标化}
-定义 $U_0=0,U_1=1,U_{j+1}=4U_j-2U_{j-1}$。由最小多项式，对所有 $j\ge1$，
+\subh{Integral coordinates}
+Define $U_0=0,U_1=1,U_{j+1}=4U_j-2U_{j-1}$. The minimal polynomial gives, for $j\ge1$,
 \[
  \beta^j=U_j\beta-2U_{j-1}.
 \]
-特别地，$U_j$ 严格递增。对 $h\le9$，截短后的数可以写成 $A+B\beta$，其中 $A$ 是整数，并且
+The $U_j$ increase strictly. For $h\le9$, the truncated input is $A+B\beta$ with $A$ integral and
 \[
  0\le B=\sum_{i=1}^{h+1}a_i U_i
  \le 3\sum_{i=1}^{10} U_i=322845. \tag{5}
 \]
-所以为排除 $3109$，只需对该范围内的 $B$ 和\textbf{任意整数} $A$ 复核。此处用的是第 1–2 节证明的保计数截短。原始输入本身可以有任意大的次数和坐标。
+To exclude 3109 it is enough to check these $B$ and \textbf{every integer} $A$. This uses the count-preserving truncation of Sections 1--2. The original input can have arbitrarily large degree and coordinates.
 
-\subh{核验的两个方向}
-第 5 节用逐个常数项的递推完成 (5) 中的全部比较。第 6 节另从最高次项向下枚举。下界两行在两套程序中分别从左向右和从右向左计数。
+\subh{Two independent directions}
+Section 5 recurses on the constant term for all comparisons in (5). Section 6 enumerates from the highest power down. The two programs count the paths in the table in opposite directions.
 \newpage
-\hd{5\quad 一次递推同时处理所有整数 A}
-定义 $H(A,B)=\bb(A+B\beta)$。对任何表示，其 $\beta$ 坐标非负，故 $B<0$ 时 $H=0$，$H(A,0)=\mathbf1_{A\ge0}$。
+\hd{5\quad One recurrence covers every integer A}
+Write $H(A,B)=\bb(A+B\beta)$. Every representation has nonnegative $\beta$ coordinate. Thus $H(A,B)=0$ for $B<0$, and $H(A,0)=\mathbf1_{A\ge0}$.
 
-设 $B\ge1$。若常数项为 $d_0$，将其余项提出 $\beta$，有
+Suppose $B\ge1$. Fix the constant coefficient $d_0$ and factor $\beta$ out of the remaining terms. Then
 \[
  A+B\beta=d_0+\beta\big((B-4s)+s\beta\big),\qquad d_0=A+2s .
 \]
-这里 $s$ 是剩余多项式的 $\beta$ 坐标，故为非负整数。剩余多项式在 $\gamma$ 处也非负，因而 $B-4s+s\gamma=B-\beta s\ge0$。反过来，每一种剩余多项式都给出有效表示，只要 $d_0\ge0$。因此
+The integer $s$ is the nonnegative $\beta$ coordinate of the remaining polynomial. Evaluating it at $\gamma$ gives $B-4s+s\gamma=B-\beta s\ge0$. Conversely every such remainder supplies a representation if $d_0\ge0$. Hence
 \[
  \boxed{H(A,B)=\sum_{s=\max(0,\lceil-A/2\rceil)}^{\lfloor B/\beta\rfloor}
  H(B-4s,s).} \tag{6}
 \]
-所有右端的第二个坐标都小于 $B$。上限可由 $0\le s\le B$ 且 $2(B-s)^2\ge B^2$ 的最大整数精确计算。
+The second coordinates on the right are strictly less than $B$. Compute the upper endpoint exactly as the largest integer $0\le s\le B$ with $2(B-s)^2\ge B^2$.
 
-\subh{全体 $A$ 的有限核对}
-固定 $B$，从上限到 $0$ 逆序累加，得到所有非空和，空和为 $0$。随着 $A$ 增大，下限单调减小，这些和就包含 $H(A,B)$ 的全部可能值。只关心不超过 $3109$ 的值，故可以把任何更大的和记作 $3110$ 并停止这一行。有非负整数等式
+\subh{A finite check for all $A$}
+At fixed $B$, accumulate the sum from its upper endpoint down to zero. The empty sum gives zero. As $A$ increases, the lower endpoint decreases weakly, so these sums cover all possible $H(A,B)$. We care only about values at most 3109, so record any larger sum as 3110 and stop the row. For nonnegative integers,
 \[
  \min(T,x+y)=\min(T,\min(T,x)+\min(T,y))\qquad(T=3110).
 \]
-故后续使用被截断的值不会丢失等于或小于 $3109$ 的计数。
+Using a capped value later therefore preserves every count at most 3109.
 
-\subh{结果}
-程序 \texttt{audit.cpp} 对 $B=0,\ldots,322845$ 逐行检验，$1,\ldots,3108$ 均出现，而 $3109$ 未出现。结合 (5) 与长区间下界即得定理一。文件 \texttt{examples.txt} 第 $m$ 行给出 $m,A,B$，满足 $H(A,B)=m$。例如
+\subh{Result}
+The program \texttt{audit.cpp} checks every row $B=0,\ldots,322845$. All counts from 1 through 3108 occur and 3109 does not. Together with (5) and the path bounds this proves Theorem 1. Line $m$ of \texttt{examples.txt} gives $m,A,B$ with $H(A,B)=m$. For example,
 \[
  H(0,4)=2,\qquad H(-34,320)=3108.
 \]
-首例来自 $4\beta=\beta^2+2$。后一个例子可直接代入 (6) 复算，无须遍历整个表。\hfill$\square$
+The first identity comes from $4\beta=\beta^2+2$. The second can be checked by (6) without traversing the full table.\hfill$\square$
 \newpage
-\hd{6\quad 从最高次项作第二次核验}
-另一程序 \texttt{check.py} 从 $a_0=2t$ 出发，枚举 $a_1,\ldots,a_{h+1}\in\{0,1,2,3\}$，其中 $a_{h+1}>0$。这里特意保留不满足标准性要求的候选。每个候选都在真实坐标上计算，允许产生比原多项式次数更高的表示。
+\hd{6\quad A second check from the highest power}
+The program \texttt{check.py} takes $a_0=2t$ and enumerates $a_1,\ldots,a_{h+1}\in\{0,1,2,3\}$ with $a_{h+1}>0$. It deliberately retains noncanonical candidates. Each candidate is evaluated in its true coordinates, allowing representations of higher degree than the given polynomial.
 
-\subh{进一步缩小 $t$ 的范围}
-当 $1\le h\le4$，第 2 节已证只需 $1\le t\le4^h-1$。当 $5\le h\le9$，在 (4) 中允许 $1\le w_1\le t_0$，取 $1\le w_i\le32$ 及 $w_h=1$，用第 4 节同样的相邻对递推得到
+\subh{Narrowing the range of $t$}
+For $1\le h\le4$, Section 2 allows $1\le t\le4^h-1$. For $5\le h\le9$, allow $1\le w_1\le t_0$ in (4), require $1\le w_i\le32$ and $w_h=1$, and use the adjacent-pair recursion from Section 4. The lower bounds are
 \begin{center}
 \begin{tabular}{c r r r r r}
 \toprule
 $h$ & 5 & 6 & 7 & 8 & 9\\ \midrule
 $t_0$ & 16 & 6 & 4 & 2 & 2\\
-可行路径下界 & 3209 & 3524 & 7719 & 4670 & 36034\\ \bottomrule
+Feasible paths & 3209 & 3524 & 7719 & 4670 & 36034\\ \bottomrule
 \end{tabular}
 \end{center}
-所以只需枚举 $1\le t<t_0$。总计 $1446708$ 组候选。同一组高位下，增大 $t$ 相当于加若干个 $1$，表示数不减，超过限值后可以提前结束。
+Thus only $1\le t<t_0$ need be enumerated in these rows. There are 1,446,708 candidates in total. For fixed higher coefficients increasing $t$ adds ones, so the count cannot decrease and a row may stop upon exceeding the target.
 
-\subh{实际坐标上的递推}
-对每个候选写出 $A+B\beta$。指定次数 $i\ge2$ 的系数 $d_i$ 后，$d_0,d_1$ 由两个坐标唯一确定。可行的充要条件是
+\subh{Recursion on actual coordinates}
+Write each candidate as $A+B\beta$. Once the coefficients $d_i$ for $i\ge2$ are specified, the two coordinates determine $d_0,d_1$ uniquely. Feasibility is equivalent to
 \[
  \sum_{i\ge2}U_id_i\le B,\qquad \sum_{i\ge2}U_{i-1}d_i\ge K=\lceil-A/2\rceil .
 \]
-从不超过 $B$ 的最大 $U_j$ 开始枚举 $d_j$。由递推归纳得 $U_{j-1}^2-U_j U_{j-2}=2^{j-2}$，比值 $U_{i-1}/U_i$ 随 $i$ 递增。取 $d_j=d$ 后，剩余部分必须满足
+Start with the largest $j$ with $U_j\le B$. Induction gives $U_{j-1}^2-U_jU_{j-2}=2^{j-2}$, so $U_{i-1}/U_i$ increases with $i$. After taking $d_j=d$, the remainder must satisfy
 \[
  (K-dU_{j-1})U_{j-1}\le(B-dU_j)U_{j-2},
 \]
-所以只需试 $0\le d\le B/U_j$ 且 $2^{j-2}d\ge K U_{j-1}-B U_{j-2}$。向下递推至 $j=2$ 时，直接数出 $\max(0,K)\le d_2\le\lfloor B/4\rfloor$ 的整数个数即可。再次得到最小缺失值 $3109$。
+so try only $0\le d\le B/U_j$ with $2^{j-2}d\ge K U_{j-1}-B U_{j-2}$. At $j=2$ count the integers in $\max(0,K)\le d_2\le\lfloor B/4\rfloor$. This again gives the first gap 3109.
 
-两次计算均排除了 $3109$，并验证了所有较小正整数都出现。后一程序生成的 $3108$ 个具体见证还由前一程序逐个验算。
+Both calculations exclude 3109 and attain all smaller positive counts. The first program also verifies each of the 3108 explicit witnesses produced by the second.
 \newpage
-\hd{7\quad 负迹二次底与任意更高次数的构造}
-设 $d\ge2$，$D\ge1$，$Q\ge D+2$，三者均为整数。若
+\hd{7\quad Negative trace and examples of all degrees}
+Let $d\ge2$, $D\ge1$ and $Q\ge D+2$ be integers. Suppose the polynomial
 \[
  x^d+D x^{d-1}-Q
 \]
-不可约，取其唯一的正实根 $\beta>1$。我们证明对每个 $m\ge0$，
+is irreducible, and let $\beta>1$ be its unique positive real root. We prove for each $m\ge0$ that
 \[
  \boxed{\bb\left(\beta^{md}+D\sum_{j=1}^m\beta^{jd-1}\right)=m+1.} \tag{7}
 \]
-特别地，二次且 $\gamma<0,E<0$ 的情形取 $D=-E,Q=-C$ 即可，$Q\ge D+2$ 由 $\beta>1$ 得到。任意次数 $d$ 可取 $D=2,Q=6$，此时由素数 $2$ 的 Eisenstein 判别法可知不可约。
+For a quadratic with $\gamma<0$ and $E<0$, take $D=-E,Q=-C$. Then $\beta>1$ implies $Q\ge D+2$. In any degree $d$ one can take $D=2,Q=6$. Eisenstein's criterion at 2 gives irreducibility.
 
-\subh{唯一的约化表示}
-将 $Q$ 个 $\beta^i$ 换为 $D$ 个 $\beta^{i+d-1}$ 和一个 $\beta^{i+d}$。每次都严格减少系数和，故最终各位系数都小于 $Q$。若有两个不同的此类表示，其差多项式除去最低公因子 $x^r$ 之后仍被最小多项式整除。因此非零常数项是 $Q$ 的倍数，与绝对值小于 $Q$ 矛盾。这个进位思路可与 [2，第 7 页引理 5.1] 对有理底的改写规则比较。
+\subh{Unique reduced representation}
+Replace $Q$ copies of $\beta^i$ with $D$ copies of $\beta^{i+d-1}$ and one of $\beta^{i+d}$. Each replacement strictly decreases the sum of coefficients, so all digits eventually lie below $Q$. If two distinct such representations exist, divide their difference by its lowest power of $x$. The minimal polynomial still divides it, so the nonzero constant term is divisible by $Q$ despite having absolute value below $Q$. Compare the rational-base rule in [2, Lemma 5.1, p.~7].
 
-\subh{数清所有逆向选择}
-记 (7) 内的目标系数为 $a_i$，它们都小于 $Q$。任一表示约化到该目标时，在位置 $i$ 使用了 $w_i$ 次上述改写。其原始系数必为
+\subh{Counting the inverse choices}
+Let $a_i$ denote the target coefficients in (7), all below $Q$. Suppose a representation reduces to this target by applying the rule $w_i$ times at position $i$. Its original coefficients must satisfy
 \[
  b_i=a_i+Qw_i-Dw_{i-d+1}-w_{i-d}\ge0,\qquad w_i=0\ (i<0).
 \]
-反过来，满足此式的有限支撑非负整数向量都给出表示，且不同向量给出不同多项式。若 $w$ 非零，其末个正坐标不超过 $(m-1)d$。
+Conversely every finitely supported nonnegative integer vector satisfying the inequalities gives a representation. Distinct vectors give distinct polynomials by injectivity of multiplication by the minimal polynomial. The last positive index of a nonzero $w$ is at most $(m-1)d$.
 
-从 $k=m-1$ 递减到 $0$。已知 $kd$ 以上的非整倍位置为零，则在 $i=(k+1)d-1$ 处有 $D w_{kd}+w_{kd-1}\le D$。故 $w_{kd}\le1$，取 $1$ 时 $w_{kd-1}=0$。当 $d\ge3$，依次取 $i=(k+1)d-2,\ldots,kd+1$，右端 $a_i+Qw_i$ 均为零，迫使其余非整倍位置为零。对 $d=2$，若 $w_{kd}=0$，在 $i=kd$ 处也迫使 $w_{kd-1}=0$。再看 $i=kd$，$w_{kd}=0$ 总会迫使 $w_{(k-1)d}=0$。因此从高到低的整倍位置恰为连续若干个 $1$ 后接全零。每种长度 $0,\ldots,m$ 代回均成立，得到 (7)。
+Descend from $k=m-1$ to zero. Suppose all nonmultiples of $d$ above $kd$ have zero entries. At $i=(k+1)d-1$ we get $D w_{kd}+w_{kd-1}\le D$. Thus $w_{kd}\le1$, with equality forcing $w_{kd-1}=0$. For $d\ge3$, at $i=(k+1)d-2,\ldots,kd+1$ we have $a_i+Qw_i=0$, forcing the remaining nonmultiples in the preceding interval to vanish. For $d=2$ and $w_{kd}=0$, position $kd$ forces $w_{kd-1}=0$ as well. In all cases a zero at $kd$ forces a zero at $(k-1)d$. Reading the multiples from high to low gives ones followed by zeros. Each run length from zero through $m$ works by substitution, proving (7).
 \newpage
-\hd{8\quad 负共轭且迹非负时的稀疏性}
-仍令 $\gamma<0$，现设 $E\ge0$，令 $Q=-C>0$，于是 $\beta^2=E\beta+Q$。
+\hd{8\quad A negative conjugate with nonnegative trace}
+Let $\gamma<0$, $E\ge0$ and $Q=-C>0$, so that $\beta^2=E\beta+Q$.
 
-\subh{正迹}
-先设 $E\ge1$。写 $\beta^j=A_j+B_j\beta$。由递推可知 $j\ge2$ 时 $A_j,B_j$ 均为正整数。又
+\subh{Positive trace}
+Suppose $E\ge1$. Write $\beta^j=A_j+B_j\beta$. The recurrence gives positive integers $A_j,B_j$ for $j\ge2$, with
 \[
  B_j=\frac{\beta^j-\gamma^j}{\beta-\gamma},\qquad A_j=Q B_{j-1}.
 \]
-由于 $|\gamma|<\beta$，对 $j\ge2$ 有 $A_j,B_j\asymp_\beta\beta^j$。对任意 $\alpha=A+B\beta\in\NZ[\beta]$，坐标 $A,B$ 非负。计数恰为
+Since $|\gamma|<\beta$, both coordinates are $\asymp_\beta\beta^j$ for $j\ge2$. Every $\alpha=A+B\beta\in\NZ[\beta]$ has nonnegative $A,B$. Its count is exactly
 \[
  \#\left\{(d_j)_{j\ge2}:\ d_j\in\NZ,\quad
  \sum A_jd_j\le A,\quad\sum B_jd_j\le B\right\}, \tag{8}
 \]
-余量唯一决定 $d_0$ 与 $d_1$。
+since the two remainders uniquely determine $d_0,d_1$.
 
-设 $l$ 是能单独使用的最大下标，即 $A_l\le A,B_l\le B$。若不存在 $l\ge2$，则计数为一。否则 $\min(A,B)\asymp_\beta\beta^l$，下界来自 $l$，上界来自 $l+1$ 的不可用性。因 $A_j/B_j$ 及其倒数一致有界，两个预算中较大者可以截在较小者的某一固定倍数而不改变 (8)。所以固定 $l$ 时最多得到 $\exp(O_\beta(l))$ 种计数。
+Let $l$ be the largest index with $A_l\le A,B_l\le B$. If no $l\ge2$ exists, the count is one. Otherwise $\min(A,B)\asymp_\beta\beta^l$, by feasibility at $l$ and failure at $l+1$. The ratios $A_j/B_j$ and their reciprocals are uniformly bounded. Thus one may cap the larger budget at a fixed multiple of the smaller without changing (8). At fixed $l$ this gives at most $\exp(O_\beta(l))$ counts.
 
-只用 $2\le j\le\lfloor l/2\rfloor$，所有 $d_j$ 从 $0$ 到 $\lfloor\beta^{l/4}\rfloor$ 独立选取。两笔总用量均为 $O_\beta(\beta^{3l/4})$，当 $l$ 充分大时必然可行。因此计数至少为 $\exp(c_\beta l^2)$，与第 3 节相同，推出 (1)。
+For $2\le j\le\lfloor l/2\rfloor$ choose each $d_j$ independently from zero to $\lfloor\beta^{l/4}\rfloor$, setting higher entries to zero. Both totals are $O_\beta(\beta^{3l/4})$, hence feasible for large $l$. The count is at least $\exp(c_\beta l^2)$, which proves (1) as in Section 3.
 
-\subh{零迹}
-若 $E=0$，则 $\beta=\sqrt Q$，$Q\ge2$ 且不是完全平方数。偶次和奇次项分别贡献到两个坐标，故
+\subh{Zero trace}
+For $E=0$, $\beta=\sqrt Q$ with nonsquare $Q\ge2$. Even and odd powers contribute to separate coordinates, so
 \[
  \bb(A+B\beta)=b_Q(A)b_Q(B).
 \]
-整数底值域满足 (1)，这也是 [2，定理 1.1] 的特例。直接地，若 $Q^l\le A<Q^{l+1}$，在 $1\le j\le l/2$ 上独立取 $0\le d_j\le Q^{l/4}$，再以 $1$ 补足，便得到 $\exp(\Omega_Q(l^2))$ 种表示（$l$ 充分大）。因此 $b_Q(A)\le X$ 只允许 $\exp(O_Q(\sqrt{\log X}))$ 种输入。对两因子分别使用即可。这完成定理二。\hfill$\square$
+The range for an integer base satisfies (1), also a case of [2, Theorem 1.1]. Indeed, if $Q^l\le A<Q^{l+1}$, take $0\le d_j\le Q^{l/4}$ independently for $1\le j\le l/2$ and fill with ones. This gives $\exp(\Omega_Q(l^2))$ representations for large $l$. Thus $b_Q(A)\le X$ allows just $\exp(O_Q(\sqrt{\log X}))$ possible inputs. Apply this to both factors to finish Theorem 2.\hfill$\square$
 \newpage
-\hd{附录\quad 问题来源与核验}
-\subh{文献}
-[1] {\latin Vítězslav Kala} 与 {\latin Mikuláš Zindulka}，\textsf{Partitions into powers of an algebraic number}。\par \arx{2305.16688v2}，2024 年 1 月 30 日。\par \textsf{The Ramanujan Journal} 64 (2024)，537–551，\href{https://doi.org/10.1007/s11139-024-00845-2}{doi:10.1007/s11139-024-00845-2}。
+\hd{Appendix\quad Sources and verification}
+\subh{References}
+[1] Vítězslav Kala and Mikuláš Zindulka, \emph{Partitions into powers of an algebraic number}, \arx{2305.16688v2}, 30 January 2024. The Ramanujan Journal 64 (2024), 537--551. \href{https://doi.org/10.1007/s11139-024-00845-2}{DOI 10.1007/s11139-024-00845-2}.
 
-[2] {\latin Mikuláš Zindulka}，\textsf{Counting representations in a rational base with unbounded digits}，\arx{2612.06707v1}，2026 年 12 月 4 日。
+[2] Mikuláš Zindulka, \emph{Counting representations in a rational base with unbounded digits}, \arx{2612.06707v1}, 4 December 2026.
 
-\subh{与原文的分工}
-本文页码定位采用上述预印本版本。[1] 第 2 页定理 2 和第 6–7 页的证明，处理两个正共轭都大于 $1$ 时的特殊输入。第 8 页命题 11 在一个共轭小于 $1$ 时给出该特殊输入族的有界性。同页第 4 节问题 2 询问全正二次底的满值域性质，点名 $2+\sqrt2$。问题 3 询问非全正二次底以及更高次情形。
+\subh{Attribution and scope}
+Page numbers follow the listed preprints. Theorem 2 of [1, p.~2] and its proof on pp.~6--7 use specific inputs for two positive conjugates above 1. Proposition 11 on p.~8 bounds counts on that family when one conjugate lies below 1. On the same page, Section 4, Question 2 asks about full range for totally positive quadratic bases, specifically $2+\sqrt2$. Question 3 asks about other quadratic bases and higher degrees.
 
-[2] 第 2 页定理 1.1 及第 7–10 页给出有理底的二分、改写和稀疏值域估计。第 10 页问题 4 请求二次整数底的完整分类。本稿对正共轭小于 $1$ 或共轭为负的各情形给出分类，并在第 7 节给出所有次数的例子。两个共轭都大于 $2$ 的分支尚未在本稿解决。
+Theorem 1.1 and pp.~7--10 of [2] give the rational-base dichotomy, rewriting rules and sparsity estimates. Problem 4 on p.~10 asks for a complete classification for quadratic integer bases. Our classification covers a conjugate in $(0,1)$ or a negative conjugate. Section 7 constructs examples of every degree. The branch with both conjugates above 2 remains open here.
 
-\subh{复算}
-在仓库根目录运行 \texttt{make check-quadratic}。不需网络或第三方数学库。程序 \texttt{check.py} 使用 Python 标准库，重新生成 \texttt{examples.txt}。程序 \texttt{audit.cpp} 需要支持 C++17 的编译器，逐行验证见证并独立执行 (6)。摘要见 \texttt{checks.txt}。只想快速检查第 4–5 节可运行
+\subh{Reproduction}
+Run \texttt{make check-quadratic} at the repository root. No network or external math library is needed. The standard-library Python program \texttt{check.py} regenerates \texttt{examples.txt}. The C++17 program \texttt{audit.cpp} verifies every witness and independently runs (6). See \texttt{checks.txt}. For a quick check of Sections 4--5 alone, run
 \begin{verbatim}
 cd quadratic
 c++ -std=c++17 -O3 audit.cpp -o /tmp/count-audit
 /tmp/count-audit < examples.txt
 \end{verbatim}
-程序用于定理一的精确最小值，定理二和高次构造均不依赖有限计算。
+Computation is used for the exact least gap in Theorem 1. Theorem 2 and the higher-degree examples do not depend on the finite search.
 
-{\small\color{sea}本文由 AI 辅助推导、撰写和编程，尚未经独立同行评审。不同算法的内部核对不替代学术评审。本文不主张优先权。}
+{\small\color{sea}This AI-assisted draft has not undergone independent peer review and makes no priority claim.}
 \end{document}

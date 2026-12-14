@@ -1,50 +1,84 @@
-# 引用与论证范围
+# Sources and scope of the arguments
 
-[回到总览](README.md) · [BibTeX 条目](references.bib)
+[Research index](README.md) · [BibTeX](references.bib)
 
-这里按用途列出原始问题和使用的结果。猜想、问题、表格及页码均按所链预印本 v1 的正文编号。预印本的后续版本和独立工作可能有新进展。列出一个问题的原文，无法保证本手稿是最早的解答。
+Page numbers refer to printed pages of the cited versions. For theses the PDF viewer may count the front matter separately. This guide identifies the sources of definitions, claims, examples and methods. All manuscripts are AI-assisted drafts without independent peer review.
 
-## 二项式系数
+## Genus ranges of chord diagrams
 
-**Chan-Liang Chung**，[*On the greatest common divisor of central binomial coefficients with coprime lower and upper indices*](https://arxiv.org/abs/2612.11603v1)，2026 年 12 月 7 日。
+**Jonathan Burns, Nataša Jonoska and Masahico Saito**, [*Genus Ranges of Chord Diagrams*](https://doi.org/10.1142/S0218216515500224), *Journal of Knot Theory and Its Ramifications* 24 (4), 1550022 (2015). See the [2014 preprint](https://arxiv.org/abs/1410.6148v1) and the [author manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC4607078/#S11).
 
-| 位置 | 采用的内容 |
+| Source | Use in the [proof](chord-genus/proof.pdf) |
 | --- | --- |
-| [第 1–4 页](https://arxiv.org/pdf/2612.11603v1#page=1) | 中央区间与互素下标。Kummer 定理的借位表述及引理 3.1 的赋值等式 |
-| [第 8–9 页](https://arxiv.org/pdf/2612.11603v1#page=8) | 定理 4.5 对 $2^r+2$ 其他素因子的处理 |
-| [第 10 页](https://arxiv.org/pdf/2612.11603v1#page=10) | 猜想 5.2 |
-| [第 11 页](https://arxiv.org/pdf/2612.11603v1#page=11) | 猜想 5.3、$k=c+9m$ 的三进制条件、先前的计算范围，以及随后提出的偶数问题。原文已给出 $42$ 的例子 |
+| §2, Lemma 3.1, [§3.2, p. 5](https://arxiv.org/pdf/1410.6148v1#page=5) | Four orientable choices per band, Euler characteristic, the authors' enumerations and Conjectures 3.2–3.4 |
+| Proposition 4.1 and [Lemma 4.4, pp. 7–8](https://arxiv.org/pdf/1410.6148v1#page=7) | The interval property and the obstruction from a chord with a complete chord on either side |
+| Lemmas 4.3, 5.1 and the [proof of Lemma 5.2, p. 9](https://arxiv.org/pdf/1410.6148v1#page=9) | Existence of the two standard families with the required ranges |
 
-[第一份手稿](binomial/proof.pdf)负责反例、两个无穷族和密度估计。[第二份数论手稿](ternary/proof.pdf)沿用 Chung 的三进制条件，另行论证幂次界、有限证书及素数参数判据。两者均保留了猜想 5.3 在一般情形下的未决部分。
+The draft derives a cyclic ordering of endpoints, constructs a genus-one attachment and proves the uniqueness statements by crossing tests. It addresses the missing feasibility condition in Conjecture 3.4 and treats the exceptional sizes separately. All claims use the annulus model of §2.
 
-- E. E. Kummer，[1852 年论文](https://doi.org/10.1515/crll.1852.44.93)，*J. Reine Angew. Math.* 44，93–146。手稿采用 Chung 介绍的现代借位表述。
-- D. J. Newman，[*Simple Analytic Proof of the Prime Number Theorem*](https://doi.org/10.1080/00029890.1980.11995126)，*Amer. Math. Monthly* 87 (1980)，693–696。作为素数定理的一种证明，应用处为 $n-P=o(n)$。
-- Jitsuro Nagura，[*On the interval containing at least one prime number*](https://doi.org/10.3792/pja/1195570997)，*Proc. Japan Acad.* 28 (1952)，177–181。用于 $y\ge25$ 时 $(y,6y/5)$ 中有素数的显式结论。
+## Minimum length at fixed nesting index
 
-## 局部着色有根树和森林
+- **Ryan C. Arredondo**, [*Properties of Graphs Used to Model DNA Recombination*](https://digitalcommons.usf.edu/etd/4979/), University of South Florida, MA thesis (2014). The [manuscript](nesting/proof.pdf) uses §3.3, pp. 11–15, for the rules, maximality and nesting index. See Corollary 3.1, Lemmas 3.2–3.3, Table 1 on p. 16 and Theorem 3.1 on the forbidden configuration. **Conjecture 1, p. 42**, is the precise target. The 5- and 11-letter words are Arredondo's examples from pp. 42–43.
+- **Ryan Arredondo**, [*Reductions on Double Occurrence Words*](https://arxiv.org/abs/1311.3543v1) (2013), Definition 6, Theorem 1 and §4.3. The [last paragraph of p. 13](https://arxiv.org/pdf/1311.3543v1#page=13) has a minus sign. We use the plus sign explicitly stated in the 2014 thesis. [Page 14](https://arxiv.org/pdf/1311.3543v1#page=14) asks the separate bounded-multiplicity question about words with the same circle graph and nesting index.
+- **Lukas Nabergall**, [*Patterns in Words Related to DNA Rearrangements*](https://digitalcommons.usf.edu/etd/6912/), University of South Florida, MA thesis (2017). See Definitions 3.4.1–3.4.4, pp. 43–44, and the first open question on p. 55 for the later statement.
 
-- **Eunmi Kim 与 Seonjeong Park**，[*Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds*](https://arxiv.org/abs/2612.15972v1)，2026 年 12 月 10 日。[第 2 页](https://arxiv.org/pdf/2612.15972v1#page=2)的定理 1.2–1.3 及其讨论已给出双色比值的上界、固定颜色时的最终对数凸性及三色若干小项。[第 11–15 页](https://arxiv.org/pdf/2612.15972v1#page=11)的命题 3.3 和第 4 节解释孩子的颜色分组、稳定性与生成函数。[第 16 页](https://arxiv.org/pdf/2612.15972v1#page=16)是猜想 4.2。
-- **Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park**，[*On the enumeration of Fano Bott manifolds*](https://arxiv.org/abs/2106.12788v1)，2021 年 6 月 24 日。[第 7–8 页](https://arxiv.org/pdf/2106.12788v1#page=7)的问题 4.5 与表 1 已给出原问题与前十项数据。[出版版本](https://doi.org/10.1007/978-3-031-57204-3_6)收入 *Toric Topology and Polyhedral Products* (2024)，107–119。
-- Philippe Flajolet 与 Robert Sedgewick，[*Analytic Combinatorics*](https://doi.org/10.1017/CBO9780511801655)，Cambridge University Press，2009。见[作者公开的书稿](https://ac.cs.princeton.edu/home/AC.pdf)第 27 页定理 I.1 的多重集公式，以及第 VI 章的奇点分析背景。
+The 20-letter witness in [witnesses.txt](nesting/witnesses.txt) came from a satisfiability search. The proof checks its nesting index and shows why no smaller positive index violates the proposed formula. The separate construction on edgeless graphs concerns the question on p. 14.
 
-[森林手稿](forest/proof.pdf)给出统一的数值常数、解析延拓、积分余项和有限截断的论证，并据此判定所有下标。原作者提出的组合注入仍值得研究。
+### Literature check for the two older problems
 
-## 双重分拆
+On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index” and “double occurrence words”. We did not locate an earlier resolution of these specific statements in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
 
-- **William J. Keith**，[*Multisets of partitions, or, double partitions*](https://arxiv.org/abs/2612.09320v1)，2026 年 12 月 6 日。第 1–2 页给出定义。[第 10 页](https://arxiv.org/pdf/2612.09320v1#page=10)定理 17 和 18 给出两个母函数，同页说明了第零个因子的处理。[第 19 页](https://arxiv.org/pdf/2612.09320v1#page=19)报告了 1126 这个分界，并问此后是否还会变号。原文将此列为公开问题。
-- G. H. Hardy 与 S. Ramanujan，[*Asymptotic Formulae in Combinatory Analysis*](https://doi.org/10.1112/plms/s2-17.1.75)，*Proc. London Math. Soc.* (2) 17 (1918)，75–115。用于增长率推导的普通分拆数公式另见 [Flajolet 与 Sedgewick](https://ac.cs.princeton.edu/home/AC.pdf)第 578 页命题 VIII.6，式 (72)。
+## Central binomial coefficients
 
-[双重分拆手稿](partitions/proof.pdf)的主论证是第 1–4 页，给出两种空分拆约定下的精确符号表，并排除后续所有变号。第 5–6 页另行推导增长率。[英文证明](partitions/proof.en.md)只保留符号判定部分。
+**Chan-Liang Chung**, [*On the greatest common divisor of central binomial coefficients with coprime lower and upper indices*](https://arxiv.org/abs/2612.11603v1), 7 December 2026.
 
-## 代数底分拆
+| Source | Use |
+| --- | --- |
+| [pp. 1–4](https://arxiv.org/pdf/2612.11603v1#page=1) | Central interval, coprime indices, the borrow formulation of Kummer's theorem and the valuation identity in Lemma 3.1 |
+| [pp. 8–9](https://arxiv.org/pdf/2612.11603v1#page=8) | Theorem 4.5 for other prime factors of $2^r+2$ |
+| [p. 10](https://arxiv.org/pdf/2612.11603v1#page=10) | Conjecture 5.2, the target of the [Lean formalization](formal/) |
+| [p. 11](https://arxiv.org/pdf/2612.11603v1#page=11) | Conjecture 5.3, ternary condition $k=c+9m$, prior computations and a question for even numbers. Chung already gives the example 42. |
 
-- **Vítězslav Kala 与 Mikuláš Zindulka**，[*Partitions into powers of an algebraic number*](https://arxiv.org/abs/2305.16688v2)，2024 年 1 月 30 日的 v2。[出版版本](https://doi.org/10.1007/s11139-024-00845-2) 刊于 *The Ramanujan Journal* 64 (2024)，537–551。预印本第 2 页定理 2 给出一个已知的全值域情形。[第 6–7 页](https://arxiv.org/pdf/2305.16688v2#page=6)用最小多项式比较系数。[第 8 页](https://arxiv.org/pdf/2305.16688v2#page=8)命题 11 讨论特殊输入，问题 2 点名 $2+\sqrt2$，问题 3 询问负共轭及更高次例子。
-- **Mikuláš Zindulka**，[*Counting representations in a rational base with unbounded digits*](https://arxiv.org/abs/2612.06707v1)，2026 年 12 月 4 日。第 2 页定理 1.1 和第 7–10 页引理 5.1、命题 5.6 给出有理底的改写方法和稀疏性估计。[第 10 页问题 4](https://arxiv.org/pdf/2612.06707v1#page=10) 要求分类二次整数底。
+The [first manuscript](binomial/proof.pdf) gives a counterexample, two infinite families and a density estimate. The [second](ternary/proof.pdf) uses Chung's digit condition for a power saving, finite certificates and a prime-parameter criterion. Conjecture 5.3 remains unresolved here in general.
 
-[本稿](quadratic/proof.pdf)使用上述代数底分拆定义，推导正共轭小于 1 时的分界、负共轭情形的分类、任意次数的构造以及首个缺失值的计算。限制部件为一个固定数的幂是关键。允许任取全正代数整数作部件的问题有不同的计数对象。本稿未完成两个共轭都大于 2 的分类。
+- E. E. Kummer, [1852 paper](https://doi.org/10.1515/crll.1852.44.93), *J. Reine Angew. Math.* 44, 93–146. We use the modern borrow formulation as in Chung.
+- D. J. Newman, [*Simple Analytic Proof of the Prime Number Theorem*](https://doi.org/10.1080/00029890.1980.11995126), *American Mathematical Monthly* 87 (1980), 693–696. The prime number theorem gives $n-P=o(n)$.
+- Jitsuro Nagura, [*On the interval containing at least one prime number*](https://doi.org/10.3792/pja/1195570997), *Proc. Japan Acad.* 28 (1952), 177–181. The interval $(y,6y/5)$ contains a prime for $y\ge25$.
 
-## 软件、署名与审阅
+## Locally colored rooted forests
 
-数值证书可在本地离线复核。[GNU MP](https://gmplib.org/manual/) 用于 C++ 大整数计算。寻找三进制候选指数时使用了 SymPy 1.14.0，参见 Aaron Meurer 等，[*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103)，*PeerJ Computer Science* 3 (2017)，e103。验证器不需要安装 SymPy。
+- **Eunmi Kim and Seonjeong Park**, [*Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds*](https://arxiv.org/abs/2612.15972v1), 10 December 2026. [Theorems 1.2–1.3, p. 2](https://arxiv.org/pdf/2612.15972v1#page=2) and surrounding remarks give two-color upper bounds, eventual log-convexity at fixed palette and small three-color cases. [Proposition 3.3 and §4, pp. 11–15](https://arxiv.org/pdf/2612.15972v1#page=11) give color groups, stability and generating functions. See [Conjecture 4.2, p. 16](https://arxiv.org/pdf/2612.15972v1#page=16).
+- **Emile Bunel Horriere**, [*The Kim–Park inequalities for locally coloured rooted forests*](https://doi.org/10.5281/zenodo.25151000), version 1.0.1, 13 December 2026. **Theorem 1 already proves the uniform inequalities**, including sharper bounds on the ratio.
+- **Yunhyung Cho, Eunjeong Lee, Mikiya Masuda and Seonjeong Park**, [*On the enumeration of Fano Bott manifolds*](https://arxiv.org/abs/2106.12788v1), 24 June 2021. [Question 4.5 and Table 1, pp. 7–8](https://arxiv.org/pdf/2106.12788v1#page=7) give the two-color question and first ten values. [Published chapter](https://doi.org/10.1007/978-3-031-57204-3_6) in *Toric Topology and Polyhedral Products* (2024), 107–119.
+- Philippe Flajolet and Robert Sedgewick, [*Analytic Combinatorics*](https://doi.org/10.1017/CBO9780511801655), Cambridge University Press (2009). See the [authors' edition](https://ac.cs.princeton.edu/home/AC.pdf) for the multiset formula, Theorem I.1 on p. 27, and the contour methods in Chapter VI.
 
-这些手稿、代码和说明由 AI 参与推导、撰写、排版及核验。相同结论的不同计算程序可降低实现错误的风险，无法代替独立同行评审。引用此仓库的工作时，建议同时标明具体文件、Git 提交和上游问题的来源，直接引用原作者给出的定义或定理时应查阅原文。
+The [forest note](forest/proof.pdf) uses uniform analytic continuation, explicit contour errors and a finite cutoff to classify the thresholds by palette and the indices where ratios fall.
+
+## Double partitions
+
+- **William J. Keith**, [*Multisets of partitions, or, double partitions*](https://arxiv.org/abs/2612.09320v1), 6 December 2026. See pp. 1–2 for definitions, [Theorems 17–18 on p. 10](https://arxiv.org/pdf/2612.09320v1#page=10) for both generating functions and the treatment of the zeroth factor, and [p. 19](https://arxiv.org/pdf/2612.09320v1#page=19) for the reported crossing at 1126 and the question about further sign changes.
+- G. H. Hardy and S. Ramanujan, [*Asymptotic Formulae in Combinatory Analysis*](https://doi.org/10.1112/plms/s2-17.1.75), *Proc. London Math. Soc.* (2) 17 (1918), 75–115. For the ordinary partition asymptotic used in the growth argument see also [Flajolet and Sedgewick](https://ac.cs.princeton.edu/home/AC.pdf), p. 578, Proposition VIII.6, equation (72).
+
+The [double partition note](partitions/proof.pdf), pp. 1–4, analyzes the sign for both conventions concerning the empty partition. Pages 5–6 derive growth estimates. The [online proof](partitions/proof.en.md) covers the sign argument.
+
+## Partitions into powers of an algebraic number
+
+- **Vítězslav Kala and Mikuláš Zindulka**, [*Partitions into powers of an algebraic number*](https://arxiv.org/abs/2305.16688v2), v2, 30 January 2024. [Published article](https://doi.org/10.1007/s11139-024-00845-2) in *The Ramanujan Journal* 64 (2024), 537–551. Theorem 2 on p. 2 gives a known case attaining every positive count. [Pages 6–7](https://arxiv.org/pdf/2305.16688v2#page=6) compare coefficients using the minimal polynomial. On [p. 8](https://arxiv.org/pdf/2305.16688v2#page=8), Proposition 11 treats special inputs, Question 2 names $2+\sqrt2$ and Question 3 discusses negative conjugates and higher degrees.
+- **Mikuláš Zindulka**, [*Counting representations in a rational base with unbounded digits*](https://arxiv.org/abs/2612.06707v1), 4 December 2026. Theorem 1.1, Lemma 5.1 and Proposition 5.6 give rewriting methods and sparsity bounds for rational bases. [Problem 4 on p. 10](https://arxiv.org/pdf/2612.06707v1#page=10) asks for a classification for quadratic integer bases.
+
+The [algebraic-base note](quadratic/proof.pdf) treats positive conjugates below 1, negative conjugates, examples in every degree and the first missing count for the named base. Only powers of a fixed base are allowed as parts. The case of two conjugates above 2 is unclassified here.
+
+## Pattern recurrence index
+
+- **Tristan Cohen-Rider, Manda Riehl and Kaelin Wang Hu**, [*Pattern Recurrence Indices of Double Occurrence Words*](https://arxiv.org/abs/2612.00880v1), 1 December 2026. The [reproduction](double-words/proof.pdf) uses Lemma 3.2 and Theorem 3.3 on pp. 4–5 and compares with Table 1 on p. 8. See §6 for reverse insertions, [Conjecture 6.1, p. 15](https://arxiv.org/pdf/2612.00880v1#page=15), and §7 for larger indices.
+- **Zixuan He**, [*Exact enumeration of double-occurrence words at fixed reduction index*](https://doi.org/10.5281/zenodo.24796019), 3 December 2026. **Theorems 1–3 already prove the formulas and polynomiality revisited here**, using the same information in tagged templates. Theorem 3 gives the polynomial for index three from $n=5$. Our forward-difference calculation starts at $n=8$.
+- See [Nabergall](https://digitalcommons.usf.edu/etd/6912/), Definition 3.3.1, p. 36, for the earlier index and [Arredondo](https://arxiv.org/abs/1311.3543v1), pp. 3–6, for the different consecutive-block convention.
+- Daniel A. Cruz, Margherita Maria Ferrari, Nataša Jonoska, Lukas Nabergall and Masahico Saito, [*Insertions Yielding Equivalent Double Occurrence Words*](https://doi.org/10.3233/FI-2020-1875), *Fundamenta Informaticae* 171, 113–132. [Preprint v3](https://arxiv.org/abs/1811.11739v3), Theorem 4.1, concerns equivalent insertions into a fixed word.
+
+## Software, attribution and review
+
+- A. Ignatiev, A. Morgado and J. Marques-Silva, [*PySAT*](https://doi.org/10.1007/978-3-319-94144-8_26), SAT 2018, pp. 428–437, and [CaDiCaL 1.9.5](https://github.com/arminbiere/cadical/releases/tag/rel-1.9.5) supported the search for the nesting-index witness. The proof and checks use the resulting word directly.
+- Aaron Meurer et al., [*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103), *PeerJ Computer Science* 3 (2017), e103. SymPy 1.14.0 helped generate ternary candidate exponents. [GNU MP](https://gmplib.org/manual/) provides integer arithmetic for several C++ checks. No discovery tools are needed to rerun the checks.
+- [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) are pinned in [formal/](formal/). Its README gives the exact theorem statements and scope.
+
+AI assisted with the derivations, writing, typesetting, programming and checks. Separate implementations can detect programming errors while sharing a mistaken mathematical premise. When citing these notes, identify the file and commit and cite the original sources for their questions, definitions, theorems and examples.

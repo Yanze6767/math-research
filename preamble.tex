@@ -1,0 +1,40 @@
+% Shared XeLaTeX settings. Build the manuscripts from the repository root.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr,microtype}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\definecolor{sea}{HTML}{00696B}
+\definecolor{ink}{HTML}{162E44}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\topic}
+\fancyhead[R]{\small\sffamily\color{ink}Research notes\quad 14 December 2026}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}AI-assisted draft\qquad No independent peer review}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.12}
+\setlength{\emergencystretch}{1.75em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\newcounter{notesection}
+\newcommand{\titleblock}[2]{%
+  \pdfbookmark[1]{#1}{note.title}%
+  {\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont\raggedright #1\par}
+  {\color{sea}\sffamily #2\par}\medskip}
+\newcommand{\hd}[1]{\par\stepcounter{notesection}%
+  \pdfbookmark[1]{#1}{sec.\thenotesection}%
+  {\Large\sffamily\bfseries\color{ink}\raggedright #1\par}\smallskip}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\coef}[1]{[z^{#1}]}
+\newcommand{\paper}[2]{\newcommand{\topic}{#1}\hypersetup{pdftitle={#2}}}

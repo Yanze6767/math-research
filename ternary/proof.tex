@@ -1,31 +1,5 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
-\setmainfont{Noto Serif CJK SC}
-\setsansfont{Noto Sans CJK SC}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip=0pt plus 1pt
-\definecolor{sea}{HTML}{006D70}
-\definecolor{ink}{HTML}{162E44}
-\usepackage[colorlinks=true,urlcolor=sea,pdftitle={三进制选位与 Chung 猜想 5.3 的例外集}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}解析数论\quad / \quad 三进制选位与例外集}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
-\fancyfoot[R]{\small\color{sea}\thepage}
-\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
-\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.32}
-\pdfstringdefDisableCommands{\def\quad{\space}}
-\newcounter{notesection}
-\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
-\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
-\newcommand{\ii}{\mathrm i}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\Ima}{\operatorname{Im}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\coef}[1]{[z^{#1}]}
+\input{preamble.tex}
+\paper{Number theory\quad / \quad Binomial coefficients}{Ternary digits and the exceptional set in Chung's Conjecture 5.3}
 \begin{document}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\PP}{\mathbb P}
@@ -33,50 +7,50 @@
 \newcommand{\Pt}{\mathbb P_t}
 \newcommand{\Et}{\mathbb E_t}
 \newcommand{\alphaT}{\log_3 2}
-\pdfbookmark[1]{主要结论}{overview}
-{\sffamily\bfseries\color{ink}\fontsize{19}{26}\selectfont 三进制选位与 Chung 猜想 5.3 的例外集\par}
-{\color{sea}从密度为一到幂次界\quad / \quad \arx{2612.11603v1} 第 11 页\par}
+\titleblock{Ternary digits and the exceptional set in Chung's Conjecture 5.3}{A power saving for the number of exceptions\quad / \quad \arx{2612.11603v1}, p.~11}
 
-给定正整数 $t$，记 $r=6t$，$n=2^r+2$，并令
+
+
+For an integer $t\ge1$ put $r=6t$, $n=2^r+2$ and
 \[
  G(n)=\gcd\left\{\binom nk:2<k<2^r,\ \gcd(k,n)=1\right\}.
 \]
-Chung [1，第 11 页] 猜想 5.3 预言 $G(n)=4n$。这里的下标范围正是原文的中央区间。事实上，$n$ 同时被 $2,3$ 整除，而 $n-1=(4^t+1)(4^{2t}-4^t+1)$ 是两个互素且大于 $1$ 的整数之积，所以不超过 $n$ 的最大素数幂为 $2^r$。
+Chung [1, p.~11, Conjecture 5.3] predicts $G(n)=4n$. This is precisely the central interval in [1]. Indeed $2,3\mid n$ and $n-1=(4^t+1)(4^{2t}-4^t+1)$ has two coprime factors greater than $1$. Thus $2^r$ is the largest prime power at most $n$.
 
-\subh{定理}
-下列估计成立，其中可以取 $\delta=10^{-12}$：
+\subh{Theorem}
+With $\delta=10^{-12}$ we have
 \[
  \boxed{\#\{1\le t\le X:G(2^{6t}+2)\ne4(2^{6t}+2)\}
       \ll X^{1-\delta}.} \tag{1}
 \]
-这改进了本仓库前一篇手稿 \texttt{binomial/proof.pdf} 中的 $X\exp(-c(\log X)^{1/3})$ 型界。另外，第 6–7 节的有限证书验证所有 $1\le t\le 3^{105}$。两项结果都不能排除更大的例外。
+This improves the bound of order $X\exp(-c(\log X)^{1/3})$ in the earlier note \texttt{binomial/proof.pdf}. Separately, a finite certificate in Sections 6--7 covers every $1\le t\le 3^{105}$. Larger exceptions remain possible.
 
-\subh{所用的充分条件}
-令 $M=(64^t-1)/9$，所以 $n=9M+3$。以 $\preceq_3$ 表示三进制逐位不超过。按 [1，第 11 页]，只需找到
+\subh{A sufficient condition}
+Let $M=(64^t-1)/9$, so $n=9M+3$. Write $\preceq_3$ for digitwise comparison in base three. By [1, p.~11] it suffices to find
 \[
  0<m<M,\quad m\preceq_3 M,\quad k=2+9m,\quad \gcd(k,n)=1. \tag{2}
 \]
-这是因为 $k$ 在所需区间内，且从 $n-1=9M+2$ 减去 $k-1$ 不借位。由 Kummer 定理 [2] 及 $k\binom nk=n\binom{n-1}{k-1}$，此时 $\nu_3\binom nk=1$。对任一合格 $k$，这个指数至少为 $1$。其他素数的归约见 Chung 定理 4.5，也可直接验证。
+Then $k$ is in range and subtracting $k-1$ from $n-1=9M+2$ needs no borrow in base three. By Kummer's theorem [2] and $k\binom nk=n\binom{n-1}{k-1}$ we get $\nu_3\binom nk=1$, the smallest possible value. The other primes follow from Chung's Theorem 4.5 or directly as follows.
 \begin{itemize}
-\item 对 $2$，设 $j=\nu_2(k-1)$。从 $2^r+1$ 减去 $k-1$ 需借位 $r-j$ 次。$j=r-1$ 只会给出不合格的 $n/2$。取 $k=2^{r-2}+1$ 达到最小指数 $3$。
-\item 对奇素数 $q\mid n$ 且 $q\ne3$，因 $5\nmid n$，取 $k=5$ 即得最小指数 $\nu_q(n)$。对 $q\le n$ 为不整除 $n$ 的奇素数，取不超过 $n$ 的最大 $q$ 幂作 $k$，在所需区间内，减去它无借位。
+\item For $2$, put $j=\nu_2(k-1)$. Subtracting $k-1$ from $2^r+1$ needs $r-j$ borrows. The case $j=r-1$ gives only the excluded $n/2$. The choice $k=2^{r-2}+1$ attains the minimum valuation $3$.
+\item For odd primes $q\mid n$, $q\ne3$, take $k=5$ since $5\nmid n$. This attains the minimum $\nu_q(n)$. For odd primes $q\le n$ with $q\nmid n$, take the largest power of $q$ at most $n$. It lies in range and subtracting it from $n$ needs no borrow.
 \end{itemize}
-因此 (2) 足以给出 $G(n)=4n$。下文所有无底数标记的对数为自然对数。
+Thus (2) suffices for $G(n)=4n$. All unmarked logarithms are natural.
 \newpage
-\hd{1\quad 从参数到独立数字}
-令 $t$ 在 $1,\ldots,\lfloor X\rfloor$ 中均匀抽取。取
+\hd{1\quad From parameters to independent digits}
+Choose $t$ uniformly from $1,\ldots,\lfloor X\rfloor$. Put
 \[
  L=\left\lfloor\frac{\log_3 X}{3}\right\rfloor,\qquad
  D=\exp(10^{-8}L),\qquad Y=D^{1/70}.
 \]
-下文均可假定 $X$ 充分大。记 $U_0,\ldots,U_{L-1}$ 为 $M$ 从低到高的前 $L$ 位三进制数字。提升指数引理给出
+We may assume $X$ sufficiently large. Let $U_0,\ldots,U_{L-1}$ be the lowest $L$ ternary digits of $M$, least significant first. Lifting the exponent gives
 \[
  \nu_3(64^s-1)=2+\nu_3(s)\quad(s\ge1).
 \]
-因此 $t\mapsto M$ 在模 $3^L$ 意义下是双射。若取完整周期，$U_j$ 独立且均匀。在实际区间内，对于只依赖这些低位的非负量，平均值至多是完整周期平均值的两倍。
+Thus $t\mapsto M$ is a bijection modulo $3^L$. Over a complete period the $U_j$ are independent and uniform. For a nonnegative quantity depending only on these low digits, its average on our interval is at most twice its complete-period average.
 
-\subh{选位规则}
-固定 $t$，按照下表独立选取 $V_j$，有两个选项时各取一半概率。
+\subh{Choosing digits}
+Fix $t$. Choose the $V_j$ independently by the table, with equal probabilities when there are two choices.
 \[
 \begin{array}{c|ccc}
  U_j&0&1&2\\\hline
@@ -84,219 +58,219 @@ Chung [1，第 11 页] 猜想 5.3 预言 $G(n)=4n$。这里的下标范围正是
 \end{array}
  \qquad m=\sum_{j=0}^{L-1}V_j3^j,\qquad k=2+9m.
 \]
-记固定 $t$ 后仅对选位取的概率和期望为 $\Pt,\Et$。必有 $m\preceq_3 M$。若 $t>L$，则 $M>3^L$。若还能避开素数 $2$，则 $m$ 为奇数且非零。$3$ 自动不整除 $k$。
+Write $\Pt,\Et$ for probability and expectation over these choices for fixed $t$. We always have $m\preceq_3 M$. If $t>L$, then $M>3^L$. Avoiding the prime $2$ makes $m$ odd and nonzero. The index $k$ automatically avoids $3$.
 
-\subh{好参数}
-把最低的 $4N$ 位分为 $N=\lfloor L/4\rfloor$ 个四位块。称四位全为零的块为空块。若空块不超过 $N/40$ 个，称 $t$ 为好参数。完整周期下空块数 $Z$ 服从二项分布，成功概率为 $1/81$。对 $2^Z$ 用 Markov 不等式，
+\subh{Good parameters}
+Group the lowest $4N$ digits into $N=\lfloor L/4\rfloor$ blocks of four. Call an all-zero block empty and $t$ good if at most $N/40$ blocks are empty. Over a complete period the empty-block count $Z$ is binomial with success probability $1/81$. Markov's inequality applied to $2^Z$ gives
 \[
- \PP(t\text{ 不好})\le2\left(\frac{82}{81}\,2^{-1/40}\right)^N
+ \PP(t\text{ is not good})\le2\left(\frac{82}{81}\,2^{-1/40}\right)^N
  \ll \exp(-10^{-3}L). \tag{3}
 \]
-对于好参数，我们将证明所有与 $3$ 互素的模数直到 $D$ 的误差总和很小，
+For each good parameter we will prove a small total error over all moduli up to $D$ coprime to $3$,
 \[
  \sum_{\substack{d\le D\\3\nmid d}}
  \left|\Pt(d\mid k)-1/d\right|\ll L^{-2}. \tag{4}
 \]
-关键是同时估计多个分母上的 Fourier 系数。把每个分母单独估计再相加，通常不能达到这里要求的范围。
+The key is to bound Fourier coefficients over many denominators at once. Individual estimates alone would give too little decay in the desired range.
 \newpage
-\hd{2\quad 小分母与单个频率}
-以下固定好参数 $t$。写 $e(x)=\exp(2\pi\ii x)$，$\norm{x}$ 为到最近整数的距离。设
+\hd{2\quad Small denominators and individual frequencies}
+Fix a good $t$. Write $e(x)=\exp(2\pi\ii x)$ and let $\norm{x}$ be the distance to the nearest integer. Set
 \[
  F(\theta)=\big|\Et e(\theta k)\big|
  =\prod_{j:U_j\ne0}|\cos(\pi\,9\cdot 3^j\theta)|.
 \]
-令 $B=81$，$x_s=9\cdot3^{4s+3}\theta\bmod1$，$0\le s<N$。则 $x_{s+1}=Bx_s\bmod1$。第 $s$ 块内任一非零位对应的频率到整数的距离，至少为 $\norm{x_s}/27$。由 $|\cos\pi x|\le\exp(-2\norm{x}^2)$ 得到
+Put $B=81$, $x_s=9\cdot3^{4s+3}\theta\bmod1$ for $0\le s<N$. Then $x_{s+1}=Bx_s\bmod1$. In block $s$ the frequency of any nonzero digit has distance at least $\norm{x_s}/27$ from an integer. Since $|\cos\pi x|\le\exp(-2\norm{x}^2)$,
 \[
- F(\theta)\le\prod_{s\ \text{非空}}
+ F(\theta)\le\prod_{s\ \text{nonempty}}
      \exp\left(-2\norm{x_s}^2/27^2\right). \tag{5}
 \]
 
-\subh{小分母}
-设 $\theta=h/q$ 已约分，$2\le q\le L^6$，$3\nmid q$。取
+\subh{Small denominators}
+Let $\theta=h/q$ be reduced, $2\le q\le L^6$, $3\nmid q$. Set
 \[
  H=\lceil\log_B q\rceil+2,\qquad R=\lfloor H/20\rfloor .
 \]
-在任何连续 $H$ 个块中，至少一次有 $\norm{x_s}\ge1/(2B)$。否则各距离从至少 $1/q$ 开始，每步恰乘以 $B$，不可能连续保持这么小。
+In any $H$ consecutive blocks some $\norm{x_s}\ge1/(2B)$. Otherwise the distances begin at least at $1/q$ and multiply by exactly $B$ at each step, so they cannot stay this small.
 
-把所有块按顺序分成长度 $H+R$ 的组，舍去最后不足一组的部分。在每组最后 $H$ 个块中取上述位置 $s$。则它及前 $R$ 个位置都在本组内，距离均至少为 $1/(2B^{R+1})$。这些位置总数至少为
+Split the blocks successively into groups of length $H+R$, discarding any incomplete group. Choose such an $s$ among the final $H$ blocks of each group. It and the preceding $R$ positions all belong to this group and have distances at least $1/(2B^{R+1})$. There are at least
 \[
  \left\lfloor\frac{N}{H+R}\right\rfloor(R+1)\ge N/21-O(\log L).
 \]
-即使减去全部空块，仍剩至少 $N/60$ 个非空位置。由于 $B^R\ll q^{1/20}$，(5) 给出一致估计
+such positions. Even after discarding all empty blocks at least $N/60$ remain. As $B^R\ll q^{1/20}$, (5) gives uniformly
 \[
  F(h/q)\le\exp(-c_1 Lq^{-1/10})\le\exp(-c_1L^{2/5}) \tag{6}
 \]
-其中 $c_1>0$ 为绝对常数。这里没有假设非空位置彼此独立。只要求空块比例至多为 $1/40$。
+for an absolute $c_1>0$. This uses just the upper bound $1/40$ on the fraction of empty blocks. No independence among the nonempty positions is assumed.
 
-\subh{为什么还需要另一种估计}
-当分母随 $L$ 指数增长时，(6) 的推导无法提供足够的衰减。下一页利用不同既约分数的间距，控制成组的频率总量。
+\subh{Why a second estimate is needed}
+When denominators grow exponentially with $L$, the argument for (6) gives too little decay. We next use the spacing between reduced fractions to estimate frequencies in groups.
 \newpage
-\hd{3\quad 大分母上的合计估计}
-给定 $L^6\le Q\le D$，令 $\mathcal R$ 为所有 $Q<q\le2Q$、$3\nmid q$、$1\le h<q$ 的既约分数 $h/q$ 的集合。我们证明
+\hd{3\quad A sum over large denominators}
+For $L^6\le Q\le D$, let $\mathcal R$ consist of the reduced fractions $h/q$ with $Q<q\le2Q$, $3\nmid q$, $1\le h<q$. We claim
 \[
  \sum_{\theta\in\mathcal R} F(\theta)\ll Q^{1/2}. \tag{7}
 \]
-取 $K=\lceil\log_B(4Q^2)\rceil+1$，把 $N$ 个块分成 $J=\lfloor N/K\rfloor$ 个长度为 $K$ 的区间，尾部舍去。对充分大的 $L$，
+Set $K=\lceil\log_B(4Q^2)\rceil+1$. Partition the $N$ blocks into $J=\lfloor N/K\rfloor$ intervals of length $K$, discarding the tail. For sufficiently large $L$,
 \[
  J\ge4\cdot10^7,\qquad \frac{N}{40JK}<\frac1{30}.
 \]
-这两式由 $K\le2\cdot10^{-8}L/\log B+O(1)$ 得到。每个区间 $I$ 在 (5) 中的乘积记为 $W_I$，空块对应因子为 $1$，空块数记为 $b_I$。由 Hölder 不等式，
+Both follow from $K\le2\cdot10^{-8}L/\log B+O(1)$. Let $W_I$ be the product in (5) for interval $I$, with a factor of $1$ for each of its $b_I$ empty blocks. By Hölder's inequality,
 \[
  \sum_{\theta\in\mathcal R}F(\theta)
  \le\prod_I\left(\sum_{\theta\in\mathcal R}W_I(\theta)^J\right)^{1/J}.
 \]
 
-\subh{一段区间的估计}
-设 $I$ 从第 $s$ 块开始。$\theta\mapsto x_s$ 在 $\mathcal R$ 上是置换，因为乘数是 $3$ 的幂。不同 $x_s$ 的间距至少为 $1/(4Q^2)$。按 $x_s$ 在 $B$ 进制的前 $K$ 位分箱，每箱至多一个点。第 $j+1$ 位等于 $\lfloor B x_{s+j}\rfloor$。若该位既非 $0$ 也非 $B-1$，则 $\norm{x_{s+j}}\ge 1/B$。
+\subh{One interval}
+Suppose $I$ starts at block $s$. The map $\theta\mapsto x_s$ permutes $\mathcal R$, since the multiplier is a power of $3$. Distinct $x_s$ are at least $1/(4Q^2)$ apart. Sort by the first $K$ base-$B$ digits of $x_s$, so each bin holds at most one point. Digit $j+1$ equals $\lfloor B x_{s+j}\rfloor$. Unless this digit is $0$ or $B-1$, we have $\norm{x_{s+j}}\ge 1/B$.
 
-因此，将所有可能的数字串相加，每个空块的代价是 $B$，非空块的代价至多为
+Summing over all digit strings costs a factor $B$ per empty block and at most the following factor per nonempty block,
 \[
  C=2+(B-2)\exp\left(-2J/(27^2B^2)\right)<2.1<B^{1/5}.
 \]
-于是 $\sum_{\mathcal R} W_I^J\le B^{b_I} C^{K-b_I}$。代回并用 $\sum_I b_I\le N/40$，得到
+Therefore $\sum_{\mathcal R} W_I^J\le B^{b_I} C^{K-b_I}$. Substitution and $\sum_I b_I\le N/40$ yield
 \[
  \sum_{\mathcal R} F\le B^{K/5+N/(40J)}
  \le B^{K(1/5+1/30)}\le B^{K/4}\ll Q^{1/2}.
 \]
-\subh{合并分母}
-对 $d$ 进行 Fourier 反演，把 $h/d$ 约分为分母 $q$ 的分数。每个分数所获总权重为 $\sum_{d\le D,\ q\mid d}1/d\ll L/q$。因此 (4) 左侧至多为
+\subh{Combining denominators}
+Use Fourier inversion modulo $d$ and reduce $h/d$ to denominator $q$. Each reduced fraction receives total weight at most $\sum_{d\le D,\ q\mid d}1/d\ll L/q$. Thus the left side of (4) is
 \[
  O\left(L\left(L^6 e^{-c_1L^{2/5}}+
  \sum_{j\ge0}(2^jL^6)^{-1/2}\right)\right)=O(L^{-2}),
 \]
-其中只对起点不超过 $D$ 的二倍区间使用 (7)。
+using (7) only on dyadic intervals with lower endpoint at most $D$.
 \newpage
-\hd{4\quad 用有限容斥筛掉小素数}
-对每个好参数，我们将证明
+\hd{4\quad Finite inclusion-exclusion for small primes}
+For every good $t$ we will show
 \[
- \Pt(k\text{ 没有不超过 }Y\text{ 的素因子})\gg 1/L. \tag{8}
+ \Pt(k\text{ has no prime divisor at most }Y)\gg 1/L. \tag{8}
 \]
-以下给出具体的筛权，以说明为什么只需要 (4) 中的模数。
+We specify the sieve weights to show why the moduli in (4) suffice.
 
-\subh{两个初等估计}
-对 $z\ge2$，由 $\log(\lfloor z\rfloor!)\ge\sum_{p\le z}\lfloor z/p\rfloor\log p$ 得 $\sum_{p\le z}(\log p)/p\le2\log z$，其中 $p$ 总表示素数。故
+\subh{Two elementary estimates}
+For $z\ge2$, $\log(\lfloor z\rfloor!)\ge\sum_{p\le z}\lfloor z/p\rfloor\log p$ gives $\sum_{p\le z}(\log p)/p\le2\log z$ with $p$ running over primes. In particular,
 \[
  \sum_{\sqrt z<p\le z}1/p\le 4,\qquad
  \prod_{p\le Y}(1-1/p)\gg 1/\log Y .
 \]
-第二式可取 $\sigma=1+1/\log Y$，比较两个 Euler 乘积。用 $1-e^{-u}\le u$，对数之差满足
+For the second estimate take $\sigma=1+1/\log Y$ and compare two Euler products. By $1-e^{-u}\le u$ the difference of their logarithms satisfies
 \[
  \sum_{p\le Y}\sum_{j\ge1}\frac{p^{-j}-p^{-j\sigma}}{j}
  \le\frac1{\log Y}\sum_{p\le Y}\frac{\log p}{p-1}\le4,
 \]
-而 $\zeta(\sigma)\le1+\log Y$。
+while $\zeta(\sigma)\le1+\log Y$.
 
-\subh{逐组容斥}
-按 $z_i=Y^{2^{-i}}$，$i\ge0$，分组 $\mathcal P_i=\{p\ne3:z_{i+1}<p\le z_i\}$，只取非空组。令 $u_i$ 为其中整除 $k$ 的素数个数，$r_i=32+2i$。定义
+\subh{Inclusion-exclusion in groups}
+Put $z_i=Y^{2^{-i}}$ for $i\ge0$ and retain the nonempty groups $\mathcal P_i=\{p\ne3:z_{i+1}<p\le z_i\}$. Write $u_i$ for the number of primes in that group dividing $k$ and set $r_i=32+2i$. Define
 \[
  A_i=\sum_{j=0}^{r_i}(-1)^j\binom{u_i}j,\qquad
  E_i=\binom{u_i}{r_i+1},\qquad I_i=\mathbf1_{u_i=0}.
 \]
-由 Bonferroni 不等式 $0\le A_i-I_i\le E_i$。将乘积之差逐项展开，得到
+Bonferroni's inequalities give $0\le A_i-I_i\le E_i$. Expanding the difference of products one factor at a time yields
 \[
  \prod_i I_i\ge W:=\prod_i A_i-\sum_i E_i\prod_{j\ne i}A_j.
 \]
-把 $W$ 展开为 $\mathbf1_{d\mid k}$ 的线性组合，每个系数的绝对值至多为 $1$。这是因为每个平方自由整数唯一确定它在各组所选的素数，主项和各修正项的支持互不相交。每个 $d$ 均与 $3$ 互素，且
+In the expansion of $W$ in indicators $\mathbf1_{d\mid k}$ every coefficient has absolute value at most $1$. Indeed, a squarefree integer determines the primes chosen in each group, and the main and correction terms have pairwise disjoint supports. Each $d$ is coprime to $3$ and
 \[
  d\le Y^{\sum_{i\ge0}(33+2i)2^{-i}}=Y^{70}=D.
 \]
-因此 (4) 允许把 $W$ 的期望换成各素数以概率 $1/p$ 独立入选的模型期望，误差为 $O(L^{-2})$。
+Hence (4) allows us to replace the expectation of $W$ by its value in a model selecting each prime independently with probability $1/p$, at a cost of $O(L^{-2})$.
 \newpage
-\hd{5\quad 合并大小素数的估计}
-在独立模型下用 $\EE_0$ 表示期望。由上一页两式，
+\hd{5\quad Combining small and large primes}
+Write $\EE_0$ for expectation in the independent model. By the two estimates on the preceding page,
 \[
  \EE_0 A_i\ge\prod_{p\in\mathcal P_i}(1-1/p)\ge e^{-8},
  \qquad \EE_0 E_i\le\frac{4^{33+2i}}{(33+2i)!}.
 \]
-其中用了 $\log(1-u)\ge-2u$（$0\le u\le1/2$）。故
+using $\log(1-u)\ge-2u$ for $0\le u\le1/2$. Consequently
 \[
  \EE_0W=\prod_i\EE_0 A_i
  \left(1-\sum_i\frac{\EE_0 E_i}{\EE_0 A_i}\right)
  \ge\tfrac12\prod_{p\le Y,\ p\ne3}(1-1/p)\gg 1/L.
 \]
-括号的估计由 $e^8\sum_{i\ge0}4^{33+2i}/(33+2i)!<1/2$ 得到。扣除 $O(L^{-2})$ 后即得 (8)。
+The bound on the parentheses uses $e^8\sum_{i\ge0}4^{33+2i}/(33+2i)!<1/2$. Subtracting the $O(L^{-2})$ error proves (8).
 
-\subh{大素数}
-只需考虑 $Y<q<9\cdot3^L$ 的素数。若 $q\mid n$，则 $2^{6t-1}\equiv-1\pmod q$，故 $2$ 的阶为 $2d_q$，其中 $d_q\mid 6t-1$，从而 $\gcd(d_q,6)=1$。忽略不可能的 $q$。条件 $d_q\mid6t-1$ 限定 $t$ 在模 $d_q$ 的一个余类，与模 $3^L$ 的条件在完整周期内独立。由于 $3^Ld_q\le9\cdot3^{2L}\le\lfloor X\rfloor$，从完整周期换回实际区间至多损失因子 $2$。
+\subh{Large primes}
+Only primes $Y<q<9\cdot3^L$ matter. If $q\mid n$, then $2^{6t-1}\equiv-1\pmod q$. Thus $2$ has order $2d_q$ with $d_q\mid6t-1$ and $\gcd(d_q,6)=1$. Discard impossible primes. The divisibility $d_q\mid6t-1$ fixes one residue of $t$ modulo $d_q$, independent of $t\bmod3^L$ over a full period. As $3^Ld_q\le9\cdot3^{2L}\le\lfloor X\rfloor$, passing to the actual interval loses at most a factor of two.
 
-完整周期下，选位后的 $V_j$ 相互独立，取 $0,1,2$ 的概率依次是 $1/2,1/3,1/6$。固定较高位，令 $\ell=\min(L,\lfloor\log_3 q\rfloor)$。因为 $3^\ell\le q$，$q\mid k$ 至多容许一个低 $\ell$ 位串。故令 $\alpha=\alphaT>1/2$，有
+Over a complete period the $V_j$ are independent, taking $0,1,2$ with probabilities $1/2,1/3,1/6$. Put $\ell=\min(L,\lfloor\log_3 q\rfloor)$ and fix the higher digits. As $3^\ell\le q$, at most one string of the lowest $\ell$ digits gives $q\mid k$. With $\alpha=\alphaT>1/2$,
 \[
  \PP_{t,V}(q\mid n,\ q\mid k)\le2\cdot2^{-\ell}/d_q\ll q^{-\alpha}/d_q .
 \]
-在 $Q<q\le2Q$ 中，$d_q>\sqrt Q$ 的项对 $\sum1/d_q$ 贡献 $O(\sqrt Q)$。每个 $d\le\sqrt Q$ 对应的素数整除 $2^d+1$，至多 $O(d)$ 个。故另一部分也是 $O(\sqrt Q)$。按二倍区间求和，大素数同时整除 $n,k$ 的概率至多为 $O(Y^{1/2-\alpha})$。
+For $Q<q\le2Q$, terms with $d_q>\sqrt Q$ contribute $O(\sqrt Q)$ to $\sum1/d_q$. Each $d\le\sqrt Q$ accounts for at most $O(d)$ primes since they divide $2^d+1$. These terms also contribute $O(\sqrt Q)$. Dyadic summation gives probability $O(Y^{1/2-\alpha})$ that a large prime divides both $n$ and $k$.
 
-\subh{结论}
-若好参数 $t>L$ 不存在 (2) 中的下标，则大素数事件的条件概率由 (8) 至少为 $c/L$。故失败比例为
+\subh{Conclusion}
+If a good $t>L$ has no witness in (2), then by (8) the large-prime event has conditional probability at least $c/L$. Hence the fraction of failures is
 \[
  O\left(L/X+\exp(-10^{-3}L)+LY^{1/2-\alpha}\right)=O(X^{-10^{-12}}),
 \]
-最后一步使用 $(\alpha-1/2)10^{-8}/(70\cdot3\log 3)>5\cdot10^{-12}$。这证明了 (1)。\hfill$\square$
+since $(\alpha-1/2)10^{-8}/(70\cdot3\log 3)>5\cdot10^{-12}$. This proves (1).\hfill$\square$
 \newpage
-\hd{6\quad 一个可复核的有限范围}
-本节与前面的渐近估计互相独立。仍采用 [1] 的归约。现在允许 $k=c+9m$ 的两支，$c=1,2$。当 $0<m<M$ 且 $m\preceq_3 M$ 时，$k-1=(c-1)+9m$ 从 $n-1=2+9M$ 中减去不借位，故只需 $k$ 为奇数且与 $n$ 互素。
+\hd{6\quad A finite range with certificates}
+This section is independent of the asymptotic estimates. In the reduction of [1] we now allow both choices $k=c+9m$, $c=1,2$. For $0<m<M$ and $m\preceq_3 M$, subtracting $k-1=(c-1)+9m$ from $n-1=2+9M$ needs no ternary borrow. It suffices to choose an odd $k$ coprime to $n$.
 
-\subh{有限结论}
-取 $L=105$，令
+\subh{Finite result}
+Take $L=105$ and put
 \[
  T=3^L=125236737537878753441860054533045969266612127846243.
 \]
-下文给出一项计算机辅助证明，
+We give a computer-assisted proof that
 \[
  G(2^{6t}+2)=4(2^{6t}+2)\qquad(1\le t\le T). \tag{9}
 \]
-此外，若存在更大的例外，则 $t$ 在模 $T$ 意义下只能落入至多 $564112$ 个余类。这个结论只限制可能的例外，每个余类中仍有无穷多个正整数。
+Moreover, any larger exception must belong to one of at most $564112$ residue classes of $t$ modulo $T$. Each of these classes still contains infinitely many positive integers.
 
-\subh{与参数无关的证书}
-用一列位置 $i_1\le\cdots\le i_a$ 表示 $m=\sum_j3^{i_j}$，位置从 $0$ 到 $104$，同一位置最多出现两次。固定奇数 $k=9m+1+(m\bmod 2)$。若某个正整数 $E$ 满足
+\subh{Certificates independent of the parameter}
+Use a list $i_1\le\cdots\le i_a$ to encode $m=\sum_j3^{i_j}$, with indices from $0$ to $104$ and multiplicity at most two. Fix the odd number $k=9m+1+(m\bmod 2)$. If a positive integer $E$ satisfies
 \[
  2^E\equiv1\pmod k,\quad
  E_0=E/(2^{\nu_2(E)}3^{\nu_3(E)}),\quad
  \gcd(2^{E_0}+1,k)=1, \tag{10}
 \]
-那么对所有 $t$ 都有 $\gcd(k,2^{6t}+2)=1$。事实上，若有公共素因子 $q$，它必为奇数，且 $2$ 的阶为 $2d$，其中 $d\mid6t-1$。因此 $2d\mid E$，$d\mid E_0$ 且 $E_0/d$ 为奇数。这迫使 $2^{E_0}\equiv-1\bmod q$，与 (10) 矛盾。
+then $\gcd(k,2^{6t}+2)=1$ for every $t$. Indeed, a common prime divisor $q$ would be odd and $2$ would have order $2d$ modulo $q$ with $d\mid6t-1$. Thus $2d\mid E$, $d\mid E_0$ and $E_0/d$ is odd. This forces $2^{E_0}\equiv-1\bmod q$, contradicting (10).
 
-例如 $i_1=1$ 给出 $m=3$，$k=29$，取 $E=28$，$E_0=7$ 即可。凡 $M$ 的三进制第 $1$ 位非零且 $M>3$，都可以用同一见证。这解释了为何少量证书能处理远超逐个枚举的范围。
+For instance $i_1=1$ gives $m=3$, $k=29$ and permits $E=28$, $E_0=7$. The same witness works whenever ternary digit $1$ of $M$ is nonzero and $M>3$. A short certificate can therefore handle many parameters at once.
 
-\subh{证书规模}
-文件 \texttt{patterns.txt} 每行给出位置列与 $E$。按 $a$ 从 1 至 6 统计，分别有 21、1309、3008、13309、7733、798 行。每行都由程序重新验证 (10)。对 $t>L$，有 $m<3^L<M$。因此，若低位 $U=M\bmod T$ 包含某个证书，即 $m\preceq_3 U$，结论即成立。$1\le t\le L$ 另行直接检验。
+\subh{Certificate size}
+Each row of \texttt{patterns.txt} gives the list and $E$. For $a=1$ through $6$ the respective row counts are $21$, $1309$, $3008$, $13309$, $7733$, $798$. The programs recheck (10) on every row. For $t>L$ we have $m<3^L<M$. Thus a certificate with $m\preceq_3 U$, where $U=M\bmod T$, suffices. We check $1\le t\le L$ separately.
 \newpage
-\hd{7\quad 穷尽其余的低位串}
-\subh{枚举}
-令 $U=\sum_{j<L} u_j3^j$。把 $u_j=0,1,2$ 分别编码为空集、$\{2j\}$、$\{2j,2j+1\}$。逐位比较等价于集合包含。程序 \texttt{check.py} 把每个证书的最后一个编码元素与前面的集合分开，存成一条规则。当前集合包含这条规则的前部时，禁止添加它的最后一个元素。
+\hd{7\quad Exhausting the remaining low digits}
+\subh{Enumeration}
+For $U=\sum_{j<L} u_j3^j$, encode $u_j=0,1,2$ by the empty set, $\{2j\}$ or $\{2j,2j+1\}$ respectively. Digitwise comparison becomes inclusion. The script \texttt{check.py} separates the last encoded element of each pattern from its prefix. Whenever the selected set contains this prefix, the last element is forbidden.
 
-从空集开始，按编码严格递增地添加元素。允许开始更高的位置，或把刚取的 $2j$ 补为一对。每个节点本身也是一个低位串。每次添加元素时，只需检查包含新增元素的前部，此前触发的规则全部保留。每个合法串有唯一的递增添加顺序，碰到证书的那一步恰会被禁止。这样共余 $564112$ 个串，含全零串。
+Starting from the empty set, add elements in increasing order. Either begin a higher position or complete the pair for the $2j$ just chosen. Each node itself represents a string. After each addition only prefixes involving the new element need checking, and previous prohibitions persist. Each valid string has one increasing construction, and the step completing a forbidden pattern is blocked. There are $564112$ surviving strings, including the zero string.
 
-\subh{逐个核验}
-第 1 节的双射表明，每个余串恰对应一个 $1\le t\le T$。程序每次提升七个三进制位求 $t$，最后直接检验
+\subh{Individual witnesses}
+By the bijection in Section 1 each surviving string corresponds to a unique $1\le t\le T$. The program lifts seven ternary digits at a time to recover $t$, then verifies directly that
 \[
  64^t\bmod (9T)=1+9U.
 \]
-试取 $m$ 为一个或两个可用的三进制单位之和。必要时把位数增至 $169$，以模幂计算更多位。每一行都检验 $2<k<2^{6t}$，$k-1\preceq_3 n-1$ 及 $\gcd(k,64^t+2)=1$。位数固定只限制搜索手段，找不到见证时程序会报错。特别地，零串对应 $t=T$，也通过了检验。
+It tries sums of one or two available ternary units for $m$, extending to $169$ positions by modular exponentiation when necessary. Every row is checked for $2<k<2^{6t}$, $k-1\preceq_3 n-1$ and $\gcd(k,64^t+2)=1$. The digit limit only bounds the search, which raises an error if no witness is found. In particular the zero string, corresponding to $t=T$, passes.
 
-\subh{两条核对路径}
-在仓库根目录运行 \texttt{make check-ternary}。第二个程序 \texttt{audit.cpp} 直接按最高非零位和该位的重数分组。逐个尝试添加完整的非零数字，检查所有在该位置终止的模式。若数字 $1$ 已触发某个模式，就同时排除数字 $2$。这一方法不使用上面的递增编码搜索。两种算法所得的完整列表排序后逐项相同。
+\subh{Two verification paths}
+Run \texttt{make check-ternary} at the repository root. The second program \texttt{audit.cpp} groups by the highest nonzero digit and its multiplicity. It adds whole nonzero digits, testing every pattern ending there. If digit $1$ triggers a pattern then $2$ is also excluded. This avoids the ordered set encoding. The complete sorted lists from both methods agree entry by entry.
 
-第二个程序也用 GMP 重算 (10)、每个 $t$ 的模幂、区间、互素性和三进制借位。因核验了 $k<9\cdot3^{169}$，借位检验只需 $n-1$ 的相应低位。这就完成了 (9) 的有限核验。超出 $T$ 时，只有第 6 节的通用证书能直接复用，逐串所选的见证未必仍成立。\hfill$\square$
+The second program also uses GMP to recheck (10), modular powers for every $t$, the interval, coprimality and ternary borrows. Checking $k<9\cdot3^{169}$ makes just the corresponding low digits of $n-1$ sufficient for the borrow test. This proves (9). Beyond $T$ only the universal certificates of Section 6 automatically carry over. The individual witnesses may change.\hfill$\square$
 \newpage
-\hd{8\quad 补充判据与文献}
-\subh{一类无限制大小的参数}
-若 $6t-1$ 为素数，则猜想成立。对 $t=1$ 取 $k=29$。对 $t\ge2$，置 $j=\nu_3(t)$，则 $M$ 的第 $j$ 位非零，取 $m=3^j$，得到
+\hd{8\quad Another criterion and references}
+\subh{A family with unbounded parameters}
+The conjecture holds when $6t-1$ is prime. For $t=1$ take $k=29$. For $t\ge2$, let $j=\nu_3(t)$. Then digit $j$ of $M$ is nonzero, so choose $m=3^j$ to get
 \[
  k=9\cdot3^j+2\le 9t+2<12t-1<2^{6t}.
 \]
-每个整除 $n$ 的奇素数 $q\ne3$ 对应的阶是 $2d$，$d\mid6t-1$。$d=1$ 只可能给出 $q=3$，故 $q\ge2(6t-1)+1=12t-1$。从而 $k$ 与 $n$ 互素。相同论证表明，只要 $6t-1$ 的最小素因子 $p_0$ 满足 $9\cdot3^j+2<2p_0+1$ 就够了。
+At each odd prime $q\ne3$ dividing $n$, the order is $2d$ with $d\mid6t-1$. Only $q=3$ can have $d=1$, so $q\ge2(6t-1)+1=12t-1$. Hence $k$ is coprime to $n$. More generally it suffices that the least prime factor $p_0$ of $6t-1$ satisfy $9\cdot3^j+2<2p_0+1$.
 
-\subh{出处与范围}
-中央区间的定义、借位归约、猜想与原先的计算范围分别见 [1] 第 2–4 页、第 8–9 页以及第 11 页。特别是两支 $k=c+9m$ 均出自 [1]。原文报告对 $r\le6000$、$6\mid r$ 找到了小下标，这里用 $t=r/6$ 记参数。
+\subh{Sources and scope}
+See [1, pp.~2--4, 8--9, 11] for the central interval, borrow reduction, conjecture and previous computations. In particular both choices $k=c+9m$ come from [1]. Chung reports small indices for $r\le6000$ with $6\mid r$. Our parameter is $t=r/6$.
 
-第 1–5 节的 Fourier 估计、分组筛选及其在此问题的应用和第 6–7 节的证书是本稿需要单独审阅的内容。所用提升式也可直接验证：若 $3\mid a$，则 $(1+a)^3-1$ 的 $3$ 进赋值比 $a$ 多一，而取与 $3$ 互素的正整数次幂时赋值不变。从 $64=1+63$ 出发即可。
+The Fourier and sieve estimates in Sections 1--5 and certificates in Sections 6--7 require separate review. The lifting formula is elementary. If $3\mid a$, cubing $1+a$ and subtracting one increases the valuation of $a$ by one. Powers coprime to $3$ leave it unchanged. Start with $64=1+63$.
 
-\subh{文献与软件}
-[1] Chan-Liang Chung，\textsf{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}，\arx{2612.11603v1}，2026 年 12 月 7 日。以下页码均按该版正文。
+\subh{References and software}
+[1] Chan-Liang Chung. \textsf{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}. \arx{2612.11603v1}, 7 December 2026. Page references follow this version.
 
-[2] E. E. Kummer，\textsf{Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen}，\textsf{J. Reine Angew. Math.} 44 (1852)，93–146。\href{https://doi.org/10.1515/crll.1852.44.93}{doi:10.1515/crll.1852.44.93}。本文采用 [1] 第 1–2、4 页的现代借位表述。
+[2] E. E. Kummer. \textsf{Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen}. \textsf{J. Reine Angew. Math.} 44 (1852), 93--146. \href{https://doi.org/10.1515/crll.1852.44.93}{doi:10.1515/crll.1852.44.93}. We use the modern borrow formulation in [1, pp.~1--2, 4].
 
-[3] Aaron Meurer 等，\textsf{SymPy: symbolic computing in Python}，\textsf{PeerJ Comput. Sci.} 3 (2017)，e103。\href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}。生成候选指数时用过 SymPy 1.14.0 的部分分解。复核只用 Python 标准库及 \href{https://gmplib.org/}{GNU MP}，不依赖分解结果或概率素性判断。
+[3] Aaron Meurer et al. \textsf{SymPy: symbolic computing in Python}. \textsf{PeerJ Comput. Sci.} 3 (2017), e103. \href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}. SymPy 1.14.0 supplied partial factorizations when generating exponents. Verification uses only the Python standard library and \href{https://gmplib.org/}{GNU MP}, with no reliance on factorizations or probable-prime tests.
 
-{\small\color{sea}本文由 AI 辅助推导、撰写与编程。两种算法的比对是实现层面的交叉检查。全文仍需独立同行审阅，不主张优先权。}
+{\small\color{sea}The two implementations share the reduction and pattern data. The general case of Conjecture 5.3 remains open in this work.}
 \end{document}

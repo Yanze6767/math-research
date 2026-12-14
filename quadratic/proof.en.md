@@ -1,6 +1,6 @@
 # The first missing count for powers of $2+\sqrt2$
 
-[Chinese manuscript](proof.pdf) · [Fast verifier](audit.cpp) · [Second verifier](check.py) · [Witnesses](examples.txt) · [Repository](../README.en.md)
+[full manuscript](proof.pdf) · [Fast verifier](audit.cpp) · [Second verifier](check.py) · [Witnesses](examples.txt) · [Repository](../README.md)
 
 **Status.** This AI-assisted draft has not been independently peer reviewed. No priority claim is made. References and attribution are given below.
 
@@ -69,7 +69,7 @@ $$
 
 The upper limit is the largest $0\le s\le B$ with $2(B-s)^2\ge B^2$. For each $B$ in increasing order, sum from that limit downwards to 0. These partial sums and zero cover **every integer $A$**. Since all terms are nonnegative, cap each entry at 3110 and stop a row as soon as the cap is reached.
 
-The [C++ verifier](audit.cpp) implements this recursion and checks both path counts. All values 1 through 3108 occur, and 3109 does not. Each row $m,A,B$ of [examples.txt](examples.txt) also satisfies $H(A,B)=m$. A [separate Python verifier](check.py) starts at the highest possible power, using the two integer coordinate inequalities explained on page 7 of the Chinese manuscript.
+The [C++ verifier](audit.cpp) implements this recursion and checks both path counts. All values 1 through 3108 occur, and 3109 does not. Each row $m,A,B$ of [examples.txt](examples.txt) also satisfies $H(A,B)=m$. A [separate Python verifier](check.py) starts at the highest possible power, using the two integer coordinate inequalities explained on page 7 of the full manuscript.
 
 ```sh
 make build/quadratic-audit

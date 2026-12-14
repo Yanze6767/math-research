@@ -1,0 +1,17 @@
+Size 5: 21 cluster sets including the empty set
+  Counts by size: 1 5 10 5
+  Minimum projected rounds: 0 1 1 2
+  Index from projection and final block: 4
+Size 11: 173 cluster sets including the empty set
+  Counts by size: 1 11 55 77 26 3
+  Minimum projected rounds: 0 1 1 1 2 3
+  Index from projection and final block: 9
+  All small-table entries and all three maximum sets verified.
+Size 20: 1695 cluster sets including the empty set
+  Counts by size: 1 20 190 583 673 220 8
+  Minimum projected rounds: 0 1 1 1 1 2 3
+  Index from projection and final block: 17
+  All large-table entries and all eight maximum sets verified.
+Exact reductions: size 5, index 4, restrictions 32, savings histogram 0=6 1=26
+Exact reductions: size 11, index 9, restrictions 2048, savings histogram 0=12 1=321 2=1715
+Exact reductions: size 20, index 17, restrictions 1048576, savings histogram 0=21 1=2433 2=103194 3=942928

@@ -1,37 +1,37 @@
-# 局部着色有根森林的计数
+# Ratios for locally colored rooted forests
 
-[中文手稿 · 9 页](proof.pdf) · [LaTeX](proof.tex) · [复算输出](checks.txt) · [已有结果和文献](../SOURCES.md) · [返回总览](../README.md)
+[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Check output](checks.txt) · [Sources](../SOURCES.md) · [Index](../README.md)
 
-给一棵无标号、无序的有根树的边涂上 $m$ 种颜色之一。每个顶点可以对所有通向孩子的边同时置换颜色。不同顶点可以独立置换。把同构和这些置换视为等价，记 $t_n$ 和 $f_n$ 为 $n$ 个顶点的树和森林的等价类数，空森林记为 $f_0=1$。
+Give every edge of an unlabeled, unordered rooted tree one of $m$ colors. At any vertex the colors on edges to its children may be permuted together, independently of the other vertices. Write $t_n$ and $f_n$ for the numbers of tree and forest classes under these operations and isomorphism, with $f_0=1$.
 
-## 比值越过 2 的位置
+## Where the ratio first exceeds two
 
-[Kim 和 Park 的猜想 4.2](https://arxiv.org/abs/2612.15972v1) 给出统一阈值 12。手稿按颜色数细分了这个界。对 $m\ge3$，开始时 $t_n<2f_{n-1}$，从表中的下标起恒有 $t_n>2f_{n-1}$。上界 $t_n<3f_{n-1}$ 对所有 $n\ge1$ 成立。
+[Kim and Park, Conjecture 4.2](https://arxiv.org/abs/2612.15972v1) gives a uniform threshold of 12. **[Emile Bunel Horriere, Theorem 1](https://doi.org/10.5281/zenodo.25151000) already proves the uniform inequalities**, with sharper bounds. The manuscript uses a contour integral and positive moments to distinguish the thresholds by palette and classify decreases in successive ratios.
 
-| 颜色数 | 3 | 4 | 至少 5 |
+For $m\ge3$ we have $t_n<3f_{n-1}$ at every $n\ge1$. The inequality $t_n<2f_{n-1}$ holds until the index in this table, from which point $t_n>2f_{n-1}$ always holds.
+
+| Colors | 3 | 4 | At least 5 |
 | --- | ---: | ---: | ---: |
-| 首次越过 2 的下标 | 12 | 10 | 9 |
+| First index above two | 12 | 10 | 9 |
 
-三色时，$t_{11}=34395$ 只比 $2f_{10}=34400$ 少 5。到下一项，$t_{12}=123998$ 比 $2f_{11}=122806$ 多 1192。
+For three colors, $t_{11}=34395$ falls just five short of $2f_{10}=34400$. The next count $t_{12}=123998$ exceeds $2f_{11}=122806$ by 1192.
 
-## 比值下降的例外
+## Decreasing ratios
 
-[Cho 等人的问题 4.5](https://arxiv.org/abs/2106.12788v1) 讨论双色的相邻项比值。例如树的前四项为 $1,1,3,7$，比值从 $3$ 降至 $7/3$。Kim 和 Park 已证明两种比值有上界 4，且在充分大的下标处递增。这里的手稿证明森林的相邻项比值严格递增，并列出树的比值满足 $t_{n+1}/t_n<t_n/t_{n-1}$ 的全部下标。
+[Cho et al., Question 4.5](https://arxiv.org/abs/2106.12788v1) concerns successive ratios for two colors. The first tree counts $1,1,3,7$ already show a drop from $3$ to $7/3$. Kim and Park prove the two-color upper bound of four and eventual log-convexity for each fixed palette. The draft shows that forest ratios increase strictly for $m\ge2$ and gives all indices with $t_{n+1}/t_n<t_n/t_{n-1}$.
 
-| 颜色数 | 2 | 3 | 至少 4 |
+| Colors | 2 | 3 | At least 4 |
 | --- | --- | --- | --- |
-| 下降下标 | 3、5、7 | 3 | 3、5 |
+| All decreases | 3, 5, 7 | 3 | 3, 5 |
 
-## 怎样复核
+## Verification
 
-在仓库根目录运行 `make check-forest`。手稿第 2–7 页给出解析推导，程序负责核对常数和截断以下的有限项。
+Run `make check-forest` at the repository root. Pages 2–7 contain the analytic argument. The programs check numerical constants and the finite range.
 
-| 程序 | 核对内容 |
+| Program | What it checks |
 | --- | --- |
-| [bounds.py](bounds.py) | 用有理数和带余项界的级数检查证明中的常数 |
-| [verify.cpp](verify.cpp) | 由对数求导后的递推式计算到下标 900，检查计数比和中心下标至 899 的对数凸性 |
-| [product.cpp](product.cpp) | 从多重集乘积直接展开，逐项与递推结果比较 |
+| [bounds.py](bounds.py) | Rational estimates including bounds for series tails |
+| [verify.cpp](verify.cpp) | Counts through 900 by logarithmic differentiation, ratios through 900 and log-convexity through central index 899 |
+| [product.cpp](product.cpp) | Every entry by direct expansion of the multiset products |
 
-`build/counts.txt` 每行按 `m n f_n t_n` 排列。19 个有限颜色数（2 到 20）加一个无限制模型（记为 0），每个模型 900 行，共 18,000 对计数。输出中的 `20+` 表示对所有 $m\ge20$ 用 20 色模型作下界、无限制模型作上界，按不等号方向取最不利的组合。
-
-对 $n\ge900$ 的结论依赖于切口积分及外圆误差的证明，详见手稿第 6–7 页。
+The file `build/counts.txt` contains rows `m n f_n t_n`. Each of the 19 palettes from 2 to 20 and the unrestricted model (coded 0) contributes 900 pairs, for 18,000 in total. The output label `20+` uses the 20-color counts as lower bounds and unrestricted counts as upper bounds, choosing the unfavorable direction in each inequality. The argument for $n\ge900$ relies on the cut integral and outer-circle error estimates on pages 6–7.

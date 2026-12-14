@@ -1,0 +1,151 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\paper{Topological graph theory\quad / \quad Chord diagrams}{Chord diagrams with exactly two orientable genera}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\cl}{\mathcal C}
+\begin{document}
+\titleblock{Chord diagrams with exactly two orientable genera}{A classification for Conjectures 3.2--3.4 of Burns, Jonoska and Saito}
+
+\subh{The question}
+Mark $2n$ distinct points on a circle and match them in pairs, called chords. Thicken the circle to an annulus. Attach an orientable band for each chord, choosing the inner or outer circle independently at each endpoint. Which diagrams yield exactly two genera among their $4^n$ attachments?
+
+This question uses the model of Burns, Jonoska and Saito [1, Section 2]. Chords are disjoint as abstract edges. Two chords \emph{cross} if their endpoints alternate in the cyclic order. A double occurrence word lists the chord labels around the circle. We identify words under relabeling, rotation and reversal.
+
+Write $U_j$ for $j$ consecutive doubled letters on a fresh alphabet, with $U_0$ empty. Put $T=\w{123123}$. Let $\gr(D)$ be the set of attainable genera.
+
+\subh{Classification theorem}
+For $n\ge1$, if $|\gr(D)|=2$, then $D$ is equivalent to exactly one of the following diagrams. All of them have the indicated range.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Number of chords & Representatives \\ \midrule
+$\{0,1\}$ & $n\ne 2$ & $U_n$\\
+          & $n=2$ & $\w{1122},\ \w{1212}$\\[2pt]
+$\{1,2\}$ & $n=3$ or $n\ge5$ & $T U_{n-3}$\\
+          & $n=4$ & $\w{44123123},\ \w{41423123}$\\
+          & & $\w{41243123},\ \w{41234123}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the only two-element ranges are $\{0,1\}$ and $\{1,2\}$. The table proves Conjectures 3.2 and 3.3. It proves the uniqueness in Conjecture 3.4 in the feasible domain $n\ge3$, and lists the exceptional order four. Read literally for $n=1,2$, the existence clause of 3.4 is false, as is already evident from [1, Section 3].
+
+\subh{The idea}
+An obstruction in [1, Lemma 4.4] forces each chord to have a side containing no complete chord. Directing chords across such sides makes the two lists of endpoints occur in the same cyclic order. This constructs a surface of genus one. Two elementary tests on crossing pairs then give the classification.
+
+\newpage
+\hd{1\quad From a forbidden triple to genus one}
+
+For a thickening with $b$ boundary components, Euler characteristic gives
+\[
+                    2g=n+2-b . \tag{1}
+\]
+Indeed the annulus has characteristic zero and each added band decreases it by one. A band between distinct boundary components merges them and increases the genus by one. A band with both ends on the same boundary component splits it and leaves the genus unchanged. Orientability is used here. In particular, a genus attained on a subdiagram is a lower bound for the \emph{maximum} genus of the whole diagram.
+
+\subh{The separated triple [1, Lemma 4.4]}
+A chord $z$ separates two complete chords if one lies on each of the two open arcs between its endpoints. The resulting three-chord subdiagram is $\w{123321}$ up to equivalence. Its presence forces at least three genera.
+
+For clarity, attach $z$ on the inside and attach all chords other than the triple on the outside. The two inside boundary components now correspond to the two arcs of $z$. Place the two remaining bands first entirely inside, one on each of these components. Each splits its component. If instead either band has one end outside, it merges its inside component with an outside component. The other inside component is untouched. Thus changing first one band and then the other to mixed attachments gives three consecutive genera. This is the boundary argument of [1].
+
+\subh{The ordering lemma}
+Suppose there is no separated triple. For every chord choose one of its two open arcs that contains no complete chord. At least one is available. Fix a positive direction around the circle. Record each chosen arc as going from its \emph{start} to its \emph{end} in this direction.
+
+\textbf{The starts and ends have the same cyclic order of chord labels.} To see this, model the circle as $\mathbb R/\mathbb Z$. Lift the starts to $0\le s_1<\cdots<s_n<1$ and choose the lifts $s_i<t_i<s_i+1$ of their corresponding ends. If $i<j$ and $t_j<t_i$, both $s_j,t_j$ are in $(s_i,t_i)$, which is impossible. Likewise, if $t_n>t_1+1$, the arc $(s_n,t_n)$ contains both $s_1+1,t_1+1$. Distinct endpoints exclude equality. Hence
+\[
+                         t_1<\cdots<t_n<t_1+1 .
+\]
+Reducing the ends modulo one proves the claim, including the wrap around the base point.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=0.50cm]
+\fill[sea!6] (8.5,-.55) rectangle (11.4,3.5);
+\draw[ink!45,dashed] (8.5,-.5)--(8.5,3.5);
+\foreach \i/\a in {1/A,2/B,3/C,4/A,5/D,6/B,7/C,8/D,9/A,10/B,11/C}
+ {\node[font=\ttfamily\small] at (\i,0) {\a};}
+\foreach \i/\j/\y/\colorname in {1/4/1/ink,5/8/1/ink,6/10/2/sea,7/11/3/sea}{
+ \draw[->,line width=.95pt,\colorname] (\i,\y)--(\j,\y);
+ \fill[\colorname] (\i,\y) circle (1.4pt);}
+\end{tikzpicture}
+
+\small For \w{ABCADBCD}, the chosen starts and the lifted ends both read \w{ADBC}.\\
+The shaded part repeats the first three positions on the next turn.
+\end{center}
+
+\newpage
+\hd{2\quad A mixed attachment and two tests}
+
+Put every start on the inner boundary and every end on the outer boundary. Number the chords in the common cyclic order of Section 1. The orientations induced on the two circles by the annulus are opposite. Thus, writing $a_i$ for the inner footprint and $b_i$ for the outer footprint, we can take the boundary successor permutation to be
+\[
+ \rho=(a_1\ a_2\ \cdots\ a_n)(b_n\ b_{n-1}\ \cdots\ b_1).
+\]
+A boundary walk travels along a band to its partner and then follows the next boundary arc. Therefore its permutation is $\rho\tau$ with $\tau=\prod_i(a_i\ b_i)$. This gives
+\[
+             a_i\longmapsto b_{i-1}\longmapsto a_i
+               \qquad\text{(indices modulo $n$)} .
+\]
+Both circles have footprints, so there are exactly $n$ boundary components. Formula (1) gives $g=1$.
+
+\subh{Conclusion for Conjecture 3.2}
+Every diagram with exactly two genera avoids the separated triple. It therefore admits the mixed genus-one attachment. The genus range is an integer interval [1, Proposition 4.1]. One can also see this by moving one endpoint at a time. Removing and reattaching one band changes genus by at most one, and all choices are connected by such moves. Thus the only possibilities are $\{0,1\}$ and $\{1,2\}$.
+
+\subh{First test}
+A crossing pair and any third chord force maximum genus at least two. Attach both crossing chords entirely on the inside. The first splits the inside boundary and the second rejoins it, because the endpoints alternate. This leaves one inside and one outside boundary. A mixed third chord joins those two, giving genus two. Extend to all other chords arbitrarily.
+
+\subh{Second test}
+Two vertex-disjoint edges of the crossing graph and any fifth chord force maximum genus at least three. Here the crossing graph has one vertex per chord and one edge per crossing. Attach one crossing pair entirely on the inside and the other entirely on the outside. Each pair adds one unit of genus while leaving a single boundary on its own side. A mixed fifth chord then gives genus three. Crossings between different pairs do not affect this construction, since the pairs use opposite circles.
+
+\subh{Planarity test}
+Genus zero is attainable exactly when the crossing graph is bipartite. A mixed chord alone already contributes genus one. A crossing pair on the same side also contributes genus one. Hence a genus-zero choice colors the graph by the two sides. Conversely a proper two-coloring puts a noncrossing family on each side of the annulus. The bands can then be drawn disjointly in the corresponding two disks of the sphere.
+
+\newpage
+\hd{3\quad Uniqueness and the small exceptions}
+
+\subh{Range $\{0,1\}$}
+For $n\ge3$ the first test forbids all crossings. Each chord has an arc containing no whole chord by Section 1. Since there are no crossings, this arc contains no endpoint at all. Thus every pair is adjacent and the word is $U_n$ up to equivalence. Conversely $U_n$ has range $\{0,1\}$ by the construction in [1, proof of Lemma 5.2(1)]. For $n=1$ or $2$, all diagrams are planar, admit the mixed construction, and satisfy $g\le1$ by (1). This proves Conjecture 3.3.
+
+\subh{Range $\{1,2\}$, at least five chords}
+The crossing graph is nonbipartite by the planarity test. By the second test, it has no two disjoint edges. It must be a triangle together with isolated vertices. Indeed, an odd cycle of length at least five contains two disjoint edges, and any edge outside a triangle would miss one of its edges.
+
+The triangle reads $T=\w{123123}$ up to equivalence. To check this, fix one chord. Each of the other two has one endpoint on each side, and the two orders must agree for those chords to cross. Every isolated vertex is a chord with adjacent endpoints by the argument for $U_n$.
+
+These adjacent pairs must all occur in a single gap of the triangle. Between any two distinct gaps, the shorter route around $T$ passes one, two or three endpoints with distinct labels. Each corresponding chord therefore separates the two gaps. Pairs in different gaps would give the forbidden triple of Section 1. Consequently the only word is $T U_{n-3}$. Its range is $\{1,2\}$ by [1, proof of Lemma 5.2(2)].
+
+\subh{Three and four chords}
+A nonbipartite crossing graph on at most four vertices must contain a triangle. Conversely, a triangle in a diagram on three or four chords excludes genus zero. No three pairwise noncrossing chords exist, so the construction in Section 2 gives genus one. The first test gives genus at least two, and (1) gives genus at most two. The range is exactly $\{1,2\}$.
+
+For three chords this gives just $T$. For four, place one endpoint of the fourth chord immediately before $T$ and the other after $j$ of its six letters. Rotation, reversal and relabeling let us choose $0\le j\le3$. Each of the $j$ intervening letters is distinct, so the total number of crossings is $3+j$. The four resulting diagrams are inequivalent and give exactly the list on page 1. Finally $n<3$ is impossible by (1). This settles the boundary cases of Conjecture 3.4.\hfill$\square$
+
+\newpage
+\hd{4\quad Checks and source notes}
+\subh{Independent finite check}
+The proof above is uniform in $n$. As a separate test we enumerated the equivalence classes through seven chords. Each row gives the number of matchings before taking the quotient, the number of equivalence classes, and the number of classes with each indicated range.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Matchings & Classes & $\{0,1\}$ & $\{1,2\}$ \\ \midrule
+1 & 1 & 1 & 1 & 0\\
+2 & 3 & 2 & 2 & 0\\
+3 & 15 & 5 & 1 & 1\\
+4 & 105 & 17 & 1 & 4\\
+5 & 945 & 79 & 1 & 1\\
+6 & 10\,395 & 554 & 1 & 1\\
+7 & 135\,135 & 5\,283 & 1 & 1\\ \bottomrule
+\end{tabular}
+\end{center}
+The C++ program represents the backbone and chords by a cubic graph. At each marked point the three half-edges are the previous and next backbone edges and the chord end. The two cyclic orders correspond to the two attachment sides. For every rotation system the program follows an edge, then turns to the next half-edge in the local order. The cycles of this permutation count the boundary components for (1).
+
+The Python program independently constructs the dihedral orbits and checks their total sizes against $(2n-1)!!$. It tests the two cases of Section 1 by tracing boundary footprints on the annulus and compares the complete sets of representatives with the classification. In total the direct enumeration uses 88\,911\,460 attachment choices on 5\,941 representatives. Run \texttt{make check-chord-genus} from the repository root.
+
+\subh{[1] Problem and earlier results}
+Jonathan Burns, Nataša Jonoska and Masahico Saito,
+\emph{Genus Ranges of Chord Diagrams}, Journal of Knot Theory and Its Ramifications \textbf{24} (4), 1550022 (2015).
+\href{https://doi.org/10.1142/S0218216515500224}{DOI 10.1142/S0218216515500224}.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4607078/}{Author manuscript}.
+Preprint \arx{1410.6148v1}, 22 October 2014.
+\begin{itemize}
+\item Section 2 defines the four choices per chord. Lemma 3.1 gives (1). Section 3.2 lists computed ranges and states Conjectures 3.2--3.4 on p.~5 of the preprint.
+\item Proposition 4.1 gives the interval property. Lemma 4.4 on pp.~7--8 gives the separated-triple obstruction and its boundary argument.
+\item The existence of $U_n$ and $T U_{n-3}$ with the stated ranges follows from the explicit constructions in the proof of Lemma 5.2 on p.~9, using Lemmas 4.3 and 5.1.
+\end{itemize}
+The ordering argument, crossing tests and classification here are offered for review. No claim of priority is made.
+\end{document}

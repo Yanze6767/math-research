@@ -1,40 +1,14 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
-\setmainfont{Noto Serif CJK SC}
-\setsansfont{Noto Sans CJK SC}
-\XeTeXlinebreaklocale "zh"
-\XeTeXlinebreakskip=0pt plus 1pt
-\definecolor{sea}{HTML}{006D70}
-\definecolor{ink}{HTML}{162E44}
-\usepackage[colorlinks=true,urlcolor=sea,pdftitle={局部着色有根森林的计数比与严格对数凸性}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}组合枚举\quad / \quad 局部着色有根森林}
-\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.14}
-\fancyfoot[R]{\small\color{sea}\thepage}
-\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
-\renewcommand{\headrulewidth}{0.3pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.32}
-\pdfstringdefDisableCommands{\def\quad{\space}}
-\newcounter{notesection}
-\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
-\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
-\newcommand{\ii}{\mathrm i}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\Ima}{\operatorname{Im}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\coef}[1]{[z^{#1}]}
+\input{preamble.tex}
+\paper{Enumerative combinatorics\quad / \quad Rooted forests}{Ratios and log-convexity for locally colored rooted forests}
 \begin{document}
-\pdfbookmark[1]{主要结论}{overview}
-{\sffamily\bfseries\color{ink}\fontsize{20}{26}\selectfont 局部着色有根森林的计数比与严格对数凸性\par}
-{\color{sea}Kim–Park 猜想 4.2 与 Cho 等人问题 4.5 的一个计算机辅助证明方案\par}
-\medskip
-沿用 [1] 的定义，给一棵无标号、无序的有根树的每条边涂上 $m$ 种颜色之一。在每个顶点，可以把它通向所有孩子的边的颜色同时做一次置换。各顶点的置换彼此独立。把同构和这些置换视为等价。记 $t_n$ 为 $n$ 个顶点的树的等价类数，$f_n$ 为这些树组成的无序森林的等价类数，$f_0=1$。下文省略上标 $(m)$。
+\titleblock{Ratios and log-convexity for locally colored rooted forests}{A computer-assisted approach to Kim--Park [1, Conjecture 4.2] and Cho et al. [2, Question 4.5]}
 
-\subh{定理一\quad 计数比的精确分界}
-对 $m\ge3$，所有 $n\ge1$ 均有 $t_n<3f_{n-1}$。并且
+
+\medskip
+As in [1], give each edge of an unlabeled, unordered rooted tree one of $m$ colors. At any vertex we may apply one permutation to the colors of all edges to its children. These permutations are independent at different vertices. Up to these operations and isomorphism, let $t_n$ count trees and $f_n$ unordered forests on $n$ vertices, with $f_0=1$. We suppress the superscript $(m)$.
+
+\subh{Theorem 1\quad Exact thresholds}
+For $m\ge3$ we have $t_n<3 f_{n-1}$ at every $n\ge1$. Also,
 \[
  t_n<2f_{n-1}\quad(1\le n<N_m),\qquad
  t_n>2f_{n-1}\quad(n\ge N_m).
@@ -42,89 +16,89 @@
 \begin{center}
 \begin{tabular}{c c c c}
 \toprule
-颜色数 $m$ & $3$ & $4$ & $\ge 5$\\ \midrule
-首次越过 $2$ 的下标 $N_m$ & $12$ & $10$ & $9$\\ \bottomrule
+Colors $m$ & $3$ & $4$ & $\ge 5$\\ \midrule
+First index $N_m$ above two & $12$ & $10$ & $9$\\ \bottomrule
 \end{tabular}
 \end{center}
-这给出文献 [1，第 16 页] 猜想 4.2 所要求的统一界，并把阈值按颜色数细分。最接近分界的例子之一是 $m=3$ 时，$t_{11}=34395<34400=2f_{10}$，而 $t_{12}=123998>122806=2f_{11}$。
+For three colors, $t_{11}=34395<34400=2f_{10}$ but $t_{12}=123998>122806=2f_{11}$. Bunel Horriere [4, Theorem 1] already proves the uniform bounds of [1, Conjecture 4.2], with sharper ratio estimates. We give a different argument and distinguish the thresholds by palette size.
 
-\subh{定理二\quad 比值在哪里下降}
-对每个 $m\ge2$，恒有 $f_n^2<f_{n-1}f_{n+1}$（$n\ge1$）。对树，$t_n^2<t_{n-1}t_{n+1}$（$n\ge2$），仅有下表列出的例外，在例外处均为严格反向。
+\subh{Theorem 2\quad All decreases in successive ratios}
+For every $m\ge2$, $f_n^2<f_{n-1}f_{n+1}$ for $n\ge1$. For trees $t_n^2<t_{n-1}t_{n+1}$ for $n\ge2$, except at the following indices where the inequality reverses strictly.
 \begin{center}
 \begin{tabular}{c c c c}
 \toprule
-颜色数 $m$ & $2$ & $3$ & $\ge4$\\ \midrule
-$t_{n+1}/t_n<t_n/t_{n-1}$ 的全部下标 $n$ & $3,5,7$ & $3$ & $3,5$\\ \bottomrule
+Colors $m$ & $2$ & $3$ & $\ge4$\\ \midrule
+All $n$ with $t_{n+1}/t_n<t_n/t_{n-1}$ & $3,5,7$ & $3$ & $3,5$\\ \bottomrule
 \end{tabular}
 \end{center}
-特别地，[2] 问题 4.5 中的森林比值严格递增，树比值出现三次下降。第一次下降 $3>7/3$ 已可直接从 [2] 表 1 读出。比值的上界和最终递增性已见 [1，定理 1.2–1.3]。
+In the two-color setting of [2, Question 4.5] forest ratios increase strictly and tree ratios decrease exactly three times. The first decrease $3>7/3$ is visible in [2, Table 1]. The upper bounds and eventual increase are in [1, Theorems 1.2--1.3].
 
-\subh{证明路线}
-把生成函数延拓到沿正实轴切开的圆盘，用切口两侧的虚部表示系数。两个计数差的生成函数在切口上岸都有正虚部。对对数凸性，正测度的矩给出定量下界。外圆的贡献按指数衰减，由此把无限问题压到下标 $900$ 以内。最后用整数递推及颜色数的单调性完成有限检验。本文没有构造 [1] 所期待的组合注入。
+\subh{Strategy}
+Continue the generating functions to a disk slit along the positive axis. Express coefficients by imaginary parts on the cut, with exponentially small outer-circle errors. Positivity on the upper lip controls the two differences. Moments of a positive measure give quantitative log-convexity. This reduces the problem to $n\le900$, where integer recurrences and monotonicity in $m$ suffice. A combinatorial injection as sought in [1] would still be of interest.
 \newpage
-\hd{1\quad 生成函数和统一估计}
-记 $F(z)=\sum_{n\ge0} f_nz^n$，$T(z)=\sum_{n\ge1} t_nz^n$，$U=\log F$。设
+\hd{1\quad Generating functions and uniform estimates}
+Write $F(z)=\sum_{n\ge0} f_nz^n$, $T(z)=\sum_{n\ge1} t_nz^n$, $U=\log F$. Define
 \[
  R(z)=\sum_{j\ge2}T(z^j)/j,\quad
  H_k(z,u)=[w^k]\exp\left(w e^u+\sum_{j\ge2}F(z^j)w^j/j\right).
 \]
-根的孩子按边色分成 $m$ 个森林，可以有空森林，槽位无序。按 [1，第 4 节] 的循环指标公式和 [3，定理 I.1] 的多重集公式，
+The children of the root split by edge color into $m$ unordered forests, allowing empty forests. By the cycle index in [1, Section 4] and the multiset formula in [3, Theorem I.1],
 \[
  T=zH_m(z,U),\qquad U=G(z,U),\qquad G(z,u)=R(z)+zH_m(z,u).
 \]
-记 $h_k(u)=H_k(0,u)=\sum_{j=0}^k(e^u-1)^j/j!$，$E=G-zh_m$。从指数式看，$G,E$ 按 $z,e^u$ 展开系数非负，$E$ 从 $z^2$ 或更高次开始。并且 $\partial_u H_k=e^u H_{k-1}$（$k\ge1$）。
+Write $h_k(u)=H_k(0,u)=\sum_{j=0}^k(e^u-1)^j/j!$ and $E=G-zh_m$. The exponential formula gives nonnegative coefficients of $G,E$ in $z,e^u$. The series $E$ starts at degree at least two in $z$. Also $\partial_u H_k=e^u H_{k-1}$ for $k\ge1$.
 
-\subh{小圆盘}
-去掉非空颜色组的数目限制，记相应函数为 $F_*,T_*$。增加 $m$ 时，保留原有的非空组便得到注入，因此 $F_*,T_*$ 逐项控制所有有限 $m$，且
+\subh{A small disk}
+Remove the bound on the number of nonempty color groups and call the resulting functions $F_*,T_*$. Keeping the nonempty groups gives an injection as $m$ increases. Thus these two series dominate all finite $m$ coefficientwise and
 \[
  F_*=\exp\sum_{j\ge1}T_*(z^j)/j,\qquad
  T_*=z\exp\sum_{j\ge1}(F_*(z^j)-1)/j.
 \]
-对 $0\le s\le .08$ 有
+For $0\le s\le .08$ we have
 \[
  T_*(s)\le1.12s,\quad F_*(s)\le1+1.25s,\quad
  T_*'(s)\le1.3,\quad F_*'(s)\le1.6. \tag{1}
 \]
-从 $(F_*,T_*)=(1,0)$ 开始，交替更新 $T_*$ 和 $F_*$。令 $L(s)=\sum_{j\ge2}s^j/j$。前两界由 $e^{1.25(s+L)}\le1.12$ 和 $e^{1.12(s+L)}\le1+1.25s$ 保持，后一式用凸性只需检验两端。导数界由
+Starting at $(F_*,T_*)=(1,0)$, update $T_*$ and $F_*$ in turn. Put $L(s)=\sum_{j\ge2}s^j/j$. The first two bounds are preserved by $e^{1.25(s+L)}\le1.12$ and $e^{1.12(s+L)}\le1+1.25s$. For the latter, convexity reduces the check to the endpoints. The derivative bounds follow inductively from
 \[
  1.12(1+1.6s/(1-s))<1.3,\qquad 1.1\cdot1.3/(1-s)<1.6
 \]
-保持。各系数单调趋向形式解，故 (1) 成立。这也保证下文所有 $z^j$（$j\ge2$）项在所用闭圆盘的邻域解析。
+The coefficients increase to the formal solution, proving (1). Thus all subsequent terms involving $z^j$ with $j\ge2$ are analytic in a neighborhood of the closed disks used below.
 
-\subh{取值约定}
-以下小数均为精确有理数。固定本行参数，$\eta$ 用于控制 $E$。
+\subh{Parameters}
+All decimals denote exact rationals. Fix the parameters of the relevant row. We will use $\eta$ to bound $E$.
 \begin{center}
 \begin{tabular}{c c c c c c}
 \toprule
-$m$ & 圆半径 $r$ & 右边界 $b$ & $\eta$ & $G(r,b)$ 上界 & $\rho$ 的区间（后证）\\ \midrule
+$m$ & Radius $r$ & Right edge $b$ & $\eta$ & Bound on $G(r,b)$ & Range of $\rho$\\ \midrule
 $2$ & $.28$ & $.71$ & $.069$ & $.789$ & $(.25,.258)$\\
 $\ge3$ & $.26$ & $.65$ & $.081$ & $.731$ & $(.20,.244)$\\ \bottomrule
 \end{tabular}
 \end{center}
 \newpage
-\hd{2\quad 矩形边界上的估计}
-令 $u=a+\ii v$，考察开矩形 $\mathcal B=\{-.30<a<b,\ 0<v<.55\}$。若 $a\le0$，则 $1+a\le h_m(a)\le h_2(a)\le1$，这是交错级数估计。若 $a\ge0$，则 $h_m(a)\le\exp(e^a-1)$。置 $A=\max(1,\exp(e^a-1))$、$C=1.25L(r)$。由 (1)，$R(r)\le1.12L(r)<.055$。把 $H_m$ 的生成式分解为
+\hd{2\quad Bounds on the rectangle}
+Let $u=a+\ii v$ in $\mathcal B=\{-.30<a<b,\ 0<v<.55\}$. For $a\le0$ the alternating series gives $1+a\le h_m(a)\le h_2(a)\le1$. For $a\ge0$, $h_m(a)\le\exp(e^a-1)$. Put $A=\max(1,\exp(e^a-1))$ and $C=1.25L(r)$. By (1), $R(r)\le1.12L(r)<.055$. Factor the series defining $H_m$ as
 \[
  \left(\sum_{k\ge0}h_k(u)w^k\right)
  \exp\left(\sum_{j\ge2}(F(z^j)-1)w^j/j\right).
 \]
-用非负系数求和及求导得
+Summation and differentiation of nonnegative series yield
 \begin{align*}
  E(r,a)&\le1.12L(r)+rA(e^C-1),\\
  E_z(r,a)&\le1.3r/(1-r)+A\big(e^C-1+1.6r^2 e^C/(1-r)\big).
 \end{align*}
-$m=2$ 时直接用 $E=R+z(F(z^2)-1)/2$，上面两式的第二项分别改用 $1.25r^3/2$ 和 $(1.25/2+1.6)r^2$。代入即得
+For $m=2$ use $E=R+z(F(z^2)-1)/2$, replacing the second terms above by $1.25r^3/2$ and $(1.25/2+1.6)r^2$, respectively. Substitution gives
 \[
  E(r,b)<\eta,\quad E_z(r,b)<.98,\quad E(r,0)<.069,\quad E_z(r,0)<.69.
 \]
-特别地，$G(r,-.30)<.30$，$G(r,0)<.35$，$G(r,b)$ 满足前页表中上界。
+In particular $G(r,-.30)<.30$, $G(r,0)<.35$, and $G(r,b)$ satisfies the bound in the preceding table.
 
-\subh{右边界所需的实变不等式}
-对 $0<p\le r$ 和 $0<v^2\le.12$，有
+\subh{A real inequality at the right edge}
+For $0<p\le r$ and $0<v^2\le.12$ we claim
 \[
  \frac{\Ima G(p,b+\ii v)}{v}-\frac{\Rea G(p,b+\ii v)}{b}>.15p. \tag{2}
 \]
-用下表给出 $h_m(b)$ 的上界 $h$，$h_m'(b),h_m''(b)$ 的下界 $d_1,d_2$，以及 $\partial_u^jG(p,b)/p$（$j=3,4$）的上界 $d_3,d_4$。
+Use the following upper bound $h$ on $h_m(b)$, lower bounds $d_1,d_2$ on $h_m'(b),h_m''(b)$ and upper bounds $d_3,d_4$ on $\partial_u^jG(p,b)/p$ for $j=3,4$.
 \begin{center}
 \begin{tabular}{c c c c c c}
 \toprule
@@ -134,56 +108,56 @@ $3$ & $2.463$ & $4.47$ & $11.49$ & $35$ & $102$\\
 $\ge4$ & $2.499$ & $4.71$ & $13.28$ & $53$ & $220$\\ \bottomrule
 \end{tabular}
 \end{center}
-计算时，$b>0$ 使 $h_k$ 各阶导数在 $b$ 处随 $k$ 非减。上界用 $e^C h_m^{(j)}(b)$（$m=2$ 可去掉 $e^C$），最后一行可把 $h_m$ 换成 $\exp(e^u-1)$。同理 $\partial_u^2G(r,b)<4$，$h_m''(b)<14$，$h_m(b)>2.46$。
+Since $b>0$, derivatives of $h_k$ at $b$ increase weakly in $k$. For the upper bounds use $e^C h_m^{(j)}(b)$, dropping $e^C$ for $m=2$. In the last row replace $h_m$ in upper bounds by $\exp(e^u-1)$. Similarly $\partial_u^2G(r,b)<4$, $h_m''(b)<14$ and $h_m(b)>2.46$.
 \newpage
-\hd{3\quad 上半圆盘内的分支唯一性}
-由共轭性只需考虑 $v>0$。对每项 $e^{ku}$ 使用 $\sin t\ge t-t^3/6$ 及 $\cos t\le1-t^2/2+t^4/24$（$t\ge0$），并用 $E(p,b)\le p\eta/r$。(2) 左边除以 $p$ 后至少是
+\hd{3\quad A unique branch in the upper half-disk}
+By conjugation take $v>0$. For each term $e^{ku}$ use $\sin t\ge t-t^3/6$ and $\cos t\le1-t^2/2+t^4/24$ for $t\ge0$. Since $E(p,b)\le p\eta/r$, the left side of (2) divided by $p$ is bounded below as follows,
 \[
  d_1-\frac{h+\eta/r}{b}
  +v^2\left(\frac{d_2}{2b}-\frac{d_3}{6}-\frac{.12d_4}{24b}\right)>.15.
 \]
-最后只需将 $v^2=0,.12$ 代入三行数据。取 $v\to0$ 还得到
-$G_u(p,b)-G(p,b)/b\ge.15p$。
+The last inequality follows by substituting $v^2=0,.12$ in each row. Letting $v\to0$ also gives
+$G_u(p,b)-G(p,b)/b\ge.15p$.
 
-\subh{排除边界零点}
-固定 $z=p+\ii q$，$|z|\le r,\ q>0$。考察 $u-G(z,u)$ 在矩形 $\mathcal B$ 边界上的零点。
+\subh{Excluding boundary zeros}
+Fix $z=p+\ii q$, $|z|\le r$, $q>0$. Consider possible zeros of $u-G(z,u)$ on the boundary of $\mathcal B$.
 \begin{itemize}
-\item 左边界有 $|G(z,u)|\le G(r,-.30)<.30$。上边界若 $a\le0$，则 $|G|<.35$。若 $a\ge0$，由 $G(r,a)$ 关于 $a$ 的凸性及两端点的界，
+\item On the left edge, $|G(z,u)|\le G(r,-.30)<.30$. On the upper edge, if $a\le0$ then $|G|<.35$. For $a\ge0$, convexity of $G(r,a)$ in $a$ and its endpoint bounds give
 \[
  |G|\le G(r,a)\le .35+.65a<\sqrt{a^2+.55^2}.
 \]
-\item 下边界上，沿竖直线段由 $p$ 积分到 $z$，得
-$\Ima G(z,a)\ge q(h_m(a)-E_z(r,a))>0$。当 $a\le0$ 用 $.70>.69$，当 $a\ge0$ 用 $1>.98$。
-\item 右边界若有解，必有 $v^2\le G(r,b)^2-b^2<.12$。此时
+\item On the lower edge integrate vertically from $p$ to $z$ to obtain
+$\Ima G(z,a)\ge q(h_m(a)-E_z(r,a))>0$. Use $.70>.69$ for $a\le0$ and $1>.98$ for $a\ge0$.
+\item A root on the right edge requires $v^2\le G(r,b)^2-b^2<.12$. In that case
 \[
  \Rea h_m(b+\ii v)\ge2.46-14v^2/2>1.6,\quad
  \Ima h_m(b+\ii v)/v\ge d_1-.12d_3/6>0.
 \]
-若 $p\le0$，则 $\Rea G\le\eta<b$。若 $p>0$，对线性泛函
-$\Lambda(w)=\Ima w-(v/b)\Rea w$，由 (2) 得 $\Lambda(G(p,u))>0$。又
+For $p\le0$, $\Rea G\le\eta<b$. For $p>0$ use the linear functional
+$\Lambda(w)=\Ima w-(v/b)\Rea w$. By (2), $\Lambda(G(p,u))>0$. Moreover
 \[
  \Lambda(G(z,u)-G(p,u))
  \ge q\left(1.6-.98\sqrt{1+v^2/b^2}\right)>0.
 \]
-这里用到了 $|E(z,u)-E(p,u)|\le qE_z(r,b)$。这与 $\Lambda(u)=0$ 矛盾。
+Here $|E(z,u)-E(p,u)|\le qE_z(r,b)$. This contradicts $\Lambda(u)=0$.
 \end{itemize}
-由辐角原理，内部零点数按重数计为常数。取 $z=\ii\epsilon$ 趋于零，$G$ 在闭矩形上一致趋零，所有零点只能靠近 $0$，隐函数定理在此给出唯一解 $u=z+O(z^2)$，落在内部。因此整个上半圆盘恰有一个单根，解析地依赖于 $z$，与原生成函数确定的 $U$ 一致。下半圆盘取共轭。
+The argument principle gives a constant number of interior zeros counted with multiplicity. At $z=\ii\epsilon$ tending to zero, $G$ tends to zero uniformly on the closed rectangle. All roots must approach zero, where the implicit function theorem gives a unique solution $u=z+O(z^2)$ in the interior. Hence throughout the upper half-disk we have one simple root analytic in $z$, agreeing with the original $U$. Use conjugation below.
 \newpage
-\hd{4\quad 实轴上的分支与切口}
-对 $-r\le x<0$，实函数 $G(x,a)-a$ 严格递减，因为 $G_u=x e^a H_{m-1}(x,a)<0$（$F(x^j)>0$）。它在 $-.30$ 为正，在 $b$ 为负，故有唯一实根。在根处 $G_x>0$，这是第 3 节下边界估计的实轴极限，具有严格正的下界。因此实根的导数 $G_x/(1-G_u)>0$，局部解析解在上方进入 $\mathcal B$，与 $U$ 接合。
+\hd{4\quad Real branches and the slit}
+For $-r\le x<0$, $G(x,a)-a$ decreases strictly in $a$ since $G_u=x e^a H_{m-1}(x,a)<0$ by $F(x^j)>0$. Its signs at $-.30,b$ are positive and negative. At its unique real root, $G_x>0$ by the strict uniform lower bound from the lower-edge argument in Section 3. The real root has derivative $G_x/(1-G_u)>0$, so the local analytic solution enters $\mathcal B$ just above the real axis and agrees with $U$.
 
-对 $0\le x\le r$，定义
+For $0\le x\le r$ put
 \[
  M(x)=\min_{0\le a\le b}\{G(x,a)-a\}.
 \]
-该函数连续且 $M(x_2)-M(x_1)\ge x_2-x_1$（$x_2>x_1$），因为 $G_x\ge h_m(a)\ge1$。记 $\rho$ 为 $M$ 的零点，下面验证存在性和区间。
+This function is continuous. Also $M(x_2)-M(x_1)\ge x_2-x_1$ if $x_2>x_1$, since $G_x\ge h_m(a)\ge1$. We now locate its unique zero $\rho$.
 
-\subh{夹住零点}
-当 $m=2$ 取 $(s,a)=(.25,.68)$，当 $m\ge3$ 取 $(.20,.50)$，均有 $G(s,a)\le sh_m(a)+s\eta/r<a$。在另一个端点，取
+\subh{Bracketing the zero}
+Take $(s,a)=(.25,.68)$ if $m=2$ and $(.20,.50)$ if $m\ge3$. Then $G(s,a)\le sh_m(a)+s\eta/r<a$. For the other endpoint take
 \[
  (x,a_0)=(.258,.68)\quad(m=2),\qquad (.244,.61)\quad(m\ge3).
 \]
-设 $R_0=\sum_{j=2}^5 (x^j+x^{2j})/j$，$B_2=1+x^2+2x^4$。对 $a\ge0$，
+Set $R_0=\sum_{j=2}^5 (x^j+x^{2j})/j$ and $B_2=1+x^2+2x^4$. For $a\ge0$,
 \[
  G(x,a)\ge P(a)=R_0+x
  \begin{cases}
@@ -191,119 +165,119 @@ $\Lambda(w)=\Ima w-(v/b)\Rea w$，由 (2) 得 $\Lambda(G(p,u))>0$。又
  (e^{3a}+3e^a B_2+2(1+x^3))/6,&m\ge3.
  \end{cases}
 \]
-这里用了 $T(s)\ge s+s^2$ 以及 $H_m(x,a)\ge H_3(x,a)$（$m\ge3$）。后者由第 2 节的卷积式和 $h_k(a)$ 的单调性得到。代入得 $P(a_0)-a_0>.003$，$|P'(a_0)-1|<.01$，且 $P''(a)\ge x$。故 $P(a)-a\ge .003-.01^2/(2x)>0$。这样就得到了第 1 节的区间。
+Here $T(s)\ge s+s^2$ and $H_m(x,a)\ge H_3(x,a)$ for $m\ge3$. The latter follows from the convolution in Section 2 and monotonicity of $h_k(a)$ in $k$. Substitution gives $P(a_0)-a_0>.003$, $|P'(a_0)-1|<.01$ and $P''(a)\ge x$. Therefore $P(a)-a\ge .003-.01^2/(2x)>0$, giving the intervals of Section 1.
 
-\subh{从上方取边界值}
-当 $0<x<\rho$，严格凸函数 $G(x,a)-a$ 的第一个零点在 $(0,b)$，且 $G_u<1$。故同样可解析接合。$x=\rho$ 时极小点在内部，因为若 $G(\rho,b)=b$，由 (2) 的极限得 $G_u(\rho,b)>1$，不可能在右端取极小值。
+\subh{Limits from above}
+For $0<x<\rho$ the strictly convex function $G(x,a)-a$ has a first zero in $(0,b)$ with $G_u<1$. Again the analytic solutions agree locally. For $x=\rho$ the minimum lies in the interior. Indeed, if $G(\rho,b)=b$ then $G_u(\rho,b)>1$ by the limit of (2), excluding a minimum at the right endpoint.
 
-当 $\rho<x\le r$，闭矩形下边界无解（$a<0$ 时 $G(x,a)>0$），另外三条边仍由第 3 节的估计排除，其中右边用 (2)。故由辐角原理连续性，内部仍恰有一个单根。它就是 $U(x+\ii0)=a+\ii v$，$v>0$。于是 $U$ 在裂口圆盘内解析且有界。
+For $\rho<x\le r$ the lower edge contains no solution since $G(x,a)>0$ for $a<0$ and $M(x)>0$. The other three edges are excluded as in Section 3, using (2) on the right. By continuity in the argument principle there is still a unique simple root inside. It gives $U(x+\ii0)=a+\ii v$ with $v>0$. Thus $U$ is analytic and bounded in the slit disk.
 \newpage
-\hd{5\quad 从虚部得到正测度}
-在切口 $\rho<x\le r$ 上必有 $a>0$。否则
+\hd{5\quad Positive measures from imaginary parts}
+On the cut $\rho<x\le r$ we have $a>0$. Otherwise
 \[
  v=\Ima G(x,a+\ii v)\le v G_u(x,a)
  \le v r \exp(1.25L(r))<v,
 \]
-其中用 $H_{m-1}(x,a)\le\exp(1.25L(r))$。再由 $1-\cos t\le t^2/2$ 和第 2 节的二阶导数界，
+using $H_{m-1}(x,a)\le\exp(1.25L(r))$. By $1-\cos t\le t^2/2$ and the second derivative estimate in Section 2,
 \[
  x-\rho\le M(x)\le G(x,a)-a
  =G(x,a)-\Rea G(x,a+\ii v)\le 2v^2. \tag{3}
 \]
-因 $R(x)$ 实，$\Ima T=v$，$\Ima F=e^a\sin v\ge.9v$。这已足以研究对数凸性。对 $m\ge3$ 再定义 $D_-=T-2zF$ 和 $D_+=3zF-T$。有
+Since $R(x)$ is real, $\Ima T=v$ and $\Ima F=e^a\sin v\ge.9v$. These inequalities suffice for log-convexity. For $m\ge3$ set $D_-=T-2zF$ and $D_+=3zF-T$. Then
 \[
  \Ima D_-\ge(1-2r e^b)v>.003v.
 \]
-对 $H_m$ 中的每项用 $|\sin(kv)|\le k\sin v$（整数 $k\ge0$），得到
+Applying $|\sin(kv)|\le k\sin v$ for integers $k\ge0$ to each term in $H_m$ gives
 \[
  \Ima H_m(x,a+\ii v)\le e^a\sin v\,H_{m-1}(x,a),\qquad
  H_{m-1}(x,a)\le\exp(e^b-1+1.25L(r))<2.64.
 \]
-于是 $\Ima D_+\ge .36x\,\Ima F>.003v$。这两条虚部不等式正对应于所求的两个计数界。
+Hence $\Ima D_+\ge .36x\,\Ima F>.003v$. The two bounds on imaginary parts correspond to the two desired inequalities on counts.
 
-\subh{系数公式}
-取 $A=F,T$ 或适用时的 $D_\pm$。在裂口圆盘内，$|F|\le e^b<2.04$，$|T|\le|U|+R(r)<1$，从而 $|A|<3$。把柯西积分路径推到外圆和切口两岸，利用两岸共轭，令 $y=\rho/x$，得到
+\subh{Coefficient formula}
+Take $A=F,T$ or, where applicable, $D_\pm$. In the slit disk $|F|\le e^b<2.04$, $|T|\le|U|+R(r)<1$, so $|A|<3$. Deform the Cauchy contour to the outer circle and both sides of the cut. Using conjugacy and substituting $y=\rho/x$ gives
 \begin{align*}
  a_n:=\rho^n\coef n A&=B_n+\epsilon_n,\qquad
  B_n=\int_{\rho/r}^1 y^n\,\dd\mu(y),\\
  \dd\mu(y)&=\frac{\Ima A(\rho/y+\ii0)}{\pi y}\,\dd y,\qquad
  |\epsilon_n|\le3(\rho/r)^n\le3(61/65)^n. \tag{4}
 \end{align*}
-具体地，上岸从 $\rho$ 走向 $r$，下岸反向，给出 $\pi^{-1}\int_\rho^r \Ima A(x+\ii0)x^{-n-1}\dd x$。端点附近的小圆弧由有界性可略去，也可先用小于 $r$ 的外半径再取极限。由 $\rho/r>.7$ 和 $|A|<3$ 可知 $\mu$ 的总质量小于 $1$。特别地 $0\le B_n\le1$。
+The upper side runs from $\rho$ to $r$, the lower in reverse, giving $\pi^{-1}\int_\rho^r \Ima A(x+\ii0)x^{-n-1}\dd x$. Boundedness makes small arcs at the endpoints negligible. One may first take a smaller outer radius and then pass to the limit. Since $\rho/r>.7$ and $|A|<3$, the mass of $\mu$ is less than $1$. In particular $0\le B_n\le1$.
 \newpage
-\hd{6\quad 显式截断和有限检验}
-当 $n\ge900$，在 $J=[1-4/n,1-1/n]\subset[\rho/r,1]$ 上，
+\hd{6\quad An explicit cutoff and finite verification}
+For $n\ge900$ and $y\in J=[1-4/n,1-1/n]\subset[\rho/r,1]$,
 \[
  y^n>1/100,\qquad x-\rho=\rho(1-y)/y>.2/n,\qquad v>.3/\sqrt n.
 \]
-第一式用 $(1-4/n)^n$ 递增，第三式由 (3) 得到。因此对 $F,T$ 有 $\dd\mu/\dd y>1/(20\sqrt n)$，对 $D_\pm$ 有 $\dd\mu/\dd y>1/(5000\sqrt n)$。又
+The first estimate uses monotonicity of $(1-4/n)^n$ and the last follows from (3). Thus $\dd\mu/\dd y>1/(20\sqrt n)$ for $F,T$ and $\dd\mu/\dd y>1/(5000\sqrt n)$ for $D_\pm$. Also
 \[
  n^5(61/65)^{n-1}<10^{-10}\qquad(n\ge900), \tag{5}
 \]
-检验首项并用相邻项比值递减即可。对 $D_\pm$，只用 $J$ 内长 $1/n$ 的子区间，便有 $B_n>1/(500000 n^{3/2})>|\epsilon_n|$，所以两个计数差均为正。
+by checking the first term and bounding the decreasing ratio of consecutive terms. For $D_\pm$, a subinterval of $J$ of length $1/n$ gives $B_n>1/(500000 n^{3/2})>|\epsilon_n|$. Thus both counting differences are positive.
 
-对 $F,T$，由对称化恒等式，
+For $F,T$ symmetrization yields
 \[
  B_{n-1}B_{n+1}-B_n^2
  =\tfrac12\iint (ys)^{n-1}(y-s)^2\,\dd\mu(y)\dd\mu(s)
  >\frac{1}{2000^2n^5}.
 \]
-下界只用 $J$ 最左和最右两个长度 $1/n$ 的区间交叉积分，二者距离 $1/n$，交换后抵消 $1/2$。把 $B$ 换回 $a$，由 (4) 及 $B_j\le1$，行列式误差至多 $12(61/65)^{n-1}+18(61/65)^{2n-2}$，由 (5) 严格小于上述下界。约去 $\rho^{2n}$ 即得严格对数凸性。
+Use just the leftmost and rightmost intervals of length $1/n$ in $J$, separated by $1/n$, in both orders to cancel the factor $1/2$. Replacing $B$ by $a$ changes the determinant by at most $12(61/65)^{n-1}+18(61/65)^{2n-2}$ by (4) and $B_j\le1$. This is strictly smaller than the lower bound by (5). Canceling $\rho^{2n}$ gives strict log-convexity.
 
-\subh{有限检验的递推}
-写 $h_{k,n}=\coef n H_k(z,U(z))$。初值 $h_{k,0}=1$，$h_{0,n}=0$（$n>0$）。对 $n\ge1$，依次计算
+\subh{Recurrences for the finite check}
+Put $h_{k,n}=\coef n H_k(z,U(z))$, with $h_{k,0}=1$ and $h_{0,n}=0$ for $n>0$. For $n\ge1$ compute in order
 \[
  t_n=h_{m,n-1},\quad
  n f_n=\sum_{i,j\ge1,\ ij\le n} j t_j f_{n-ij},\quad
  n h_{k,n}=\sum_{\substack{1\le i\le k,\ j\ge1\\ij\le n}} j f_j h_{k-i,n-ij}.
 \]
-这些式子来自多重集生成函数的对数求导。$k>n$ 时 $h_{k,n}=h_{k-1,n}$，因为非空组至多有 $n$ 个。不限制颜色时，最后一式去掉 $i\le k$，所有 $h$ 均改为同一无限制序列。
+These follow by logarithmic differentiation of the multiset generating functions. For $k>n$, $h_{k,n}=h_{k-1,n}$ since at most $n$ groups are nonempty. In the unrestricted case drop $i\le k$ from the last formula and use the same unrestricted sequence for all $h$.
 
-逐一计算 $2\le m<20$。对全部 $m\ge20$，用 $m=20$ 作计数下界，用无限制模型作上界。在每条要验证的严格不等式中，较大端取下界，较小端取上界。所附程序逐项验证了定理一至 $n=900$，定理二至中心下标 $899$，无遗漏。由此得到两定理。\hfill$\square$
+Compute each $2\le m<20$ separately. For all $m\ge20$ bound counts from below by $m=20$ and from above by the unrestricted case. Use the lower bound on the larger side and the upper bound on the smaller side of each target inequality. The supplied programs verify Theorem 1 through $n=900$ and Theorem 2 through central index $899$. This completes both proofs.\hfill$\square$
 \newpage
-\hd{附录 A\quad 可复核性}
-\subh{怎样复算}
-附件 \texttt{bounds.py} 使用 Python 标准库的有理数类型核对数值界。\texttt{verify.cpp} 使用 GMP 任意精度整数，检查每一次除法整除，并在任何断言失败时退出。用下列命令即可重新运行。
+\hd{Appendix A\quad Reproduction}
+\subh{Running the checks}
+The script \texttt{bounds.py} uses rational arithmetic from the Python standard library. The program \texttt{verify.cpp} uses GMP integers and checks exact divisibility at every division. It exits on the first failed assertion. From the manuscript directory run
 \begin{verbatim}
 python3 bounds.py
 g++ -std=c++17 -O3 verify.cpp -lgmpxx -lgmp -o verify
 ./verify
 \end{verbatim}
-\texttt{verify.cpp} 的 $m=0$ 仅用于表示无限制模型，$m=20+$ 的输出表示上下界夹逼检验。另附 \texttt{checks.txt} 记录运行结果。还可运行下列命令，独立展开每个大小 $s$ 的多重集因子 $(1-z^s)^{-t_s}$ 和 $(1-w z^s)^{-f_s}$，与递推结果逐项比较。程序只检验数值界及有限项，解析论证仍需人工审阅。
+In \texttt{verify.cpp}, $m=0$ denotes the unrestricted case and $m=20+$ the comparison by lower and upper bounds. See \texttt{checks.txt} for the output. The following commands also expand the multiset factors $(1-z^s)^{-t_s}$ and $(1-w z^s)^{-f_s}$ independently for each size $s$, then compare all entries with the recurrences. These computations check constants and finite terms. The analytic proof still requires human review.
 \begin{verbatim}
 ./verify counts.txt
 g++ -std=c++17 -O3 product.cpp -lgmpxx -lgmp -o product
 ./product < counts.txt
 \end{verbatim}
 
-\subh{如何手算核对常数}
-对 $0\le x\le 2$，指数函数取到第 $20$ 次，余项至多为 $2x^{21}/21!$。当 $0\le x<1$ 时，$L(x)$ 取到第 $20$ 次，余项至多为 $x^{21}/(21(1-x))$。可用这些界和有理数四则运算验证表中常数。计算 $h_m$ 导数时，令 $B=e^b$，用
+\subh{Checking the constants by hand}
+For $0\le x\le2$, truncate the exponential series at degree $20$ with error at most $2x^{21}/21!$. For $0\le x<1$, truncate $L(x)$ at degree $20$ with error at most $x^{21}/(21(1-x))$. These estimates reduce the tabulated bounds to rational arithmetic. To differentiate $h_m$, set $B=e^b$ and use
 \[
  h_m^{(k)}(b)=\sum_{j=0}^{\min(k,m)}
  \left\{\begin{matrix}k\\j\end{matrix}\right\}B^j h_{m-j}(b),
 \]
-花括号为第二类 Stirling 数。无限制版本将右侧每个 $h_{m-j}(b)$ 换成 $e^{B-1}$，求和到 $k$。
+where braces denote Stirling numbers of the second kind. In the unrestricted case replace each $h_{m-j}(b)$ by $e^{B-1}$ and sum through $k$.
 
-\subh{补充核对问题 4.5 的上界}
-当 $m=2$ 时，(4) 和 $\rho>.25$ 给出 $f_n,t_n=O(\rho^{-n})$。如果某条最终严格递增的比值序列在递增段达到 $4$，此后计数至少按 $4^n$ 增长，矛盾。树序列最初的有限项也小于此界，可见 [2] 表 1。这给出 [1] 已证上界的另一个推导。
+\subh{The upper bound in Question 4.5}
+For $m=2$, (4) and $\rho>.25$ imply $f_n,t_n=O(\rho^{-n})$. If either ratio sequence reached $4$ on its strictly increasing tail, the counts would subsequently grow at least as fast as $4^n$, a contradiction. The early tree ratios also lie below $4$ by [2, Table 1]. This recovers the bound in [1].
 
 \newpage
-\hd{附录 B\quad 来源、沿用的结果与本文范围}
-\subh{问题与已知结论}
-[2] 第 7 页问题 4.5 询问双色树与森林的相邻计数比是否递增、有上界 $4$。第 8 页表 1 已给出前十项，足以读出树比值的几次下降。本文对全部下标给出判定。
+\hd{Appendix B\quad Sources and scope}
+\subh{Questions and previous results}
+Question 4.5 in [2, p.~7] asks whether the two-color ratios increase and have upper bound $4$. The first ten terms in [2, Table 1, p.~8] already show decreases for trees. We classify all indices.
 
-[1] 第 2 页定理 1.2 及紧随其后的推论给出双色比值的上界，并讨论了三色时 $n\le12$ 的数值。定理 1.3 证明每个固定颜色数下的最终对数凸性。第 16 页猜想 4.2 给出多色计数比的目标不等式。本文没有把已知的最终性质当作新的结论。
+Kim and Park [1, p.~2, Theorem 1.2 and its corollary] prove the two-color upper bound and discuss three-color values through $n=12$. Their Theorem 1.3 gives eventual log-convexity for every fixed palette. Conjecture 4.2 on p.~16 concerns the multicolor ratios. Bunel Horriere [4, Theorem 1] proves the conjectured uniform inequalities, including $123998/61403\le t_n/f_{n-1}<1417/500$ for $m\ge3$, $n\ge12$.
 
-\subh{证明的起点}
-局部颜色等价、把孩子按边色划分的解释、颜色数充分大时的稳定性以及树和森林生成函数，分别见 [1] 第 2 页、第 11 页命题 3.3 的证明和第 12–15 页第 4 节。这里写成 $U=\log F$ 的隐式方程。一般的无标号多重集母函数见 [3] 第 27 页定理 I.1，复积分取系数与变形的背景可参见第 VI 章。
+\subh{Starting point}
+The local color equivalence, grouping of children by color, stability for sufficiently many colors and tree and forest generating functions are in [1, p.~2, proof of Proposition 3.3 on p.~11, and Section 4 on pp.~12--15]. We use an implicit equation for $U=\log F$. See [3, Theorem I.1, p.~27] for unlabeled multisets and [3, Chapter VI] for contour methods.
 
-本文需要另行论证的是对所有颜色数统一有效的延拓和数值界、带外圆余项的积分估计、$n=900$ 的截断及截断以下的逐项检验。这些步骤决定了前文的精确阈值与例外表。
+The present route uses uniform continuation estimates, cut integrals with outer-circle errors, a cutoff at $900$ and exact checks below it. These give the palette-specific thresholds and the complete tables of exceptions.
 
-\subh{文献}
-[1] Eunmi Kim 与 Seonjeong Park，\textsf{Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds}。\par \arx{2612.15972v1}，2026 年 12 月 10 日。
+\subh{References}
+[1] Eunmi Kim and Seonjeong Park. \textsf{Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds}. \arx{2612.15972v1}, 10 December 2026.
 
-[2] Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park，\textsf{On the enumeration of Fano Bott manifolds}。\par \arx{2106.12788v1}，2021 年 6 月 24 日。另见 2024 年出版的章节，\textsf{Toric Topology and Polyhedral Products}，107–119，\href{https://doi.org/10.1007/978-3-031-57204-3_6}{doi:10.1007/978-3-031-57204-3\_6}。本文的问题编号、表号及页码以预印本 v1 为准。
+[2] Yunhyung Cho, Eunjeong Lee, Mikiya Masuda and Seonjeong Park. \textsf{On the enumeration of Fano Bott manifolds}. \arx{2106.12788v1}, 24 June 2021. Also in \textsf{Toric Topology and Polyhedral Products}, 107--119 (2024), \href{https://doi.org/10.1007/978-3-031-57204-3_6}{doi:10.1007/978-3-031-57204-3\_6}. Page, question and table numbers here follow v1.
 
-[3] Philippe Flajolet 与 Robert Sedgewick，\textsf{Analytic Combinatorics}，Cambridge University Press，2009。\href{https://doi.org/10.1017/CBO9780511801655}{doi:10.1017/CBO9780511801655}，另有\href{https://ac.cs.princeton.edu/home/AC.pdf}{作者提供的在线文本}。
+[3] Philippe Flajolet and Robert Sedgewick. \textsf{Analytic Combinatorics}. Cambridge University Press, 2009. \href{https://doi.org/10.1017/CBO9780511801655}{doi:10.1017/CBO9780511801655}. \href{https://ac.cs.princeton.edu/home/AC.pdf}{Online edition}.
 
-本文针对上述版本的表述。检索结果不能排除已有独立解答。本文是待审阅的研究草稿，不主张优先权。
+[4] Emile Bunel Horriere. \textsf{The Kim--Park inequalities for locally coloured rooted forests}. Version 1.0.1, 13 December 2026. \href{https://doi.org/10.5281/zenodo.25151000}{doi:10.5281/zenodo.25151000}.
 \end{document}

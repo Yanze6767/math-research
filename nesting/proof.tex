@@ -1,0 +1,313 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\paper{Extremal combinatorics\quad / \quad Nesting index}{The first failure of Arredondo's shortest-word conjecture}
+\newcommand{\NI}{\operatorname{NI}}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\blank}{\ensuremath{\varnothing}}
+\newcommand{\cross}{\mathrel{\bowtie}}
+\begin{document}
+\titleblock{The first failure of Arredondo's shortest-word conjecture}{A 40-character double occurrence word of nesting index 17}
+
+A double occurrence word has exactly two copies of each letter it uses. Its \emph{size} is its number of distinct letters. Its \emph{length} is twice its size. The nesting index $\NI$ counts the fewest reductions to the empty word under the two rules below.
+
+Write $m(k)$ for the minimum \emph{size} of a word of index $k$. Ryan C. Arredondo [1, Conjecture 1, p.~42] conjectured that
+\[
+   m(k)=k+\lfloor\sqrt{k-1}\rfloor \qquad (k\ge1).
+\]
+The source states this in terms of length, with a factor of two. Nabergall [3, p.~55] records the same question as unresolved.
+
+\subh{Theorem}
+The formula holds for $1\le k\le16$. At $k=17$,
+\[
+  \boxed{m(17)=20.}
+\]
+The predicted size is 21. A shortest word of index 17 is
+\[
+ \w{ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM}.
+ \tag{1}
+\]
+Call it $W$. Only the witness and its index are needed to refute the conjecture. Sections 1--3 prove $\NI(W)=17$ by hand. Sections 4--5 establish the minimum and the first point of failure.
+
+\subh{The two rules}
+A \emph{block} is a consecutive string of the form $UU$ (a repeat) or $UU^{R}$ (a return), with $U$ nonempty and its letters distinct. Here $R$ denotes reversal. The word is linear. The two halves of a block must touch.
+\begin{itemize}
+\item A \emph{round} simultaneously deletes every inclusion-maximal block in the current word. Maximal blocks are disjoint [1, Corollary 3.1].
+\item A \emph{single deletion} removes both occurrences of any one letter.
+\end{itemize}
+These are [1, Definitions 3.4--3.7 and 3.9]. A round that changes nothing can be omitted.
+
+\subh{Seventeen steps suffice}
+Keep only \w{ABCD} by 16 single deletions. The result \w{ABCDDCBA} is one return. The rest of the proof rules out a shorter reduction.
+
+\newpage
+\hd{1\quad Which letters can a reduction save?}
+Associate to each letter $x$ the interval $[l_x,r_x]$ between its two positions. Write $x\cross y$ when their endpoints alternate. For instance, $l_x<l_y<r_x<r_y$ is a crossing. The \emph{crossing graph} has these pairs as edges. Restricting the word to a set of letters preserves all relations between their intervals.
+
+Consider a reduction of a word of size $n$. Let $X$ be the letters removed by rounds, and let $b$ be the number of rounds. Its total cost is
+\[
+                   n-|X|+b. \tag{2}
+\]
+We will show $|X|-b\le3$ for $W$. Two observations sharply limit the possibilities.
+
+\subh{Observation 1}
+The graph induced on $X$ is a disjoint union of cliques, including possible isolated vertices. Call such a set a \emph{cluster set}.
+
+Indeed, at the moment a block is removed, all occurrences of its letters lie in the block. No letter outside the block that is still present can cross a letter inside. Within a repeat every pair crosses, and within a return no pair crosses. This proves the assertion even when single deletions occur between rounds. It is the necessary direction of the obstruction in [1, Theorem 3.1], applied to the letters removed in rounds.
+
+\subh{Observation 2}
+Project the whole reduction onto $X$, erasing the letters removed singly. Each round still removes disjoint consecutive blocks, though we need not assume they are maximal after projection. Thus $b=1$ requires that the restriction to $X$ be a concatenation of blocks, as in [1, Lemma 3.2]. The same projection works onto any subset of $X$ if we discard empty blocks. Restricting either half of a block keeps the same letters in the other half.
+
+\subh{No five letters of $W$ can go in one round}
+The interval data below give four rows in which both endpoints increase from left to right. In particular a nested chain uses at most four letters.
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\w{A} $(1,28)$ & \w{E} $(5,33)$ & \w{H} $(8,36)$ & \w{M} $(13,40)$ \\
+\w{B} $(2,27)$ & \w{F} $(6,32)$ & \w{J} $(10,35)$ & \w{N} $(14,39)$ \\
+\w{C} $(3,18)$ & \w{G} $(7,21)$ & \w{K} $(11,26)$ & \w{O} $(15,30)$ & \w{Q} $(19,34)$ & \w{R} $(22,38)$\\
+\w{D} $(4,17)$ & \w{I} $(9,20)$ & \w{L} $(12,25)$ & \w{P} $(16,29)$ & \w{S} $(23,31)$ & \w{T} $(24,37)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A crossing clique has at most four letters by the next table. For separated blocks, only \w{CDGI} can be on the left of a disjoint interval and only \w{QRST} on the right. These sets are disjoint, so at most two blocks occur. Within each set both a clique and a nested chain have size at most two. This proves the claim.
+
+\newpage
+\hd{2\quad A small table for the largest cluster sets}
+Let $x$ be the alphabetically first member of $X$. Among all later letters let $V$ be its neighbors and $U$ its nonneighbors. The selected neighbors $Y=V\cap X$ must form a clique. Any other selected letter belongs to
+\[
+                U_Y=\{u\in U:\ u\text{ crosses no member of }Y\}.
+\]
+For each row, the groups in the last column partition $V$ into independent sets. This immediately gives $d=|Y|\le 3$, hence no clique in $W$ has size five.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$x$ & $U$ & Independent groups in $V$ \\ \midrule
+\w{A} & \w{BCDGIKL} & \w{EFOP}, \w{HJQS}, \w{MNRT}\\
+\w{C} & \w{DQRST} & \w{EFGI}, \w{HJKL}, \w{MNOP}\\
+\w{E} & \w{FGIKLOPS} & \w{HJQ}, \w{MNRT}\\
+\w{G} & \w{IRST} & \w{HJKL}, \w{MNOP}, \w{Q}\\
+\w{H} & \w{IJKLOPQS} & \w{MNRT}\\
+\w{K} & \w{L} & \w{MNOP}, \w{QS}, \w{RT}\\
+\w{M} & \w{NOPQRST} & \blank\\
+\w{O} & \w{P} & \w{QS}, \w{RT}\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $x$ is the second member of any of
+$\w{AB},\w{CD},\w{EF},\w{GI},\w{HJ},\w{KL},\w{MN},\w{OP}$,
+replace it by the first member for this table. Both have identical relations to all letters later than the second. The one intervening letter in \w{GI} or \w{HJ} is then absent. For $x\ge\w{Q}$ at most four letters remain.
+
+\subh{Checking the intersections}
+Here is the complete list of $U_{\{y\}}$ for the first five rows. Letters $y$ giving the same set are grouped. For example, when $x=\w{C}$, either \w{G} or \w{I} leaves \w{RST} available.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$x$ & $y\mapsto U_{\{y\}}$ \\ \midrule
+\w{A} & $\w{EF}\mapsto\w{GIKL},\ \w{H}\mapsto\w{IKL},\ \w{J}\mapsto\w{KL},\
+\w{MNOP}\mapsto\blank$\\
+& $\w{Q}\mapsto\w{CD},\ \w{RST}\mapsto\w{CDGI}$\\
+\w{C} & $\w{EF}\mapsto\w{S},\ \w{GI}\mapsto\w{RST},\ \w{HJ}\mapsto\w{QS},\
+\w{KLOP}\mapsto\blank,\ \w{MN}\mapsto\w{QRST}$\\
+\w{E} & $\w{H}\mapsto\w{IKLOPS},\ \w{J}\mapsto\w{KLOPS},\ \w{MN}\mapsto\w{OPS},$\\
+& $\w{Q}\mapsto\w{S},\ \w{R}\mapsto\w{GIS},\ \w{T}\mapsto\w{GI}$\\
+\w{G} & $\w{H}\mapsto\w{IS},\ \w{JQ}\mapsto\w{S},\ \w{KLOP}\mapsto\blank,\
+\w{MN}\mapsto\w{RST}$\\
+\w{H} & $\w{MN}\mapsto\w{OPQS},\ \w{R}\mapsto\w{IS},\ \w{T}\mapsto\w{I}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Intersect the entries for the selected $y$'s, taking at most one from each independent group and requiring them to cross pairwise. The next page gives the resulting bounds.
+
+\newpage
+\hd{3\quad Only one six-letter pattern survives}
+For $d>0$, each entry gives sets containing every possible $U_Y$ for that row and column. A dash means that no such clique $Y$ exists. The numbers in parentheses are upper bounds on the size of a cluster set in any listed set. Column zero gives this bound directly for $U$.
+\begin{center}
+\small
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$x$ & $d=0$ & $d=1$ & $d=2$ & $d=3$ \\ \midrule
+\w{A} & 4 & \w{GIKL}, \w{CDGI} (2) & \w{IKL}, \w{CDGI} (2) & \w{I} (1) \\
+\w{C} & 4 & \w{QRST} (3) & \w{QS}, \w{RST} (3) & \w{S} (1) \\
+\w{E} & 4 & \w{GIS}, \w{IKLOPS} (3) & \w{IS}, \w{OPS} (2) & ---\\
+\w{G} & 4 & \w{IS}, \w{RST} (3) & \w{S} (1) & \blank\ (0)\\
+\w{H} & 4 & \w{IS}, \w{OPQS} (2) & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{Verifying the bounds}
+In a complete multipartite graph a cluster set lies in one part or takes at most one vertex from each part. Two in one part and one in another would give a path on three vertices. The graph on \w{QRST} is itself a path in the order \w{RQTS}. Hence at most three of these letters can be in a cluster set.
+
+For $d=0$ in rows \w{A} and \w{E}, omit the isolated letter \w{B} or \w{F} respectively. What remains is complete multipartite with parts $(\w{CD},\w{GI},\w{KL})$ or $(\w{GIS},\w{KL},\w{OP})$. For \w{C} omit \w{D} and use the path. For \w{H} omit \w{J}. The remaining groups $\w{KL},\w{OP},\w{IQS}$ have all edges between groups. The last group has one edge \w{IQ}. A set using multiple groups must be a clique, of size at most \emph{four} by this argument alone. In fact \w{I} and \w{Q} both cross \w{K} and \w{O}, so a four-clique can occur. It cannot be extended by \w{J}, which crosses \w{I} but neither \w{K} nor \w{O}. This gives the required bound of four.
+
+For $d>0$, the nontrivial entries use the same multipartite rule. In particular \w{IKLOPS} has parts $(\w{IS},\w{KL},\w{OP})$. In the omitted rows \w{K} and \w{O}, $|U|\le1$. For \w{M}, omit the isolated \w{N}. All of \w{OP} cross all of \w{QRST}, so a cluster set on these six letters has size at most three.
+
+\subh{The equality case}
+Adding $1+d$ to the bounds leaves just one way to reach six. In row \w{C}, $d=2$ requires both chosen neighbors to leave all of \w{RST}. Thus one is in \w{GI}, one in \w{MN}. The six letters are one each of $\w{CD},\w{GI},\w{MN}$ and all of $\w{RST}$. No larger cluster set exists.
+
+\newpage
+\hd{3 continued\quad The cost of the surviving pattern}
+Rename the three choices just found \w{C}, \w{G}, \w{M}. Reading (1) gives the restriction
+\[
+                         \w{CGMCGRSTSTRM}.
+\]
+The three crossing letters \w{CGM} form one clique. The interval of \w{M} contains both \w{R} and the crossing pair \w{ST}, and \w{R} in turn contains \w{ST}. The picture shows why three rounds are unavoidable.
+
+\begin{center}
+\begin{tikzpicture}[x=0.94cm,y=0.78cm]
+\foreach \i/\c in {1/C,2/G,3/M,4/C,5/G,6/R,7/S,8/T,9/S,10/T,11/R,12/M}{
+  \node[font=\ttfamily\small] at (\i,0) {\c};
+  \fill[ink] (\i,0.35) circle (1.4pt);
+}
+\foreach \a/\b/\h in {1/4/2.8,2/5/3.4,3/12/4}{
+  \draw[ink,rounded corners=4pt,line width=0.8pt] (\a,.35)--(\a,\h)--(\b,\h)--(\b,.35);
+}
+\draw[sea,rounded corners=4pt,line width=1.3pt] (6,.35)--(6,2.2)--(11,2.2)--(11,.35);
+\foreach \a/\b/\h in {7/9/1.1,8/10/1.55}{
+  \draw[orange!85!black,rounded corners=4pt,line width=1pt] (\a,.35)--(\a,\h)--(\b,\h)--(\b,.35);
+}
+\node[font=\small\sffamily,ink] at (7.5,4.45) {Third round};
+\node[font=\small\sffamily,sea] at (8.5,2.57) {Second round};
+\node[font=\small\sffamily,orange!70!black] at (8.5,-0.65) {First round};
+\end{tikzpicture}
+\end{center}
+
+Indeed, a block containing any one of a crossing clique must contain the whole clique. It must be a repeat, and so cannot also contain a letter that crosses none of the clique. Thus \w{M} can only be removed after \w{R} and both of \w{ST}. Likewise \w{R} can only be removed after \w{ST}, since a block containing \w{R} would otherwise contain a crossing pair that does not cross \w{R}. The three stages on the restriction are
+\[
+ \w{CGMCGRSTSTRM}\ \longrightarrow\ \w{CGMCGRRM}\
+ \longrightarrow\ \w{CGMCGM}\ \longrightarrow\ \varepsilon .
+\]
+Distinct blocks in a round must already be consecutive and disjoint before that round. They cannot use adjacencies made by another deletion in the same round.
+
+\subh{Conclusion for $W$}
+If $|X|\le4$, any nonempty $X$ costs at least one round. For $|X|=5$ Section 1 requires at least two rounds, and for $|X|=6$ the argument above requires at least three. The case $X=\varnothing$ is immediate. Thus $|X|-b\le3$ in (2). This proves $\NI(W)\ge17$ and completes the disproof.
+
+\newpage
+\hd{4\quad When is a saving forced?}
+Put $\sigma(w)=n-\NI(w)$ for a word of size $n$. Two elementary facts will convert the three witnesses into exact minima.
+
+First, restricting a word to a subset of its letters cannot increase $\sigma$. To see this, delete the omitted letters singly and then use a shortest reduction of the restriction. This is also [1, Lemma 3.3] iterated.
+
+Second, let $F(w)$ be the maximum number of letters in a restriction which is a concatenation of blocks. Taking one final round after all other letters have been removed shows
+\[
+                         \sigma(w)\ge F(w)-1. \tag{3}
+\]
+In particular any two letters give one unit of saving. Their restriction has the form \w{AABB}, \w{ABAB} or \w{ABBA}, up to relabeling.
+
+\subh{Lemma}
+If $F(w)\le2$ then $n\le5$. If $F(w)\le3$ then $n\le11$.
+
+\subh{Proof}
+Give each interval its height, the maximum number of members of a strictly nested chain with that interval outermost. Height is at most $F(w)$, since a chain gives a return. Within a given height no two intervals contain one another, so the left and right endpoints increase in the same order.
+
+Suppose $F(w)\le3$. At each height at least two, no pair of intervals can be separated. Two separated intervals of such height would give two separated returns of size two. Hence all intervals at that height meet, by comparing the last left endpoint with the first right endpoint. They form a crossing clique and there are at most three of them.
+
+At height one suppose there are six intervals, numbered by their left endpoints. If 2 ends before 5 starts, then $(1,2)$ and $(5,6)$ give two separated restrictions, each reducible in one round. Their concatenation has size four. Otherwise 2 through 5 are four pairwise crossing intervals. Either outcome contradicts $F(w)\le3$. Hence
+\[
+                          n\le 5+3+3=11.
+\]
+
+When $F(w)\le2$, height two contributes at most two intervals by the same argument. Among four intervals of height one, either 1 ends before 3 starts, giving the singleton 1 followed by the pair $(3,4)$, or 1 through 3 cross pairwise. Thus $n\le3+2=5$.\hfill$\square$
+
+The lemma makes the lower bound on length unconditional. A word of index 17 has size at least 17. By the lemma and (3) it therefore saves at least three letters, so it has size at least 20.
+
+\newpage
+\hd{5\quad Checking the two smaller witnesses}
+Arredondo [1, Table 1 and pp.~42--43] supplies representatives at the earlier square indices. In alphabetical order of first appearance they are
+\[
+  W_5=\w{ABCDBEDAEC},\qquad W_{11}=\w{ABCDEFGHICJFBKIEAJHDKG}.
+\]
+Here the subscripts denote size. We include short checks of the indices for completeness.
+
+\subh{Size five}
+The crossing graph of $W_5$ is a five-cycle. Any four vertices induce a path, so $|X|\le3$. No three letters form a single block, since there is neither a triangle nor an independent triple. The only separated pair is \w{BE}, so there is no three-letter concatenation of blocks either. Thus $\sigma(W_5)=1$.
+
+\subh{Size eleven}
+Use the notation of Section 2. Each entry in the last column is $U_{\{y\}}$ for the corresponding letter of the third column, in order. A dot denotes an empty set.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$x$ & $U$ & $V$ & Available sets, in order \\ \midrule
+\w{A}&\w{BCEFI}&\w{DGHJK}&\w{EFI}, \w{I}, \w{I}, \w{C}, \w{BCF}\\
+\w{B}&\w{CFK}&\w{DEGHIJ}&\w{F}, \w{F}, \w{K}, $\cdot$, $\cdot$, \w{C}\\
+\w{C}&\w{JK}&\w{DEFGHI}&\w{J}, $\cdot$, \w{K}, \w{JK}, \w{J}, $\cdot$\\
+\w{D}&\w{EFHIJ}&\w{GK}&\w{HIJ}, \w{F}\\
+\w{E}&\w{FI}&\w{GHJK}&\w{I}, \w{I}, $\cdot$, \w{F}\\
+\w{F}&\w{K}&\w{GHIJ}&\w{K}, $\cdot$, $\cdot$, $\cdot$\\
+\w{G}&\w{HIJK}&\blank&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each $V$ has no triangle. For $d=2$ the intersection has size at most one. For $d=0$ at most three letters in $U$ can be used. To check the only larger sets, the edge lists on $U$ in rows \w{A}, \w{D}, \w{G} respectively are
+\[
+ \w{BE,BI,CE,CF,CI,FI}\qquad
+ \w{EH,EJ,FH,FI,FJ,IJ}\qquad
+ \w{HK,IJ,JK}.
+\]
+Every four letters there contain an induced path of length two. Thus $|X|\le5$, with equality only for $d=1$ and the three restrictions
+\[
+ \w{ADEFIFIEAD},\qquad \w{ABCFCFBKAK},\qquad \w{DGHIJIJHDG}.
+\]
+All need three rounds. Each has an inner crossing pair, then a doubled letter enclosing it, then an outer crossing pair, as in Section 3.
+
+A single round removes at most three letters in the projection. There is no four-clique or nested chain of four, as seen from $V$ and the word. The only separated pairs are \w{BK}, \w{CJ}, \w{CK}, \w{FK}. A right block containing \w{J} leaves only \w{C} on the left. With just \w{K} on the right, \w{BCF} cannot all form one block. So $|X|-b\le2$, with equality by keeping \w{ABC} for a final return.
+
+\newpage
+\hd{6\quad The first seventeen minima}
+By the lemma and (3), every word with at least 2, 6 or 12 letters saves at least 1, 2 or 3 steps, respectively. Consequently, the minimum possible size for an index in each row below is bounded below by the displayed $m(k)$. For example, if $k\ge10$, a word of index $k$ has at least $k$ letters, hence saves at least two. Its size is therefore at least 12, forcing a third saving.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Index $k$ & $m(k)$ & Restrict this word & Savings\\ \midrule
+1 & 1 & \w{AA} & 0\\
+2--4 & $k+1$ & $W_5$ & 1\\
+5--9 & $k+2$ & $W_{11}$ & 2\\
+10--17 & $k+3$ & $W$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the upper bound take \emph{any} subset of the displayed size in the indicated word. The savings cannot exceed those of the original word, and the lower bounds force equality. This proves the table and hence the theorem.
+
+\subh{A related question}
+Arredondo [2, p.~14] also asks whether a universal constant bounds the number of words of the same nesting index realizing the same circle graph. The answer is negative. For each ordered composition $n=a_1+\cdots+a_j$, concatenate disjoint returns of sizes $a_1,\ldots,a_j$, labeling by first appearance. All have index one and the edgeless graph on $n$ vertices. A return has no proper nonempty prefix which is itself a double occurrence word, so cutting after every completed prefix recovers the composition. This gives $2^{n-1}$ distinct words, still unbounded after identifying reversals.
+
+\subh{Independent calculation}
+The accompanying C++ program evaluates the actual two rules on all $2^{20}$ restrictions of (1). The empty word has cost zero. For each nonempty restriction the cost is one plus the minimum cost of any proper successor. A round removes the union of all blocks because every block lies in a maximal one. The following counts include the empty word.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Saving & 0 & 1 & 2 & 3\\ \midrule
+Restrictions of $W$ & 21 & 2,433 & 103,194 & 942,928\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Python check instead uses the crossing graph and the projected words. Neither program is required by the proof.
+
+\newpage
+\hd{7\quad Sources and scope}
+\raggedright
+\subh{[1] The conjecture and the two smaller examples}
+Ryan C. Arredondo, \emph{Properties of Graphs Used to Model DNA Recombination}. MA thesis, University of South Florida, 21 March 2014. \href{https://digitalcommons.usf.edu/etd/4979/}{University repository, item 4979}.
+\begin{itemize}
+\item Section 3.3, pp.~11--15, defines repeat and return words, maximality, the two operations and the nesting index. Corollary 3.1 and Lemmas 3.2--3.3 are used here. Table 1 appears on p.~16.
+\item Theorem 3.1 characterizes reducibility by rounds using a forbidden configuration of three chords. The necessary part is proved directly in Section 1 above.
+\item Chapter 6, p.~42, Conjecture 1 gives the exact statement addressed here. The examples of sizes 5 and 11 come from the discussion of Question 1 on pp.~42--43. Section 5 checks them independently.
+\end{itemize}
+
+\subh{[2] Earlier version and circle graphs}
+Ryan Arredondo, \emph{Reductions on Double Occurrence Words}, \arx{1311.3543v1}, 13 November 2013. See Definition 6, Table 1, Theorem 1 and Section 4.3.
+
+The last paragraph of p.~13 prints $n-s$, where $s$ counts the positive squares below $n$. This would already contradict the bound $\NI(w)\le |w|/2$ for $n\ge2$. We use the author's explicit plus-sign statement in [1]. The question about sets of words having the same graph and index appears on p.~14.
+
+\subh{[3] Later statement}
+Lukas Nabergall, \emph{Patterns in Words Related to DNA Rearrangements}. MA thesis, University of South Florida, 2017. \href{https://digitalcommons.usf.edu/etd/6912/}{University repository, item 6912}. See Definitions 3.4.1--3.4.4 on pp.~43--44 and the first open question on p.~55.
+
+\subh{Discovery and verification}
+A Boolean satisfiability search over endpoint orders suggested (1). The proof uses only that word, not a solver's assertion about the search space. For computational details and bibliographic context see the directory README. Run \texttt{make check-nesting} for the two independent calculations.
+
+The result concerns the minimum length at fixed nesting index. The pattern recurrence index in [3, Section 3.3] uses different rules. This draft makes no claim about the correct general formula beyond the first failure, or about priority.
+\end{document}

@@ -1,0 +1,48 @@
+Oriented skeletons tested for index two: 8937
+  1122 1 4 4
+  1212 0 2 3
+  1221 0 2 3
+  121323 1 5 7 3
+  121332 1 6 9 4
+  122313 1 6 9 4
+  122331 1 5 7 3
+  123123 0 1 2 1
+  123132 0 2 5 3
+  123213 0 2 5 3
+  123231 0 2 5 3
+  123312 0 2 5 3
+  123321 0 1 2 1
+  12314243 1 5 9 7 2
+  12324134 1 5 9 7 2
+  12324431 1 5 9 7 2
+  12334241 1 5 9 7 2
+  12341324 0 2 7 8 3
+  12344231 0 2 7 8 3
+Index two. Rows give k then counts by number of long components.
+  2 1 8 10
+  3 4 32 56 28
+  4 4 24 50 44 14
+Index three. Rows give k then counts by number of long components.
+  3 1 16 70 70
+  4 32 351 1255 1686 752
+  5 241 2167 7082 10826 7876 2206
+  6 454 3704 12336 21504 20732 10500 2186
+  7 192 1680 6216 12628 15234 10926 4318 726
+Signed skeletons at index three: 157967
+n, index-two count, index-three count
+1 0 0
+2 1 0
+3 12 1
+4 54 48
+5 140 678
+6 284 4453
+7 500 18128
+8 802 55519
+9 1204 141104
+10 1720 314349
+11 2364 634760
+12 3150 1187661
+13 4092 2090698
+14 5204 3501069
+Newton coefficients at n=8 for index three: 55519 85585 87660 59506 25818 6504 726
+Direct insertion matched both counts through n=14.

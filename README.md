@@ -1,49 +1,69 @@
-# math-research · 数学猜想研究手稿
+# Research notes in combinatorics and number theory
 
-[English overview](README.en.md) · [来源与引用范围](SOURCES.md) · [BibTeX](references.bib)
+[Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-这里收录中文数学研究手稿和复核代码。最快的阅读入口是[八个下标的反例](binomial/README.md)。只用三进制借位，就能把一百多亿个可能的下标缩减到八个候选。
+The two main notes address conjectures stated in 2014. One classifies chord diagrams of every size. The other identifies the first failure of a proposed minimum-length formula. Both arguments can be read without running code.
 
-| 问题 | 手稿给出的结果 | 阅读位置 |
-| --- | --- | --- |
-| Chung 猜想 5.2 | 在 $n=10460353935$ 处，实际最大公因数为预测值的三倍。另给出无穷多个反例 | [第 1–2 页](binomial/proof.pdf) |
-| Chung 的偶数问题 | 构造形如 $5\cdot 2^u+2$ 的无穷多个例外，其中 $u\ge 3$ 为奇数 | [第 2 页](binomial/proof.pdf) |
-| Chung 猜想 5.3 | 例外数有幂次界，且 $1\le t\le 3^{105}$ 全部通过有限验证。**一般情形仍未解决** | [证明与证书](ternary/README.md) |
-| Kala–Zindulka 问题 2、3 | 对 $2+\sqrt2$，首个不能实现的表示数为 **3109**。另给出每个次数的满值域构造 | [中英文证明及见证](quadratic/README.md) |
-| Zindulka 问题 4 | 分类共轭小于 1 的二次底。**两根都大于 2 的情形未完成** | [分类表](quadratic/README.md) |
-| Kim–Park 猜想 4.2 | 给出计数比的计算机辅助证明，按颜色数把阈值细分为 12、10、9 | [定理与计算](forest/README.md) |
-| Keith 的双重分拆问题 | 按原文的计算约定，1126 处变号，此后不再变号。计入可选空分拆时分界为 1181 | [中文手稿](partitions/README.md) · [英文证明](partitions/proof.en.md) |
-| Cho 等人问题 4.5 | 两种颜色下，森林的相邻项比值严格递增，树的比值在下标 3、5、7 处下降 | [证明稿](forest/proof.pdf) |
+**Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
 
-**审阅状态**　这些推导、文字与程序由 AI 辅助完成，尚未经独立同行评审。结论针对下列论文的指定版本，不主张优先权。程序核对有限计算，解析延拓、筛法等论证仍需读者审阅。
+## Chord diagrams with exactly two genera
 
-## 复算
+[Read the argument](chord-genus/) · [5-page PDF](chord-genus/proof.pdf) · [Source](chord-genus/proof.tex) · [Checks](chord-genus/checks.txt)
 
-只看数论反例，使用 Python 3.8 或更高版本即可，无需第三方包。
+[Burns, Jonoska and Saito, Conjectures 3.2–3.4](https://arxiv.org/pdf/1410.6148v1#page=5) concern orientable bands attached to the two boundary circles of an annulus. Each end of a band may attach to either circle.
 
-```sh
-python3 binomial/check.py
+**Every diagram with exactly two attainable genera admits genus one.** The key is to choose, for each chord, an arc containing no complete chord. The chosen starts and ends have the same cyclic order. Placing the starts on one circle and the ends on the other then produces one boundary component per chord.
+
+This gives the two possible ranges $\{0,1\}$ and $\{1,2\}$. The proof classifies all diagrams in both cases, including the exceptions at two and four chords. The existence assertion in Conjecture 3.4 requires $n\ge3$, a condition missing in the printed wording. A separate audit covers 5,941 diagrams up to symmetry and 88,911,460 attachments through seven chords.
+
+## The shortest word of nesting index 17
+
+[Read the argument](nesting/) · [9-page PDF](nesting/proof.pdf) · [Source](nesting/proof.tex) · [Checks](nesting/checks.txt)
+
+[Arredondo, Conjecture 1, p. 42](https://digitalcommons.usf.edu/etd/4979/) predicts that a double occurrence word of nesting index $k$ has minimum length $2(k+\lfloor\sqrt{k-1}\rfloor)$. The first failure is $k=17$. The exact minimum length is **40**, against a prediction of 42.
+
+```text
+ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM
 ```
 
-完整复算还需要 GNU Make、支持 C++17 的编译器和 GMP 开发库。在 Debian 或 Ubuntu 上可使用 `make`、`g++`、`libgmp-dev` 和 `python3`。在仓库根目录运行以下命令。
+A reduction in 17 steps is easy to exhibit. The proof that 16 steps cannot suffice uses the crossing graph to limit the letters that can disappear in simultaneous rounds. The paper also proves the formula for every smaller positive index. The direct audit checks all $2^{20}$ restrictions of this word.
+
+## A Lean-checked counterexample
+
+[Mathematical proof](binomial/) · [6-page PDF](binomial/proof.pdf) · [Formal statements and build instructions](formal/)
+
+For [Chung's Conjecture 5.2](https://arxiv.org/pdf/2612.11603v1#page=10), let $P=p^e$ be the largest prime power at most $n$. Write $G(n)$ for the gcd of $\binom nk$ over $n-P<k<P$ with $\gcd(k,n)=1$. At $n=10460353935$ the largest prime power is the prime $p=10460353873$. The conjecture predicts $np$. Lean checks the refutation and the exact value
+
+$$
+G(n)=3np=328257011390784120765.
+$$
+
+The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The infinite families and density arguments in the manuscript have separate mathematical proofs.
+
+## Other manuscripts
+
+| Topic | Result and scope |
+| --- | --- |
+| [Double partitions](partitions/) · [PDF](partitions/proof.pdf) | Keith's reported sign change at 1126 is the last one. Including the optional empty component shifts the crossing to 1181. |
+| [Algebraic bases](quadratic/) · [PDF](quadratic/proof.pdf) | The first missing positive count for powers of $2+\sqrt2$ is 3109. Examples attain all counts in every degree at least two. The full classification for two conjugates above 2 remains open here. |
+| [Rooted forests](forest/) · [PDF](forest/proof.pdf) | Exact palette thresholds and all decreases of successive ratios. [Bunel Horriere, Theorem 1](https://doi.org/10.5281/zenodo.25151000) already proves the uniform Kim–Park inequalities. |
+| [Pattern recurrence index](double-words/) · [PDF](double-words/proof.pdf) | Reproduction of [He's Theorems 1–3](https://doi.org/10.5281/zenodo.24796019). These reductions allow a gap between the two intervals. |
+| [Ternary digits](ternary/) · [PDF](ternary/proof.pdf) | Earlier partial results on Chung's Conjecture 5.3, including a finite certificate through $3^{105}$. The general case remains open here. |
+
+## Reproduce the checks
+
+Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-chord-genus
+make check-nesting
 make check
+make pdf
+make lean
 ```
 
-程序在 `build/` 下写入中间结果，核对[数论输出](binomial/checks.txt)、[三进制输出](ternary/checks.txt)、[森林输出](forest/checks.txt)、[双重分拆输出](partitions/checks.txt)和[代数底输出](quadratic/checks.txt)。森林部分用两种算法逐项比对 18,000 对整数。也可以分别运行 `make check-binomial`、`make check-ternary`、`make check-forest`、`make check-partitions` 或 `make check-quadratic`。
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The eight checks run offline. They test finite claims and implementations.
+- **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
+- **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 
-仓库内的 PDF 可直接阅读。若需从各目录的 `proof.tex` 重建，安装 XeLaTeX、Noto Serif CJK SC 与 Noto Sans CJK SC 字体后运行 `make pdf`。
-
-## 原始问题
-
-[引用说明](SOURCES.md)按页码区分沿用的结果和本仓库所作的推导。每份 PDF 末尾也有独立的文献表。
-
-- Chan-Liang Chung, [On the greatest common divisor of central binomial coefficients with coprime lower and upper indices](https://arxiv.org/abs/2612.11603v1), §5.
-- Eunmi Kim & Seonjeong Park, [Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds](https://arxiv.org/abs/2612.15972v1), Conjecture 4.2.
-- Yunhyung Cho, Eunjeong Lee, Mikiya Masuda & Seonjeong Park, [On the enumeration of Fano Bott manifolds](https://arxiv.org/abs/2106.12788v1), Question 4.5 and Table 1.
-- William J. Keith, [Multisets of partitions, or, double partitions](https://arxiv.org/abs/2612.09320v1), Theorems 17–18 and §5, p. 19.
-- Vítězslav Kala & Mikuláš Zindulka, [Partitions into powers of an algebraic number](https://arxiv.org/abs/2305.16688v2), §4, Questions 2–3.
-- Mikuláš Zindulka, [Counting representations in a rational base with unbounded digits](https://arxiv.org/abs/2612.06707v1), Problem 4.
-
-欢迎在 Issues 中指出问题。请尽量注明文件、页码、对应公式或能复现差异的命令。
+For a correction, please identify the manuscript, page or theorem and the step in question. For citations, include the commit and credit the original problem and any earlier results listed in [SOURCES.md](SOURCES.md).

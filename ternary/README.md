@@ -1,42 +1,38 @@
-# Chung 猜想 5.3 的例外集
+# The exceptional set in Chung's Conjecture 5.3
 
-[中文手稿 · 9 页](proof.pdf) · [LaTeX](proof.tex) · [文献定位](../SOURCES.md) · [复核输出](checks.txt) · [返回总览](../README.md)
+[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Sources](../SOURCES.md) · [Check output](checks.txt) · [Index](../README.md)
 
-设 $n=2^{6t}+2$，$G(n)$ 是中央区间内下标与 $n$ 互素的二项式系数的最大公因数。[Chung 猜想 5.3](https://arxiv.org/pdf/2612.11603v1#page=11) 预言每个正整数 $t$ 都满足 $G(n)=4n$。
+For $n=2^{6t}+2$ let $G(n)$ denote the gcd of central binomial coefficients with lower index coprime to $n$. [Chung's Conjecture 5.3](https://arxiv.org/pdf/2612.11603v1#page=11) predicts $G(n)=4n$ for every positive integer $t$.
 
-| 结论 | 覆盖范围 | 论证 |
+**This earlier manuscript gives partial results. The general case remains unresolved here.** Its asymptotic estimate improves the [earlier density bound](../binomial/proof.pdf). The implied constant gives no test for an individual parameter.
+
+| Result | Scope | Argument |
 | --- | --- | --- |
-| 幂次界 | $1\le t\le X$ 中的例外数为 $O(X^{1-10^{-12}})$ | 第 1–6 页，独立于计算 |
-| 全区间验证 | $1\le t\le 3^{105}$，超过 $10^{50}$ | 第 7–8 页，精确整数证书 |
-| 余类限制 | 更大的潜在例外至多属于模 $3^{105}$ 的 564,112 个余类 | 第 7–8 页的通用部分 |
-| 一类参数 | $6t-1$ 为素数时成立，也给出最小素因子的充分条件 | 第 9 页 |
+| Power saving | $O(X^{1-10^{-12}})$ exceptions up to $X$ | pp. 1–6, no computation |
+| Finite verification | $1\le t\le 3^{105}$, beyond $10^{50}$ | pp. 7–8, integer certificates |
+| Residue restriction | At most 564,112 classes modulo $3^{105}$ can contain larger exceptions | pp. 7–8, universal certificates |
+| Sufficient condition | Prime $6t-1$, or a condition on its least prime factor | p. 9 |
 
-**一般情形仍未解决。** 幂次界改进了[此前的密度估计](../binomial/proof.pdf)，其隐含常数不能用来判断一个特定的参数。
+## How the certificates work
 
-## 为什么不用逐个计算
+Set $M=(64^t-1)/9$. Chung reduces the problem to finding an index $2<k<2^{6t}$ coprime to $n$, of the form $k=c+9m$ with $c=1,2$ and each ternary digit of $m$ at most the corresponding digit of $M$. For example, if digit 1 is nonzero, try $m=3$ and $k=29$. The order of 2 modulo 29 is 28, which cannot divide $2(6t-1)$. Thus 29 is coprime to $n$ for every $t$.
 
-令 $M=(64^t-1)/9$。Chung 证明只需在 $2<k<2^{6t}$ 中找到与 $n$ 互素的 $k=c+9m$，其中 $c=1,2$，且 $m$ 的三进制数字逐位不超过 $M$。例如 $M$ 的三进制第 1 位非零时，可尝试 $m=3$ 和 $k=29$。因为 2 在模 29 下的阶是 28，而 28 不整除 $2(6t-1)$，所以 29 对每个 $t$ 都与 $n$ 互素。
-
-[模式文件](patterns.txt) 的首行是 `1 28`。第一列为从 0 编号的位置，用逗号分隔，允许重复两次。第二列给出候选指数 $E$。从位置还原 $m$，取 $k=9m+1+(m\bmod 2)$，去掉 $E$ 中的因子 2 和 3 得到 $E_0$。验证器逐行检查
+The [pattern file](patterns.txt) begins with `1 28`. The first column lists zero-based digit positions separated by commas, with multiplicity at most two. The second column gives a candidate exponent $E$. Recover $m$ from the positions, set $k=9m+1+(m\bmod 2)$, and remove all factors of 2 and 3 from $E$ to get $E_0$. Both programs check
 
 $$
 2^E\equiv1\pmod k,\qquad \gcd(2^{E_0}+1,k)=1.
 $$
 
-若一个奇素数同时整除 $n,k$，则 2 在该素数下的阶为 $2d$，其中 $d$ 整除 $6t-1$。于是 $d$ 整除 $E_0$ 且商为奇数，与第二个条件矛盾。
+At any odd prime dividing both $n$ and $k$, the order of 2 would be $2d$ with $d$ dividing $6t-1$. Then $d$ divides $E_0$ with odd quotient, contradicting the second test.
 
-26,178 行是搜索时保存的充分条件。搜索枚举至多六个三进制单位，试除小素因子，部分情形用 [SymPy](https://doi.org/10.7717/peerj-cs.103) 的 `factorint` 试分解，再将所得因子幂 $a^j$ 对应的 $(a-1)a^{j-1}$ 相乘作为 $E$ 的候选。保留下来的证书只依赖上面的两个检验，无需相信分解完整，亦不要求找齐所有可用模式。
+The 26,178 rows encode sufficient conditions. The search considered sums of at most six ternary units and tried small prime factors, sometimes using [SymPy](https://doi.org/10.7717/peerj-cs.103) `factorint`. Candidate exponents were products of $(a-1)a^{j-1}$ for putative prime powers $a^j$. Verification uses just the two tests above. Neither a complete factorization nor a complete list of possible patterns is required.
 
-## 复核
+## Reproduction
 
-从仓库根目录运行
+Run `make check-ternary` at the repository root.
 
-```sh
-make check-ternary
-```
+1. [check.py](check.py) verifies every certificate, encodes ternary digits as sets and excludes all low-digit strings containing a universal pattern. For each survivor it recovers $t$ and finds an index directly. It also checks $t\le105$ separately. Run `python3 ternary/check.py` for this pass alone with Python 3.8+.
+2. [audit.cpp](audit.cpp) verifies the same certificates and enumerates whole digits grouped by the highest position. It compares the complete lists and rechecks the interval, gcd and ternary borrows for every witness with GMP.
+3. The temporary file `build/witnesses.txt` uses rows `U t k`. The value `U=-1` marks a small-parameter check. Otherwise $U=M\bmod 3^{105}$. The zero string corresponds to $t=3^{105}$. The file is generated locally and occupies about 60 MB.
 
-1. [check.py](check.py) 逐行验证证书，把三进制位编码成集合，排除所有包含通用模式的低位串。对剩下的每个串求对应的 $t$，再直接寻找合格下标。对 $t\le105$ 另作核验。仅用 Python 3.8+ 标准库即可单独运行 `python3 ternary/check.py`。
-2. [audit.cpp](audit.cpp) 重新验证证书，按最高位分组、直接比较完整数字来独立枚举。程序对比两份完整名单，并用 GMP 重算每个见证的区间、互素性及三进制借位。
-3. 两个程序之间的临时文件 `build/witnesses.txt` 每行按 `U t k` 排列。`U=-1` 表示小参数的单独检查，其余行要求 $U=M\bmod 3^{105}$。全零串对应 $t=3^{105}$。临时文件约 60 MB，无需下载。
-
-算法的独立性限于枚举和复算路径。两套程序使用同一份模式文件和同一项数学归约，全文尚待同行审阅。
+The enumeration and arithmetic implementations are separate. They share the pattern data and the same mathematical reduction.
