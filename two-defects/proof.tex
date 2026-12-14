@@ -1,0 +1,337 @@
+\input{preamble.tex}
+\usepackage{tikz,fancyvrb}
+\definecolor{ochre}{HTML}{AC4C22}
+\paper{Skolem sets\quad / \quad Two missing distances}{Perfect Skolem sets with two missing distances}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\gap}{\mathcal H}
+\newcommand{\td}[1]{\text{\mdseries\ttfamily #1}}
+\newcommand{\rules}[2]{%
+  \begingroup\renewcommand{\baselinestretch}{1.23}%
+  \VerbatimInput[fontsize=\small,firstline=#1,lastline=#2]{two-defects/rules.txt}%
+  \endgroup}
+\newcommand{\legend}{{\color{sea}\rules{1}{1}}\vspace{-10pt}}
+\begin{document}
+\titleblock{Perfect Skolem sets with two missing distances}{A construction for Nordh's Conjecture 9 and the two-defect near-Skolem problem}
+
+Remove two distinct numbers $a,b$ from $1,\ldots,n$. Can one write each remaining number $d$ twice, exactly $d$ places apart, with no blank spaces? This is the existence question for an $(a,b)$-near-Skolem sequence of order $n$. Its length is $2n-4$.
+
+\subh{Theorem}
+Let $1\le a<b\le n$. A word exists if and only if
+\[
+ \boxed{\quad a+b\equiv \lfloor n/2\rfloor\pmod 2\quad}
+\]
+and $(n,a,b)$ is outside the following list.
+\[
+ (3,1,2),\qquad(4,1,3),\qquad(5,1,3),\qquad(6,1,2).
+\]
+The empty word is allowed at $n=2$. A valid word can be produced in $O(n)$ operations on integers of $O(\log n)$ bits.
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=1cm]
+  \foreach \x/\y/\h in {0/7/1.7,3/13/2.55,6/15/2.1,4/12/1.43}
+    \draw[sea,thick] (\x,.27) ..controls + (0,\h) and +(0,\h)..(\y,.27);
+  \foreach \x/\y/\h in {1/2/-.53,5/8/-1.05,9/11/-.7,10/14/-1.3}
+    \draw[ochre,thick] (\x,-.27) ..controls +(0,\h) and +(0,\h)..(\y,-.27);
+  \foreach \v [count=\i from 0] in {7,1,1,10,8,3,9,7,3,2,4,2,8,10,4,9}
+    \node[text=ink,font=\sffamily\bfseries] at (\i,0) {\v};
+\end{tikzpicture}
+
+{\small Order $10$ with $5,6$ missing. Each arc joins equal labels.
+The two copies of $10$ occupy positions $3$ and $13$ with indexing from zero.}
+\end{center}
+
+\subh{The conjectures}
+Nordh [1, p.~5] gives exactly the four exceptional sets. The two congruences for $n$ in that preprint say “mod $n$”. We read them modulo four, as required by the reference to the preceding parity test. This gives equal parity for $a,b$ when $n\equiv0,1\pmod4$ and opposite parity otherwise. Reid [2] and Reid and Shalaby [3, Conjecture 3] propose sufficiency of parity alone. It holds for every $n\ge7$. The four exceptions are already known [1, 4, 5].
+
+\subh{Idea}
+A nested family of pairs realizes an entire progression of odd or even distances. Removing a distance deep inside such a family appears to leave two hard-to-reach holes. The replacement on p.~3 brings both vacancies back near the middle. A fixed table then suffices for every order and both omissions. The proof below includes the table. An accompanying Lean proof checks all orders directly.
+
+\newpage
+\hd{Two obstructions and all small orders}
+
+Let $N=n-2$ and write $D=\set{1,\ldots,n}\setminus\set{a,b}$. A word is equivalent to a partition of the integers $0,\ldots,2N-1$ into pairs, one at each distance in $D$. Write $(i_d,j_d)$ for the pair with $j_d-i_d=d$. The following are the parity test and the full-sum case of the density test in [1, Corollary 7].
+
+\subh{Parity}
+Modulo two, a difference equals a sum. Counting each position once gives
+\[
+ \frac{n(n+1)}2-a-b=\sum_{d\in D} (j_d-i_d)
+    \equiv \sum_{t=0}^{2N-1} t\equiv N\pmod2.
+\]
+Since $N=n-2$, this requires $a+b\equiv n(n-1)/2\equiv\lfloor n/2\rfloor$ modulo two.
+
+\subh{Total distance}
+For each pair use $j_d-i_d\le |j_d-N|+|i_d-N|$. It follows that
+\[
+ \sum_{d\in D}d\le\sum_{t=0}^{2N-1}|t-N|=N^2.
+\]
+The exceptional sets in order of increasing $n$ are
+\[
+ \set{3},\qquad\set{2,4},\qquad\set{2,4,5},\qquad\set{3,4,5,6}.
+\]
+Each has sum $N^2+2$. This proves necessity.
+
+\subh{Sufficiency for $2\le n\le7$}
+The table gives one word for each remaining pair with the required parity. The counts for successive orders are $1,1,1,3,8,12$. They follow by counting the pairs of the required parity and dropping the four exceptions. Every entry is checkable by counting spaces between equal digits and adding one.
+
+\begin{center}\small
+\begin{tabular}{@{}ccl@{\hspace{21mm}}ccl@{}}
+\toprule
+$n$ & $a,b$ & Word & $n$ & $a,b$ & Word\\
+\midrule
+2 & 1,2 & \(\varnothing\) & 6 & 5,6 & \texttt{42324311} \\
+3 & 2,3 & \texttt{11} & 7 & 1,2 & \texttt{7463543765} \\
+4 & 2,4 & \texttt{3113} & 7 & 1,4 & \texttt{7526235736} \\
+5 & 1,5 & \texttt{423243} & 7 & 1,6 & \texttt{7425243753} \\
+5 & 2,4 & \texttt{531135} & 7 & 2,3 & \texttt{7561145764} \\
+5 & 3,5 & \texttt{411242} & 7 & 2,5 & \texttt{7461143763} \\
+6 & 1,4 & \texttt{63523265} & 7 & 2,7 & \texttt{6115346354} \\
+6 & 1,6 & \texttt{52423543} & 7 & 3,4 & \texttt{7262511765} \\
+6 & 2,3 & \texttt{64511465} & 7 & 3,6 & \texttt{7115242754} \\
+6 & 2,5 & \texttt{64113463} & 7 & 4,5 & \texttt{7262113763} \\
+6 & 3,4 & \texttt{62521165} & 7 & 4,7 & \texttt{6352326511} \\
+6 & 3,6 & \texttt{51142524} & 7 & 5,6 & \texttt{7423243711} \\
+6 & 4,5 & \texttt{63113262} & 7 & 6,7 & \texttt{5242354311} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From now on $n\ge8$ and the parity condition holds. We may interchange the names of the two missing distances.
+
+\newpage
+\hd{Replacing one or two nested pairs}
+
+Use local integer positions $[-R,p-1+R]$ with $p\ge1$ and $R\ge0$. For rank $i=1,\ldots,R$, pair $-i$ with $p-1+i$. Its length is $\ell_i=p-1+2i$. The unused positions are $H=[0,p-1]$. All intervals in the proof contain only integers.
+
+\subh{Replacement lemma}
+Choose $1\le A\le R$ and $1\le d\le p$. One can omit $\ell_A$, use $d$ instead and leave the following positions free, where $y$ is the least nonnegative residue of $-A$ modulo $d$.
+\[
+ \gap(p,d,y)=(H\setminus\set{y})\cup\set{p-1+d-y}.
+\]
+One may also leave the reflection of this set under $x\mapsto p-1-x$.
+
+\subh{Proof}
+Fix all pairs outside the rank list
+\[
+ A,\quad A-d,\quad A-2d,\quad\ldots,\quad d-y.
+\]
+Replace the pair of rank $A$ by $(-A,d-A)$. For every other rank in the list translate both ends by $d$. The left ends used by this list, together with the other end of the short pair, are precisely the original left ends and the extra point $y$. Indeed $d-A$ starts the progression of step $d$ ending at $y$. Each translated right end fills the original right end one rank-step $d$ farther out. Only the old right end $p-1+d-y$ of the smallest listed rank becomes free. This also covers a list of length one. Reflection gives the other choice. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.66cm]
+  \foreach \i in {0,...,13}{
+    \pgfmathtruncatemacro{\lab}{\i-5}
+    \node[font=\scriptsize,text=ink] at (\i,1){$\lab$};
+    \draw[ink!12] (\i-.47,-1.45) rectangle (\i+.47,.45);
+  }
+  \foreach \i in {0,3,10,13}\fill[ochre!13] (\i-.45,-.42) rectangle (\i+.45,.42);
+  \foreach \i in {0,3,6,13}\fill[sea!16] (\i-.45,-1.42) rectangle (\i+.45,-.58);
+  \foreach \v [count=\i from 0] in {13,11,9,7,5,.,.,.,.,5,7,9,11,13}
+    \node[text=ink] at (\i,0) {\v};
+  \foreach \v [count=\i from 0] in {3,11,9,3,5,.,7,.,.,5,.,9,11,7}
+    \node[text=ink] at (\i,-1) {\v};
+  \node[anchor=east,font=\small\sffamily,text=ochre] at (-.55,0) {Before};
+  \node[anchor=east,font=\small\sffamily,text=sea] at (-.55,-1) {After};
+\end{tikzpicture}
+
+{\small $p=4$, $R=A=5$, $d=3$. Length $13$ gives way to $3$.
+The pair of length $7$ moves right by three. Vacancies change from $0,1,2,3$ to $0,2,3,5$.}
+\end{center}
+
+\subh{Two omitted ranks}
+Suppose $A<B$. Replace rank $B$ by length $1$ on the left or right. This translates the whole inside, of radius $B-1$, by $f=1$ or $-1$, respectively. Apply the lemma to rank $A$ there with $2\le d\le p$. The final free set is the chosen version of $\gap$ translated by $f$. The outer ranks $i>B$ stay in place. In particular the pattern of vacancies is independent of $B$.
+
+The insertion of a $2$ in a progression with step four by Gu, Zhang and Cao [5, pp.~70--71] motivated this operation. The parameter $d$ allows a step of $2d$ in lengths, and a preceding unit replacement permits a second omission in the same progression.
+
+\newpage
+\hd{Two strips and one extra position}
+
+Put $r=\lfloor n/2\rfloor-3$ and $s=n-6-r$. Thus $1\le r\le s\le r+1$. Arrange two strips $O,E$ and a single position $X$ in one of the following layouts. Normally $O$ uses $(p,R)=(4,r)$ and $E$ uses $(3,s)$. The widths of the strips are $2r+4$ and $2s+3$ including vacancies. Write $O_i=\alpha+i$ and $E_i=\beta+i$ for absolute positions.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Layout & Order & $\alpha$ & $\beta$ & $X$\\
+\midrule
+\td{L} & $X\,O\,E$ & $r+1$ & $2r+s+5$ & $0$\\
+\td{G} & $O\,X\,E$ & $r$ & $2r+s+5$ & $2r+4$\\
+\td{R} & $O\,E\,X$ & $r$ & $2r+s+4$ & $2n-5$\\
+\td{W} & $O\,X\,E$ & $r$ & $2r+s+4$ & $2r+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first three layouts the nested lengths are the odds and evens in $[4,n-3]$, respectively. This follows from $\ell_i=p-1+2i$. Layout \td{W} uses $(5,s-1)$ in $E$ and thus reserves $4$ for later use without changing the physical width. The strips and $X$ partition $[0,2n-5]$ in all layouts.
+
+\subh{Reading the table on pp.~7--9}
+Give each omission a category in the following order. The first three categories represent single lengths, as do the last three.
+\[
+ 1,\quad 2,\quad 3,\quad O\ \text{(middle odd)},\quad
+ E\ \text{(middle even)},\quad A=n-2,\quad B=n-1,\quad C=n .
+\]
+Here “middle” means $[4,n-3]$. Order $a,b$ by these categories, so that for tag \td{OE} the odd one is always $a$. Put $T=s$ if exactly one category is in $A,B,C$, and $T=r$ otherwise.
+
+\subh{Selection}
+In each row of the right tag form the bridge length $k=T+c$. Require $4\le k\le n-3$ and $k\notin\set{a,b}$. Also require every displayed test. Write $m=\min(a,b)$, $u=\min(a,k)$ and $v=\min(b,k)$. For example \td{u6=3,b4=0} means $u\equiv3\pmod6$ and $b\equiv0\pmod4$. A star imposes no extra test. Column \td{P} specifies the layout.
+
+\subh{Action}
+In each strip remove the nested lengths belonging to $\set{a,b,k}$. A dot leaves the strip alone. A triple $(f,e,y)$ applies p.~3 with $d=|e|$ at the smallest removed rank. Use the displayed free set if $e>0$ and its reflection if $e<0$. If $f\ne0$, first use the unit replacement at the larger removed rank. Finally add each closing pair, reading \td{O-1/E2} as $(O_{-1},E_2)$, for example. The first pair uses $X$ and restores $k$.
+
+\newpage
+\hd{Checking a row}
+
+There are three checks. They involve only the fixed entries of a row and residues modulo four or six. In particular no row has to be verified on an infinite sequence of boards.
+
+\subh{1. Cuts}
+For a strip of parameter $p$, count the omitted nested lengths. This must be zero for a dot and $1+\mathbf1_{f\ne0}$ for a triple. For a triple, let $h$ be the smallest of those lengths. Check
+\[
+  h+2y\equiv p-1\pmod{2|e|},\qquad 0\le y<|e|\le p.
+\]
+This is exactly the rank test of p.~3. If $f\ne0$ we also have $|f|=1$ and $|e|\ge2$. The test on $h$ uses only parity for $|e|=1$. For $|e|=2,3$ it uses the printed tests, substituting $T+c$ for $k$.
+
+\subh{2. Sites}
+For a dot take $H$. For a triple delete $y$ from $H$, insert $p-1+|e|-y$, reflect if $e<0$ and translate by $f$. The closing pairs must use these offsets in the two strips and $X$ exactly once each. The lemma guarantees that the offsets are inside their strips.
+
+\subh{3. Lengths}
+Subtract the site coordinates in each pair, right minus left. For $O_i/E_j$ this gives $n-2+j-i$ with one added in layout \td{G}. Within a strip just subtract the offsets. For the first pair the following differences give $T+c$ directly.
+\[
+\begin{array}{c|cccc}
+  \text{pair} & X/O_i & O_i/X & X/E_j & E_j/X\\ \hline
+  \text{layout} & \td{L} & \td{G},\td{W} & \td{G} & \td{R}\\
+  \text{length} & r+1+i & r+4-i & s+1+j & s+3-j
+\end{array}
+\] The remaining differences, together with $|e|$ for each triple and one $1$ for each nonzero $f$, must list
+\[
+  \set{1,2,3,n-2,n-1,n}\setminus\set{a,b}
+\]
+once each, adjoining $4$ for \td{W}. These checks on the table give precisely the desired partition. Here are checks for the ordinary strips and for the widened even strip.
+
+\subh{Row 50}
+Here $a,b$ are middle odd, $m\equiv3\pmod6$, $r\equiv3\pmod4$ and $k=r+3$ is even. The tests give $y=0$ in both strips. In $O$, replacing the larger of $a,b$ by $1$ shifts the inside by $-1$. The other replacement uses $3$. The free offsets are $\set{0,1,2,5}$ in $O$ and $\set{1,2,4}$ in $E$, which has used $2$. The pairs
+\[
+ O_1/X,\qquad O_5/E_4,\qquad O_2/E_2,\qquad O_0/E_1
+\]
+have lengths $r+3,n-2,n-1,n$ as required. For $n=20$ and $a,b=9,15$ the origins are $7,26$ and $X=18$.
+
+\subh{Row 03}
+This is the only wide row. We omit $1,2$ and have $r\equiv4\pmod6$. In $E$ the cut $k=r+2\ge6$ has rank $(r-2)/2\equiv1\pmod3$. Replacing it by $3$ frees $\set{0,1,3,4,5}$. Strip $O$ stays unchanged. The five closing lengths are $k,n-2,n,n-1,4$.
+
+\newpage
+\hd{Why the rows cover every input}
+
+Assign bits $1,0,1,1,0,0,1,0$ to $1,2,3,O,E,A,B,C$ in order. By parity, $T$ is odd for equal bits and even for unequal bits. Indeed the parity of each top length differs from its bit by $n\bmod2$, and $s-r=n\bmod2$ compensates when just one top length is missing.
+
+\subh{All tags except \td{OE}}
+The two tables give the row ranges. In the main column use the printed tests for $T\ge3$. For the last column restrict to the listed rows when $T$ has its least possible value. An entry with a dash between numbers denotes an inclusive range. A slash allows either row subject to its test.
+\begin{center}
+\small
+\begin{tabular}[t]{@{}ccc@{}}
+\toprule
+Tag & Odd $T\ge3$ & $T=1$\\\midrule
+\td{13} & 04--05 & 05\\
+\td{1O} & 06--11 & 09\\
+\td{1B} & 20--23 & 21\\
+\td{2E} & 31--33 & 32/34\\
+\td{2A} & 35 & 35\\
+\td{2C} & 37 & 38\\
+\td{3O} & 39--40 & 40\\
+\td{3B} & 45--46 & 46\\
+\td{OO} & 48--53 & impossible\\
+\td{OB} & 69--71 & 72\\
+\td{EE} & 75--80 & 77\\
+\td{EA} & 81--82 & 82\\
+\td{EC} & 86--87 & 87\\
+\td{AC} & 89 & 89\\
+\bottomrule
+\end{tabular}\qquad\quad
+\begin{tabular}[t]{@{}ccc@{}}
+\toprule
+Tag & Even $T\ge4$ & $T=2$\\\midrule
+\td{12} & 01--03 & 02\\
+\td{1E} & 12--17 & 12/14\\
+\td{1A} & 18--19 & 18\\
+\td{1C} & 24--25 & 26\\
+\td{23} & 27 & 27\\
+\td{2O} & 28--30 & 29\\
+\td{2B} & 36 & 36\\
+\td{3E} & 41--42 & 42/43\\
+\td{3A} & 44 & 44\\
+\td{3C} & 47 & 47\\
+\td{OA} & 66--68 & 67\\
+\td{OC} & 73--74 & 73/74\\
+\td{EB} & 83--84 & 85\\
+\td{AB} & 88 & 88\\
+\td{BC} & 90 & 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each main range the tests list every possible residue or pair of residues of the prescribed parities. Also $1\le c\le4$ except in row 68, where $T\ge4$ and $c=0$. Thus $4\le k\le r+s+3$ and $k$ has opposite parity to any middle omission. For $T=1$ the middle lengths lie in $[4,6]$, with only $4,5$ if $s=1$. Row 34 handles $b=6$ using $k=4$. For $T=2$ row 43 handles $b\equiv2\pmod4$ using $k=4$. All other entries in these last columns satisfy the bounds and avoid the omissions directly.
+
+\subh{Tag \td{OE}}
+Here $T=r$ is even. If $a\ne r+3$, use $k=r+3$. Rows 54, 57, 59, 60, 61 and 63 list all six possibilities for $u\bmod6,b\bmod4$. If $a=r+3$, split according to $r\bmod6$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r\bmod6$ & $k$ & $b\equiv0\pmod4$ & $b\equiv2\pmod4$\\
+\midrule
+$2$ & $r+5$ & 64 & 56\\
+$4$ & $r+1$ & 58 & 62\\
+$0$ & $r+1$ or $r-1$, respectively & 65 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $s\ge2$, and in the last line $r\ge6$. This verifies the bounds on $k$ and completes coverage. Testing a fixed number of rows and then writing one pair per rank and the closing pairs gives the stated time bound. \hfill$\square$
+
+\newpage
+\hd{Construction table \quad / \quad Rows 01--30}
+\legend
+\rules{2}{31}
+
+\subh{Key}
+$T=s$ for one top omission and $T=r$ otherwise. Use $k=T+c$ with $4\le k\le n-3$ and $k\ne a,b$. Both the tag and the tests must match. A dot leaves a strip unchanged. Column \td{P} is the layout on p.~4. The parameters of a triple are $f,e,y$ in that order. See p.~5 for the row checks.
+
+\newpage
+\hd{Construction table \quad / \quad Rows 31--60}
+\legend
+\rules{32}{61}
+
+\subh{Key}
+Write $m=\min(a,b)$, $u=\min(a,k)$ and $v=\min(b,k)$. For example \td{m6=3,T4=3} in row 50 imposes residues $3$ and $3$ modulo $6$ and $4$, respectively. Pairs of the form \td{O-4/E-2} join negative offsets from the two origins. Row 56 gives the example on p.~1.
+
+\newpage
+\hd{Construction table \quad / \quad Rows 61--90}
+\legend
+\rules{62}{91}
+
+\subh{Key}
+In rows 61--65, $a$ is middle odd and $b$ is middle even regardless of their numerical order. In rows 66--74 and 81--87, $T=s$ and the bridge ends in $E$. In rows 75--80, the two omitted even lengths are replaced by $1$ and $2$, and the odd bridge length is replaced by $3$ before being restored.
+
+\newpage
+\hd{Verification, scope and sources}
+
+\subh{Formal verification}
+The development in \href{https://github.com/Yanze6767/math-research/tree/main/formal/MathResearch/Near}{\td{MathResearch.Near}} uses integer coordinates and proves the replacement lemma for arbitrary ranks. It checks fixed site data and affine differences in the Lean kernel, proves the residue cases by integer arithmetic and converts the final packing to a word on a finite interval. The theorem \td{conjecture\_9} uses the original definition in terms of the letters of the word. It makes no assumption about a bound on $n$ or about the correctness of an external program.
+
+\subh{Reproduction}
+The \href{https://github.com/Yanze6767/math-research/tree/main/two-defects}{companion directory} contains the printed table, a constructor and an audit. Run \td{python3 two-defects/construct.py 20 9 15} from the repository root to reproduce row 50. The audit checks all $117\,480$ choices of $(n,a,b)$ with $1\le a<b\le n\le89$. Of these, $58\,714$ have solutions. Counting alternative rows as well, the check expands $81\,853$ row applications for $n\ge8$. A separate exhaustive search checks existence through order 11.
+
+\subh{A finite alternative to the coverage argument}
+Every $k$ lies in $[r-1,r+6]$. For $r\ge42$ choose $30\le r'\le41$ congruent to $r$ modulo 12, with $s'-r'=s-r$ and $n'=r'+s'+6\le89$. Preserve short labels, offsets of top labels from $n$ and offsets in the displayed window from $r$. Map middle omissions below the window in increasing order to the least available integers starting at $4$, strictly increasing with the original residues modulo 12. Both fit by $27$. Above the window work down from $n'-3$ in reverse order. Both fit at or above $n'-26>r'+6$. Hence parity, order, equality and all tests are preserved, including the rank tests on p.~5. Closing differences are fixed, top lengths or $k$ by the coordinate formulas. Thus the finite check also suffices for coverage.
+
+\subh{Methods and scope}
+The rows were found by generating candidate replacements and completing the free sites by search. We used \href{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html}{SciPy's \td{milp} interface to HiGHS} [6] to select a small cover. Neither the construction nor the proof uses optimality. The problem here has exactly two missing distances. The general sufficiency questions in [1, Conjectures 8 and 10] remain outside the argument.
+
+\subh{References}
+{\small
+[1] G. Nordh, \href{https://arxiv.org/pdf/math/0506155v1#page=5}{\emph{Perfect Skolem sets}}, \arx{math/0506155v1} (2005), Corollary 7 and Conjecture 9, pp.~4--5. Journal version in \href{https://doi.org/10.1016/j.disc.2006.12.003}{Discrete Math. 308 (2008), 1653--1664}.
+
+[2] C. Reid, \href{https://hdl.handle.net/20.500.14783/1948}{\emph{Extended near-Skolem type sequences, infinite Skolem sequences, and related topics}}, MSc thesis, Memorial University of Newfoundland (2005), Theorem 6.2 and item 3, pp.~54--55.
+
+[3] C. Reid and N. Shalaby, \href{https://doi.org/10.12988/imf.2006.06076}{\emph{The existence of two new classes of near-Skolem type sequences}}, Int. Math. Forum 1 (2006), 909--932, \href{https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf#page=22}{Conjecture 3, p.~930}.
+
+[4] F. Zhang and H. Cao, \href{https://doi.org/10.1016/j.disc.2023.113556}{\emph{On a conjecture about $(m_1,m_2)$-near-Skolem sequences}}, Discrete Math. 346 (2023), 113556. We use the account in [5, Theorems 1.3 and 1.4, p.~69] for $n\ge3b+1$ and $b-a\le2$ with $a<b$. We did not consult the full text of [4].
+
+[5] K. Gu, F. Zhang and H. Cao, \href{https://ajc.maths.uq.edu.au/download/87/ajc_v87_p068.pdf}{\emph{The existence of $(1,m)$-near-Skolem sequences}}, Australas. J. Combin. 87 (2023), 68--85. See Conjecture 1.1, the construction on pp.~70--71 and Theorem 2.3 on p.~72 for the case $a=1$.
+
+[6] P. Virtanen et al., \href{https://doi.org/10.1038/s41592-019-0686-2}{\emph{SciPy 1.0: fundamental algorithms for scientific computing in Python}}, Nature Methods 17 (2020), 261--272. The linked function documentation above describes the later mixed-integer solver interface.
+}
+\end{document}

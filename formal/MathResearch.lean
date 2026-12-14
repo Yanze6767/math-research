@@ -9,11 +9,24 @@ import MathResearch.Insertion.Examples
 import MathResearch.Insertion.Fast
 import MathResearch.Insertion.Infinite
 import MathResearch.Minimum
+import MathResearch.Near.Nordh
 import MathResearch.Rigid.Positions
 import MathResearch.Skolem.Nordh
 import MathResearch.XRay.Classification
 
 /-! Print the axiom dependencies of each formalized result. -/
+#print axioms MathResearch.Near.replace_left
+#print axioms MathResearch.Near.recipe
+#print axioms MathResearch.Near.Frame.assemble
+#print axioms MathResearch.Near.Scheme.run
+#print axioms MathResearch.Near.table
+#print axioms MathResearch.Near.large
+#print axioms MathResearch.Near.Small.complete
+#print axioms MathResearch.Near.from_pack
+#print axioms MathResearch.Near.necessary
+#print axioms MathResearch.Near.sufficient
+#print axioms MathResearch.Near.conjecture_9
+#print axioms MathResearch.Near.reid_shalaby
 #print axioms MathResearch.XRay.family_two
 #print axioms MathResearch.XRay.turned_two
 #print axioms MathResearch.XRay.low

@@ -1,6 +1,6 @@
 # Lean verification
 
-[Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Two missing distances](../two-defects/formal.md) · [Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,12 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Two missing distances
+
+[Nordh, Conjecture 9 (2005), p. 5](https://arxiv.org/pdf/math/0506155v1#page=5) · [Formal guide](../two-defects/formal.md) · [Proof](../two-defects/proof.pdf)
+
+[`MathResearch.Near.conjecture_9`](MathResearch/Near/Nordh.lean) proves the exact condition for a word with lengths $1,\ldots,n$ except $a,b$. [Necessary](MathResearch/Near/Necessary.lean) gives parity and the total-distance bound. The [replacement lemma](MathResearch/Near/Skip.lean) and [coverage proof](MathResearch/Near/Coverage.lean) supply a word in every admissible case with $n\ge8$. [Small](MathResearch/Near/Small.lean) handles the remaining orders. Build this topic with `lake build MathResearch.Near.Nordh` from `formal/`.
 
 ## Permutation X-rays
 

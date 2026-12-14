@@ -2,9 +2,19 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The main notes address questions from 2005 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
+The main notes address questions from 2005–06 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+
+## Perfect Skolem sets with two missing distances
+
+[Read the construction](two-defects/) · [10-page PDF](two-defects/proof.pdf) · [Source](two-defects/proof.tex) · [Lean proof](two-defects/formal.md) · [Generate a word](two-defects/#try-a-word)
+
+[Nordh, Conjecture 9, p. 5 (2005)](https://arxiv.org/pdf/math/0506155v1#page=5) asks which two numbers $a,b$ can be removed from $1,\ldots,n$ so that each remaining number $d$ occurs twice, exactly $d$ positions apart, with no gaps.
+
+**For every $n\ge7$ the exact condition is $a+b\equiv\lfloor n/2\rfloor\pmod2$.** Below seven there are four known exceptions to sufficiency, all listed by Nordh. This uses modulus four for the two congruences on $n$ in the preprint, as indicated by Corollary 7. It gives the corrected form of [Reid and Shalaby's Conjecture 3 (2006)](https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf#page=22) as well.
+
+A [replacement lemma](two-defects/proof.pdf#page=3) turns arbitrary omissions into a fixed number of free positions near the middle of two strips. [Lean verifies the equivalence](formal/MathResearch/Near/Nordh.lean) at every order. The [linear-time constructor](two-defects/construct.py) uses the same 90 rules as the paper. The [audit](two-defects/checks.txt) checks all 117,480 inputs through order 89.
 
 ## Long runs in unique permutation X-rays
 
@@ -101,6 +111,7 @@ The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The 
 Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-two-defects
 make check-xrays
 make check-skolem
 make check-chord-genus
@@ -115,7 +126,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All fourteen checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All fifteen checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

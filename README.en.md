@@ -2,10 +2,11 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All fourteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All fifteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
+| Two missing distances | [10 pages](two-defects/proof.pdf) | [Existence and construction](two-defects/) | [LaTeX](two-defects/proof.tex) |
 | Permutation X-rays | [4 pages](xrays/proof.pdf) | [Counterexamples and uniqueness](xrays/) | [LaTeX](xrays/proof.tex) |
 | Perfect Skolem-type sequences | [6 pages](skolem/proof.pdf) | [Congruence and distance sets](skolem/) | [LaTeX](skolem/proof.tex) |
 | Genus ranges of chord diagrams | [5 pages](chord-genus/proof.pdf) | [Classification](chord-genus/) | [LaTeX](chord-genus/proof.tex) |

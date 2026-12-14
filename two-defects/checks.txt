@@ -1,0 +1,9 @@
+Independent existence searches, n = 2..11: 220
+All unordered omissions, n = 2..89
+  rejected by parity: 58762
+  additional rejections by distance sum: 4
+  words verified for n < 8: 26
+  words verified for n >= 8: 58688
+  row applications verified, including alternatives: 81853
+  distinct rows and categories used: 90 30
+Large orders checked: 100000 100001 100002 100003
