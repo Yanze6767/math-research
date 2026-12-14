@@ -1,6 +1,6 @@
 # Ratios for locally colored rooted forests
 
-[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Check output](checks.txt) · [Sources](../SOURCES.md) · [Index](../README.md)
+[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Check output](checks.txt) · [Sources](../SOURCES.md) · [Index](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 Give every edge of an unlabeled, unordered rooted tree one of $m$ colors. At any vertex the colors on edges to its children may be permuted together, independently of the other vertices. Write $t_n$ and $f_n$ for the numbers of tree and forest classes under these operations and isomorphism, with $f_0=1$.
 

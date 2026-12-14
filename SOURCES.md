@@ -1,6 +1,6 @@
 # Sources and scope of the arguments
 
-[Research index](README.md) · [BibTeX](references.bib)
+[Research index](README.md) · [BibTeX](references.bib) · [Contributions and AI use](AUTHORSHIP.md)
 
 Page numbers refer to printed pages of the cited versions. For theses the PDF viewer may count the front matter separately. This guide identifies the sources of definitions, claims, examples and methods. All manuscripts are AI-assisted drafts without independent peer review.
 
@@ -178,4 +178,4 @@ The [algebraic-base note](quadratic/proof.pdf) treats positive conjugates below 
 - Aaron Meurer et al., [*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103), *PeerJ Computer Science* 3 (2017), e103. SymPy 1.14.0 helped generate ternary candidate exponents. [GNU MP](https://gmplib.org/manual/) provides integer arithmetic for several C++ checks. No discovery tools are needed to rerun the checks.
 - [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) are pinned in [formal/](formal/). Its README gives the exact theorem statements and scope.
 
-AI assisted with the derivations, writing, typesetting, programming and checks. Separate implementations can detect programming errors while sharing a mistaken mathematical premise. When citing these notes, identify the file and commit and cite the original sources for their questions, definitions, theorems and examples.
+Yanze Liu initiated the project. OpenAI Codex developed mathematical arguments, drafted the manuscripts, wrote code and Lean proofs, and ran checks. See the [contribution statement](AUTHORSHIP.md) for the scope of that work and the review status. Separate implementations can detect programming errors while sharing a mistaken mathematical premise. When citing these notes, identify the file and commit and cite the original sources for their questions, definitions, theorems and examples.

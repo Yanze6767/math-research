@@ -1,6 +1,6 @@
 # The first failure of Arredondo's shortest-word conjecture
 
-[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Minimum.lean) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md)
+[Full proof (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Minimum.lean) · [Three witnesses](witnesses.txt) · [Results](checks.txt) · [Sources](../SOURCES.md) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Result.** The minimum length for nesting index 17 is **40**, two characters below the prediction. The conjectured minimum holds at every smaller positive index. This is an AI-assisted draft awaiting independent review.
 

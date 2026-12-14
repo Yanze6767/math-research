@@ -1,6 +1,6 @@
 # Exact distance for gapped pattern moves
 
-[9-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Reference solver](solver.py) · [Checks](checks.txt) · [Sources](../SOURCES.md#exact-distance-for-gapped-pattern-moves) · [All notes](../README.md)
+[9-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Reference solver](solver.py) · [Checks](checks.txt) · [Sources](../SOURCES.md#exact-distance-for-gapped-pattern-moves) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Nabergall's Conjecture 2.2.9 has an affirmative answer in the model of the thesis.** The [Lean theorem](../formal/MathResearch/Distance/Distance.lean) specifies a total function computing the exact distance for arbitrary finite words. These are AI-assisted drafts awaiting independent review.
 

@@ -1,6 +1,6 @@
 # The exceptional set in Chung's Conjecture 5.3
 
-[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Sources](../SOURCES.md) · [Check output](checks.txt) · [Index](../README.md)
+[Manuscript, 9 pages](proof.pdf) · [LaTeX](proof.tex) · [Sources](../SOURCES.md) · [Check output](checks.txt) · [Index](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 For $n=2^{6t}+2$ let $G(n)$ denote the gcd of central binomial coefficients with lower index coprime to $n$. [Chung's Conjecture 5.3](https://arxiv.org/pdf/2612.11603v1#page=11) predicts $G(n)=4n$ for every positive integer $t$.
 

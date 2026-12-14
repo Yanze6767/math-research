@@ -1,8 +1,8 @@
 # Near-Langford sequences of arbitrary defect
 
-**Author** [Yanze Liu](https://github.com/Yanze6767) · **Date** 14 December 2026 · [Proof (PDF)](near-langford/proof.pdf) · [Lean 4](formal/MathResearch/Langford/Nordh.lean) · [Cite this work](#citation-and-license)
+**Project initiated by [Yanze Liu](https://github.com/Yanze6767)** · 14 December 2026 · [Proof (PDF)](near-langford/proof.pdf) · [Lean 4](formal/MathResearch/Langford/Nordh.lean) · [Cite this work](#citation-and-license)
 
-*AI-assisted research draft awaiting independent review.*
+**AI disclosure.** OpenAI Codex developed the construction, drafted the proof, wrote the programs and Lean formalization, and ran the checks. This draft awaits independent review. [Contributions and AI use](AUTHORSHIP.md)
 
 ## Necessary and Sufficient Conditions
 
@@ -29,7 +29,7 @@ $$
 g+1,\ g+3,\ \ldots,\ g+2w-1.
 $$
 
-List the distances $a,\ldots,b$ by parity. Deleting $m$ splits its parity class into two lists. Together with the other class, this gives three progressions, some possibly empty. After reducing one endpoint case, the [proof](near-langford/proof.pdf#page=4) covers the admissible parameters with 104 residue classes in four regions. At each leaf of the classification, the block widths are affine functions of nonnegative integers. Checking their coefficients covers every size in that branch. [Lean verifies both directions](near-langford/formal.md), and an [independent check](near-langford/check.py) verifies the identities for all 1,713 terminal cases.
+List the distances $a,\ldots,b$ by parity. Deleting $m$ splits its parity class into two lists. Together with the other class, this gives three progressions, some possibly empty. After reducing one endpoint case, the [proof](near-langford/proof.pdf#page=4) covers the admissible parameters with 104 residue classes in four regions. At each leaf of the classification, the block widths are affine functions of nonnegative integers. Checking their coefficients covers every size in that branch. [Lean verifies both directions](near-langford/formal.md), and a [separate Python check](near-langford/check.py) verifies the identities for all 1,713 terminal cases.
 
 **Example.** For $(a,m,b)=(3,5,10)$, the seven distances sum to $47$. Both tests pass. In the following word the two copies of $10$ occupy positions 4 and 14.
 
@@ -45,9 +45,9 @@ The [seven-page paper](near-langford/proof.pdf) includes a plain-text attachment
 
 ## Citation and license
 
-**When citing this work, include Yanze Liu and the repository URL.** Identify the manuscript or theorem and the version or commit you used. Credit the authors of the original question and any earlier results you rely on, as documented in [SOURCES.md](SOURCES.md).
+**Credit Yanze Liu as project initiator and include the repository URL.** Identify the manuscript or theorem and the version or commit you used. Credit the authors of the original question and any earlier results you rely on, as documented in [SOURCES.md](SOURCES.md).
 
-> Yanze Liu. *Near-Langford sequences of arbitrary defect*. 14 December 2026. Research manuscript and Lean 4 proof, version 0.1.0. [https://github.com/Yanze6767/math-research](https://github.com/Yanze6767/math-research)
+> *Near-Langford sequences of arbitrary defect*. Research draft and Lean 4 proof developed with OpenAI Codex. Project initiated by Yanze Liu. Version 0.1.0, 14 December 2026. [https://github.com/Yanze6767/math-research](https://github.com/Yanze6767/math-research)
 
 [Download BibTeX for the paper and collection](CITATION.bib) · [Citation File Format](CITATION.cff) · [License and attribution](LICENSE)
 

@@ -1,6 +1,6 @@
 # The first missing count for powers of $2+\sqrt2$
 
-[full manuscript](proof.pdf) · [Fast verifier](audit.cpp) · [Second verifier](check.py) · [Witnesses](examples.txt) · [Repository](../README.md)
+[full manuscript](proof.pdf) · [Fast verifier](audit.cpp) · [Second verifier](check.py) · [Witnesses](examples.txt) · [Repository](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Status.** This AI-assisted draft has not been independently peer reviewed. No priority claim is made. References and attribution are given below.
 

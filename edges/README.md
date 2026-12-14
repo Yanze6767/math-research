@@ -1,6 +1,6 @@
 # A marked edge at the extremes of the genus range
 
-[11-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Analyzer](analyze.py) · [Test results](checks.txt) · [Sources](../SOURCES.md#marked-edges-at-extremal-genera)
+[11-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Analyzer](analyze.py) · [Test results](checks.txt) · [Sources](../SOURCES.md#marked-edges-at-extremal-genera) · [Contributions and AI use](../AUTHORSHIP.md)
 
 [Arredondo's Question 2, p. 43 (2014)](https://digitalcommons.usf.edu/etd/4979/) asks when an edge can retain a specified boundary behavior at an extreme of the genus range. Each letter of the word is a rigid vertex. Each edge has two sides that may lie on **one boundary** or **two distinct boundaries**. There are two rotations at each vertex.
 

@@ -1,6 +1,6 @@
 # A single change of sign for two counts of double partitions
 
-[full manuscript](proof.pdf) · [Reproduction](check.py) · [Independent audit](audit.cpp) · [Results](checks.txt) · [Repository](../README.md)
+[full manuscript](proof.pdf) · [Reproduction](check.py) · [Independent audit](audit.cpp) · [Results](checks.txt) · [Repository](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Status.** AI-assisted research draft. The proof below includes a finite computation. It has not been independently peer reviewed. No claim of priority is intended.
 

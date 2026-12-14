@@ -1,6 +1,6 @@
 # Perfect Skolem-type sequences modulo four
 
-[Six-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proof and definitions](formal.md) · [Direct enumeration](audit.cpp) · [Results](checks.txt) · [Sources](../SOURCES.md#perfect-skolem-type-sequences) · [All notes](../README.md)
+[Six-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proof and definitions](formal.md) · [Direct enumeration](audit.cpp) · [Results](checks.txt) · [Sources](../SOURCES.md#perfect-skolem-type-sequences) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **For every order $n$, the number of perfect Skolem-type sequences is one modulo four.** This is [Gustav Nordh's Conjecture 13, p. 8 of the 2005 preprint](https://arxiv.org/pdf/math/0506155v1#page=8). The [Lean theorem](../formal/MathResearch/Skolem/Nordh.lean) starts with the words themselves. This AI-assisted draft awaits independent review.
 

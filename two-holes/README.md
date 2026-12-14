@@ -1,6 +1,6 @@
 # Two prescribed vacancies in a near-Skolem sequence
 
-[12-page proof](proof.pdf) · [Source](proof.tex) · [Lean scope](formal.md) · [Reproducible counts](checks.txt) · [Citations](../SOURCES.md#two-prescribed-vacancies-and-one-missing-distance)
+[12-page proof](proof.pdf) · [Source](proof.tex) · [Lean scope](formal.md) · [Reproducible counts](checks.txt) · [Citations](../SOURCES.md#two-prescribed-vacancies-and-one-missing-distance) · [Contributions and AI use](../AUTHORSHIP.md)
 
 Given $1\le m\le n$ and $1\le p<q\le 2n$, leave positions $p,q$ empty. Can each remaining distance $d\in[1,n]\setminus\{m\}$ occur once in a matching of the other positions?
 

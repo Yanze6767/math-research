@@ -1,6 +1,8 @@
 # Near-Langford sequences of arbitrary defect
 
-**Yanze Liu** · 14 December 2026 · [Citation and license](../README.md#citation-and-license)
+**Project initiated by Yanze Liu** · 14 December 2026 · [Citation and license](../README.md#citation-and-license)
+
+OpenAI Codex developed the construction, drafted the argument, wrote the programs and Lean proof, and ran the checks. The draft awaits independent review. [Contributions and AI use](../AUTHORSHIP.md)
 
 [Seven-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Constructor](construct.py) · [Check results](checks.txt) · [Sources](../SOURCES.md#near-langford-sequences)
 
@@ -73,4 +75,4 @@ The [Python check](check.py) reads the same trees as the constructor. It verifie
 
 A separate matching search checks all 714 inputs with $1\le n\le9$, $1\le a\le2n+1$ and $a\le m\le a+n$. The construction tests extend through $n=80$, using $1\le a\le\lfloor(n+1)/2\rfloor+2$ for $n>9$. Across these 96,446 inputs, 43,520 full words are checked. The [recorded output](checks.txt) includes position queries at defect $10^{100}$.
 
-This is an AI-assisted research draft awaiting independent review. The [literature notes](../SOURCES.md#near-langford-sequences) describe the search and its limits. No priority claim is made.
+The [literature notes](../SOURCES.md#near-langford-sequences) describe the search and its limits. No priority claim is made.

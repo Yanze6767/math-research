@@ -3,7 +3,7 @@ Licensing and attribution
 Copyright (c) 2026 Yanze Liu (https://github.com/Yanze6767/math-research)
 
 The following licenses apply to different parts of this collection, to the
-extent that the author holds rights in them. The full terms accompany this
+extent that the licensor holds rights in them. The full terms accompany this
 file in LICENSES/.
 
 Research manuscripts and documentation
@@ -33,13 +33,14 @@ notice in all copies or substantial portions of the software.
 
 Academic citation
 
-When citing this work, include both the author's name and the repository
-URL. Identify the specific manuscript or result and the version used.
+When citing this work, credit the project initiator and include the
+repository URL. Identify the manuscript or result and the version used.
 
     Yanze Liu
     https://github.com/Yanze6767/math-research
 
-See CITATION.cff for citation metadata and SOURCES.md for prior work.
+See AUTHORSHIP.md for contributions and AI use, CITATION.cff for software
+citation metadata, and SOURCES.md for prior work.
 
 Scope
 

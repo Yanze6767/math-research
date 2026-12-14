@@ -1,6 +1,6 @@
 # One sign change for double partitions
 
-[Manuscript](proof.pdf) · [Read the proof online](proof.en.md) · [LaTeX](proof.tex) · [Checks](checks.txt) · [All notes](../README.md)
+[Manuscript](proof.pdf) · [Read the proof online](proof.en.md) · [LaTeX](proof.tex) · [Checks](checks.txt) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 A double partition is a partition of an integer together with an ordinary partition of each outer part, called a *rough part*. For $n=3$ the outer partitions $(3)$, $(2,1)$ and $(1,1,1)$ allow three, two and one choices. Distinct rough parts give $a_3=5$, while odd rough parts give $b_3=4$.
 

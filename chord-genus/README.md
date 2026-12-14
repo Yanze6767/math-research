@@ -1,6 +1,6 @@
 # Chord diagrams with exactly two orientable genera
 
-[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proofs and formal model](formal.md) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md)
+[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proofs and formal model](formal.md) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Main result.** Every chord diagram with exactly two attainable genera admits an attachment of genus one. This gives a proposed proof of Conjecture 3.2 of [Burns, Jonoska and Saito](https://doi.org/10.1142/S0218216515500224), followed by a classification for Conjectures 3.3–3.4. The proof works for arbitrary size and uses no finite search.
 

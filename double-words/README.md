@@ -1,6 +1,6 @@
 # Rechecking enumeration by pattern recurrence index
 
-[Manuscript](proof.pdf) · [LaTeX](proof.tex) · [Results](checks.txt) · [All notes](../README.md)
+[Manuscript](proof.pdf) · [LaTeX](proof.tex) · [Results](checks.txt) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Prior solution.** [Zixuan He, Theorems 1–3](https://doi.org/10.5281/zenodo.24796019), posted on 3 December 2026, already proves the results checked here, including the same interval-pair method. This directory is a review and reproduction of those counts. The problem comes from [Tristan Cohen-Rider, Manda Riehl and Kaelin Wang Hu, Conjecture 6.1 and §7](https://arxiv.org/pdf/2612.00880v1#page=15).
 

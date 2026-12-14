@@ -1,6 +1,6 @@
 # The first missing count for powers of $2+\sqrt2$
 
-[Manuscript](proof.pdf) · [Read the proof online](proof.en.md) · [LaTeX](proof.tex) · [Witnesses](examples.txt) · [Checks](checks.txt) · [All notes](../README.md)
+[Manuscript](proof.pdf) · [Read the proof online](proof.en.md) · [LaTeX](proof.tex) · [Witnesses](examples.txt) · [Checks](checks.txt) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 For $\beta>1$ let $b_\beta(\alpha)$ count polynomials with nonnegative integer coefficients whose value at $\beta$ equals $\alpha$. The [example in Kala and Zindulka, Question 2](https://arxiv.org/pdf/2305.16688v2#page=8) asks about the base $2+\sqrt2$.
 

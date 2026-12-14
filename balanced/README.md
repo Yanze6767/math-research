@@ -1,6 +1,6 @@
 # Equal frequencies for two consecutive genera
 
-[Five-page PDF](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](formal.md) · [Local check](check.py) · [Closed-graph audit](audit.cpp) · [Output](checks.txt) · [Source notes](../SOURCES.md#equal-frequencies-for-two-consecutive-genera) · [All notes](../README.md)
+[Five-page PDF](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](formal.md) · [Local check](check.py) · [Closed-graph audit](audit.cpp) · [Output](checks.txt) · [Source notes](../SOURCES.md#equal-frequencies-for-two-consecutive-genera) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 [Ryan C. Arredondo, Conjecture 2, p. 43 (2014)](https://digitalcommons.usf.edu/etd/4979/) asks whether, whenever a simple assembly graph on $n$ vertices has genus range $[m,m+1]$, one can realize both genera equally often on the same number of vertices.
 

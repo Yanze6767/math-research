@@ -1,6 +1,6 @@
 # Perfect Skolem sets with two missing distances
 
-[10-page paper](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Constructor](construct.py) · [Table](rules.txt) · [Audit](check.py) · [Sources](../SOURCES.md#two-missing-distances)
+[10-page paper](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Constructor](construct.py) · [Table](rules.txt) · [Audit](check.py) · [Sources](../SOURCES.md#two-missing-distances) · [Contributions and AI use](../AUTHORSHIP.md)
 
 Remove $a,b$ from $1,\ldots,n$ with $1\le a<b\le n$. Can each remaining number $d$ appear twice, exactly $d$ positions apart, in a word of length $2n-4$?
 

@@ -2,7 +2,7 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All seventeen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+Yanze Liu initiated this project. OpenAI Codex generated substantial parts of the arguments, text, programs and formal proofs. All seventeen English drafts await independent review. See [contributions and AI use](AUTHORSHIP.md).
 
 ## Conjectures from 2005 to 2014
 

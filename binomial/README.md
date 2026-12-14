@@ -1,6 +1,6 @@
 # Eight indices refute Chung's Conjecture 5.2
 
-[Manuscript](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Counterexample.lean) · [Python](check.py) · [Results](checks.txt) · [All notes](../README.md)
+[Manuscript](proof.pdf) · [LaTeX](proof.tex) · [Lean proof](../formal/MathResearch/Counterexample.lean) · [Python](check.py) · [Results](checks.txt) · [All notes](../README.md) · [Contributions and AI use](../AUTHORSHIP.md)
 
 Let $P=p^e$ be the largest prime power at most $n$, put $b=n-P$ and take $G(n)$ to be the gcd of $\binom nk$ over all $b<k<P$ with $\gcd(k,n)=1$. [Chan-Liang Chung, Conjecture 5.2](https://arxiv.org/pdf/2612.11603v1#page=10) predicts $G(n)=np$ for odd $n>2$ that are not prime powers.
 

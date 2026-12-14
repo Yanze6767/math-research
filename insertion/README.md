@@ -1,6 +1,6 @@
 # The nesting index under insertion
 
-[9-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [C++17 implementation](analysis.hpp) · [Audit](audit.cpp) · [Results](checks.txt) · [Sources](../SOURCES.md#the-nesting-index-under-insertion)
+[9-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [C++17 implementation](analysis.hpp) · [Audit](audit.cpp) · [Results](checks.txt) · [Sources](../SOURCES.md#the-nesting-index-under-insertion) · [Contributions and AI use](../AUTHORSHIP.md)
 
 **Two questions from 2013–14.** Arredondo [asked for a faster algorithm](https://arxiv.org/pdf/1311.3543v1#page=7) to compute the nesting index. His [2014 thesis, Question 1 on pp. 42–43](https://digitalcommons.usf.edu/etd/4979/), asks which double occurrence words keep their index under every insertion of a fresh letter twice.
 

@@ -1,6 +1,6 @@
 # Long runs in unique permutation X-rays
 
-[4-page paper](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Enumeration](check.py) · [Results](checks.txt) · [Sources](../SOURCES.md#permutation-x-rays)
+[4-page paper](proof.pdf) · [LaTeX](proof.tex) · [Lean guide](formal.md) · [Enumeration](check.py) · [Results](checks.txt) · [Sources](../SOURCES.md#permutation-x-rays) · [Contributions and AI use](../AUTHORSHIP.md)
 
 A permutation matrix has one 1 in each row and each column. Its X-ray lists the sums on the antidiagonals, from the upper left to the lower right. Its degeneracy is the number of permutations with this list.
 
