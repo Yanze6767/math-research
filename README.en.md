@@ -2,12 +2,13 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All eleven manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All twelve manuscripts are in English. They are AI-assisted drafts awaiting independent review.
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
 | Genus ranges of chord diagrams | [5 pages](chord-genus/proof.pdf) | [Classification](chord-genus/) | [LaTeX](chord-genus/proof.tex) |
 | Equal frequencies for consecutive genera | [5 pages](balanced/proof.pdf) | [Construction and obstruction](balanced/) | [LaTeX](balanced/proof.tex) |
+| Marked edges at extremal genera | [11 pages](edges/proof.pdf) | [Criteria and algorithm](edges/) | [LaTeX](edges/proof.tex) |
 | Minimum length at fixed nesting index | [9 pages](nesting/proof.pdf) | [Counterexample](nesting/) | [LaTeX](nesting/proof.tex) |
 | The nesting index under insertion | [9 pages](insertion/proof.pdf) | [Criterion and algorithm](insertion/) | [LaTeX](insertion/proof.tex) |
 | Exact distance for gapped patterns | [9 pages](distance/proof.pdf) | [Algorithm and classification](distance/) | [LaTeX](distance/proof.tex) |

@@ -1,0 +1,385 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\paper{Topological graph theory\quad / \quad Rigid rotations}{A marked edge at the extremes of the genus range}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\hh}{\operatorname{ht}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\titleblock{A marked edge at the extremes of the genus range}{Two characterizations for Arredondo's Question 2 (2014, p.~43)}
+
+In a ribbon graph the two sides of an edge can lie on one boundary component ($\UU$) or on two distinct components ($\BB$). Changing a cyclic order can alter both the genus and this local type. Arredondo [1] asks which assembly graphs have each of these properties.
+
+\subh{Minimum property}
+For every edge that can have type $\UU$, some rotation of \emph{minimum} genus gives it type $\UU$.
+
+\subh{Maximum property}
+For every edge, some rotation of \emph{maximum} genus gives it type $\BB$.
+
+The rotation may depend on the edge. We use the closed graphs with a transverse Euler circuit of [1, pp.~6--7, 23]. In this circuit each vertex is visited twice. At each vertex the two passages must go straight across, so the four half-edges have two possible cyclic orders, each the reverse of the other. A rotation chooses one at every vertex.
+
+\subh{Results}
+Sections 1--3 give necessary and sufficient conditions using binary matrices read from the circuit. A single recurrence counts both types at every genus. For a word on $n$ letters with interlacement rank $r$, deciding both properties on all edges takes $n\,2^{r^2+O(r+1)}$ operations in the model of Section 4. In particular the time is linear at fixed rank.
+
+There are also short graph descriptions. At minimum genus one, split at isolated letters as in Section 6. Each remaining piece must have all interlacement degrees even or be a clique. At maximum genus two, the only obstruction to the maximum property is a star with at least two leaves after ignoring isolates. Both descriptions are equivalences.
+
+\subh{The properties are independent}
+Write the visits in order as a word, using a different letter for each vertex. Edge $k$ is immediately before visit $k$, starting at zero. The table lists all edges failing each test.
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Word & Genus range & Minimum & Maximum & Outcome\\ \midrule
+\w{ABAB} & $\{1\}$ & none & none & both\\
+\w{ABACBC} & $[1,2]$ & $0,3$ & all six & neither\\
+\w{ABACBDCD} & $[1,2]$ & all except 4 & none & maximum only\\
+\w{ABACBDECDE} & $[2,3]$ & none & all ten & minimum only\\ \bottomrule
+\end{tabular}
+\end{center}
+In particular the closure edge of \w{ABACBC} can be $\UU$ only at genus two. This explains why the minimum in [2, Lemma 14] matters. The earlier wording in [2a, Lemma 3.7(ii)] would give a different prediction. Section 6 extends all four outcomes to every $n\ge5$.
+
+\newpage
+\hd{1\quad Restricting the form at an edge}
+
+Let $x\in\FF^n$ record the local reversals from the cyclic orders
+$(\mathrm{in}_1,\mathrm{in}_2,\mathrm{out}_1,\mathrm{out}_2)$, where subscripts indicate visits. Bands join consecutive positions, including the last to the first. If the boundary has $b$ components, Euler characteristic gives $2g(x)+b=n+2$ [1, Remark 4.1]. Let $\ell_i<r_i$ be the two positions of $i$.
+
+\subh{The unmarked form}
+Over $\FF$ let $A_{ij}$ be one if the two letters alternate and zero otherwise. Put $F_{ij}=[\ell_i<\ell_j<r_i]$, $D_x=\operatorname{diag}(x)$ and $c=A\one$. Use Wang's Euler-interval formula [3, Theorems 5.1--5.3, (8)--(13)]
+\begin{equation}
+ H=A+FA+AF^T,\quad B(x)=H+D_xA+AD_x,\quad
+ M(x)=\begin{pmatrix}0&c^T\\c&B(x)\end{pmatrix},
+ \quad \rk M(x)=2g(x).
+ \tag{1}
+\end{equation}
+Here $M$ is the binary intersection form in the basis consisting of the entire circuit $z$ followed by the intervals $q_i$ going from the first visit of $i$ to the second. To see independence, compare edge coefficients just before and after a visit to $i$. Only $q_i$ changes. There are $n+1$ cycles, the dimension of the cycle space.
+
+\subh{The marked form}
+Write $a_i=[\ell_i< k\le r_i]$ for the marked edge $k$. The coefficient on this edge of a cycle with coordinates $(s,y)$ is $\lambda_k(s,y)=s+a^Ty$. Replacing $q_i$ by $q_i+a_i z$ removes this coefficient from the last $n$ basis elements. With $p\wedge q=pq^T+qp^T$ put
+\begin{equation}
+ B_k(x)=B(x)+a\wedge c,\qquad d_k(x)=\tfrac12\rk B_k(x).
+ \tag{2}
+\end{equation}
+The new matrix still has border $c$. All these forms are alternating.
+
+\subh{Edge lemma}
+For every rotation,
+\begin{equation}
+ \boxed{\qquad\UU\ \Longleftrightarrow\ c\notin\im B_k(x)
+ \ \Longleftrightarrow\ d_k(x)=g(x)-1,\qquad
+ \BB\ \Longleftrightarrow\ d_k(x)=g(x).\qquad}
+ \tag{3}
+\end{equation}
+Indeed the radical is spanned by the projected boundary cycles. Capping all boundary circles gives the closed surface with nondegenerate intersection form and kills exactly their span. Equivalently, the radical consists of edge differences of binary boundary colorings, as checked directly in the Lean proof. Some boundary contains the marked edge an odd number of times exactly in case $\BB$. Thus $\UU$ says $\lambda_k$ vanishes on the radical.
+
+In the new basis this asks if every kernel vector has first coordinate zero. A kernel vector $(1,y)$ exists precisely when $B_k(x)y=c$, since then $c^Ty=y^TB_k(x)y=0$. In that case $(1,y)$ splits off a zero row and column. Otherwise $c$ is nonzero on $\ker B_k(x)$ by symmetry, leaving a kernel of dimension $\dim\ker B_k(x)-1$. This proves (3), using the border argument of [3, Lemma 5.6].\hfill$\square$
+
+\newpage
+\hd{2\quad Two criteria on a list of pairs}
+
+We give a test that quantifies over binary subspaces and partial selections. It requires no input about the genus range or about boundary walks. Factor $A=CJC^T$ with $r=\rk A$ columns in $C$ and $J$ nonsingular alternating. Section 4 gives a construction. For rank zero the space and matrices may have dimension zero.
+
+\subh{Input}
+Use the following form on $\FF^{2r}$ and the rows of Wang's lift [3, Theorem 6.1]
+\[
+ K=\begin{pmatrix}0&J\\J&J\end{pmatrix},\qquad
+ t=(\one^TC,0),\qquad v_i^b=((FC)_i+bC_i,C_i),\quad b\in\FF .
+\]
+For edge $k$ take the list $\mathcal P_k$ of pairs $\{v_i^0+a_i t,v_i^1+a_i t\}$. Also form $\mathcal P_*$ from the unshifted pairs by adding the singleton $\{t\}$. Repeated pairs retain their own indices. For $U\le\FF^{2r}$ let $\hh(U)=\tfrac12\rk(K|_U)$.
+
+\subh{Two subspace parameters}
+For either list $\mathcal P$, define
+\begin{align*}
+ L(\mathcal P)&=\min\{\hh(U): U\text{ contains a member of every entry of }\mathcal P\},\\
+ R(\mathcal P)&=\tfrac12\max\{|I|:\text{one row from each entry indexed by }I
+                  \text{ has nonsingular Gram matrix}\}.
+\end{align*}
+In $R$ the choice is existential and $I$ can be empty. Write $\alpha=L(\mathcal P_*)$ and $\beta=R(\mathcal P_*)$. Finally call $k$ eligible when some binary column $y$ satisfies
+\begin{equation}
+ c^Ty=1,\qquad (H+a\wedge c)y\in\im(D_{Ay}+AD_y).
+ \tag{4}
+\end{equation}
+
+\subh{Theorem 1}
+The minimum property holds exactly when $L(\mathcal P_k)+1=\alpha$ for every eligible $k$. The maximum property holds exactly when $R(\mathcal P_k)=\beta$ for every $k$.
+
+\subh{Proof}
+The Gram matrix of $t,v_i^{x_i}$ is (1) by block multiplication. Adding $a_i t$ to each chosen row leaves their joint span with $t$ unchanged. Without $t$, the shifted Gram matrix is (2). A Gram matrix and the restriction to the span have the same rank by surjectivity onto the span. The least height among full choices equals $L$, since a subspace meeting every entry contains a full choice, and rank is monotone under restriction.
+
+The greatest height equals $R$. A partial choice extends to a full choice. Conversely a rank-$2h$ alternating matrix has a nonsingular principal submatrix of order $2h$. Pivot on two coordinates pairing to one and continue in the alternating Schur complement. Thus $\alpha,\beta$ are the extremal genera and the other two parameters are the extrema of $d_k$.
+
+By (3), eligibility asks whether some $B_k(x)$ has a kernel vector pairing to one with $c$. Expanding $B_k(x)y=0$ gives (4) by the linearization in [3, (18)]. Finally $d_k\in\{g-1,g\}$, so the two required equalities are precisely attainability of the stated types.\hfill$\square$
+
+\newpage
+\hd{3\quad Counting the two types together}
+
+For fixed $k$, compute weights on subspaces. Initialize $w(\{0\})=1$ with all other weights zero. For each pair $p,q$ of $\mathcal P_k$, take a fresh zero table and perform both additions for each old state $U$
+\[
+ w'(U+\langle p\rangle)\mathrel{+}=w(U),\qquad
+ w'(U+\langle q\rangle)\mathrel{+}=w(U).
+\]
+Then replace $w$ by $w'$. Both additions count even if the destinations agree. Wang [3, Theorem 6.1] includes $t$ at the start for the unmarked counts. Here we keep $t$ outside the state throughout.
+
+\subh{Theorem 2}
+At the end, send each weight to a cell in a two-dimensional table $T_k$ by
+\[
+                   U\longmapsto (g,d)=\big(\hh(U+\langle t\rangle),\,\hh(U)\big).
+\]
+The count of type $\BB$ at genus $g$ is $T_k(g,g)$. The count of type $\UU$ is $T_k(g,g-1)$, with negative indices assigned zero. These are the two frequencies of [1, Definition 4.9] after starting the word at $k$.
+
+\subh{Proof}
+Induction on the processed pairs shows that the weight of $U$ counts partial masks spanning exactly $U$. Every extension uses one of the two bits. The Gram calculation and (3) give the two cell formulas on full masks.\hfill$\square$
+
+Thus one can omit the separate test (4). The least occupied row must contain an off-diagonal entry if any row does. The greatest occupied row must contain a diagonal entry. These tests also work with Boolean weights. To reconstruct a witnessing mask one may store a predecessor and the chosen bit whenever a state is first reached.
+
+\subh{Example}
+In \w{ABACBC} the center of the interlacement star is B. The two marked gaps in the picture have different minimum behavior. The dashed chord crosses the other two.
+\begin{center}
+\begin{minipage}{.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=.87]
+\draw[ink!55] (0,0) circle (1.57);
+\foreach \i/\name in {0/A,1/B,2/A,3/C,4/B,5/C} {
+\coordinate (p\i) at ({90-60*\i}:1.57);
+\fill[ink] (p\i) circle (2.6pt);
+\node[ink] at ({90-60*\i}:1.95) {\w{\name}};
+}
+\draw[thick,ink] (p0)--(p2) (p3)--(p5);
+\draw[very thick,sea,dashed] (p1)--(p4);
+\foreach \a/\k in {120/0,60/1}{
+\draw[sea,thick,->] (\a:2.45)--(\a:1.62);
+\node[sea] at (\a:2.83) {$k=\k$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.56\textwidth}
+\centering
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$k$ & $g$ & $\UU$ & $\BB$\\ \midrule
+0 or 3 & 1 & 0 & 4\\
+ & 2 & 4 & 0\\ \midrule
+1, 2, 4 or 5 & 1 & 2 & 2\\
+ & 2 & 4 & 0\\ \bottomrule
+\end{tabular}
+
+\small Each column counts rotations for one fixed gap in its group.
+\end{minipage}
+\end{center}
+Connecting a copy of \w{DEDE} through gap zero now gives range $[2,3]$ by [2, Lemma 14]. The condition in [2a] would predict $[1,3]$. The published lemma already uses the correct condition.
+
+\newpage
+\hd{4\quad Processing all edges at fixed rank}
+
+Here we count operations on dense indices, $O(\log(n+2))$-bit counters and bits. Labels are already paired, or integers in $[1,n]$. We first describe the decision algorithm. Exact frequencies additionally need large-integer arithmetic.
+
+\subh{Constructing a factor}
+Start with no columns. Let $E=A+CJC^T$ be the residual, initially $A$. For a discrepancy $E_{uv}=1$, append the columns $E_{\cdot u},E_{\cdot v}$ to $C$ and append the block $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ to $J$ by direct sum. This adds $E_{\cdot u}\wedge E_{\cdot v}$ to the residual. The two pivot rows and columns vanish, and on the remaining indices we obtain the Schur complement. Its rank is exactly two less. Thus the process stops after $r/2$ pivots, with a factor of the required size.
+
+We need never store $E$. At width $s$, group letters by their rows $C_i$, at most $2^s$ types. At a given type pair the predicted interlacement $C_iJC_j^T$ is constant. Scan endpoints in order. For each type keep one completed interval if any, and a doubly linked list of open intervals in order of opening. At an opening, all completed intervals are disjoint from this interval, so a prediction of one gives a discrepancy.
+
+At a closing, remove the closing interval $i$ from its list. Of the other open intervals, precisely those opened later than $i$ cross it. For a prediction of one check the earliest open interval of that type. For a prediction of zero check the latest. This catches every possible discrepancy, since a pair is either disjoint or examined when its first member closes. Each new column can then be computed entry by entry from four endpoints and the rows of $C$. These scans cost $O(n2^r(r+1)^3)$. Prefix sums of the rows at openings give $FC$ by subtraction and also give $t$.
+
+\subh{Multiplicity and motion}
+All pairs have the form $\{(u,v),(u+v,v)\}$, with at most $4^r$ types. For a type $\{p,q\}$ occurring $m\ge1$ times, the three possibilities add
+\[
+       \langle p\rangle,\quad\langle q\rangle,\quad\langle p,q\rangle
+       \qquad\text{with factors}\qquad 1,\quad1,\quad2^m-2.
+\]
+These count the two constant assignments and the assignments using both bits, after ordering each pair consistently. The rule works also when $p=q$. For support one may cap multiplicities at two after grouping. Advancing $k$ past one visit adds $t$ to just that letter's pair. Two type counters suffice for the update.
+
+\subh{Cost}
+There are at most $4(2r+1)2^{r^2}$ subspaces [3, Theorem 6.1]. Indeed the binary Gaussian coefficient in dimension $j$ is at most $2^{j(2r-j)}/\prod_{i\ge1}(1-2^{-i})$, and the product exceeds $1/4$ by taking the first two terms and bounding the tail by one minus its sum of deficits. Store reduced bases in a binary trie. Each update and rank evaluation costs a polynomial in $r+1$. Running the grouped recurrence afresh at each gap costs $n\,2^{r^2+O(r+1)}$ operations. Exact counts use at most that many additional additions and multiplications on $O(n)$-bit integers.
+
+\newpage
+\hd{5\quad A simultaneous test for maximum genus}
+
+For the second question alone one can use one symbolic kernel for the entire graph. It also gives short certificates on many instances.
+
+\subh{Theorem 3}
+Regard the components of $x$ in (1) as independent indeterminates over $\FF$ and work in the field $\mathbb K=\FF(x_1,\ldots,x_n)$. Let $N$ be a matrix whose columns are a basis of the kernel of $M(x)$ over $\mathbb K$. Then
+\begin{equation}
+ \beta=\tfrac12\rk_{\mathbb K} M(x),\qquad
+ k\text{ passes the maximum test}\quad\Longleftrightarrow\quad (1,a^T)N\ne0.
+ \tag{5}
+\end{equation}
+In particular the maximum property fails at every edge if this symbolic kernel is zero.
+
+\subh{Proof}
+Consider either $M$ or $B_k$. Its rank over $\mathbb K$ is witnessed by a principal submatrix of that order, by alternating elimination. Its determinant is the square of a nonzero Pfaffian. In the matching expansion over characteristic two each variable $x_i$ occurs only on entries incident with $i$. Each matching uses $i$ at most once, so the Pfaffian is multilinear. Such a polynomial is determined by its values on the binary cube by successive interpolation at zero and one. Some binary substitution attains the symbolic rank, and no specialization can increase it. This is the argument of [3, Theorem 7.2] applied also to the shifted form.
+
+Over the field $\mathbb K$ the same change of basis as in Section 1 gives the border dichotomy. The restricted rank equals the full rank if and only if the functional $\lambda_k$ is nonzero on the symbolic kernel. This rank equality says $\max d_k=\beta$, which proves (5). The maxima did not have to be realized by the same substitution in the interpolation step.\hfill$\square$
+
+For an exact test, polynomial identities in (5) must be decided exactly. Operations in a rational function field need not have polynomial bit cost. Evaluating only a few assignments can miss the maximum.
+
+\subh{A sufficient minor test}
+Suppose disjoint sets $S,T$ each have size $\beta$ and $\det A[S,T]=1$. Then the maximum property holds. Indeed the coefficient of $\prod_{i\in S}x_i$ in the principal Pfaffian of $B_k$ on $S\cup T$ is this determinant. Every matching contributing this monomial must pair all of $S$ into $T$. The constant terms, including the shift, do not affect it. This is the complementary-minor calculation of [3, Theorem 8.1]. It gives $\max d_k\ge\beta$ at every edge.
+
+\subh{Genus polynomials}
+Let $P(z)=\sum_x z^{g(x)}$, $Q_k(z)=\sum_x z^{d_k(x)}$ and let $U_k,V_k$ count $\UU,\BB$ by genus. Since $U_k$ has no constant term, (3) gives
+\[
+ P=V_k+U_k,\qquad Q_k=V_k+z^{-1}U_k,\qquad
+ U_k=\frac{z(P-Q_k)}{z-1}.
+\]
+Thus two ordinary rank distributions also recover the two marked distributions.
+
+\newpage
+\hd{6\quad Splitting the word and finding a single boundary}
+
+\subh{Splitting lemma}
+If a letter $x$ interlaces no other letter, rotate the word to $x\,U\,x\,V$. Each of $U,V$ is a double occurrence word, possibly empty. For every fixed rotation the genera of the two closed pieces add. Every edge of either piece keeps its type, with the closure edge represented by two segments when the piece is nonempty. For an empty piece the corresponding loop is always $\BB$.
+
+\subh{Proof}
+Color each boundary independently with a bit. Write $A,B,C,D$ for the pairs of forward and backward colors on the edges just before and after the two visits to $x$, in word order. Along $U$ the sum of the two colors has the same value at $B$ and $C$. Indeed each inner vertex identifies its eight side colors in four pairs. Summing over all its vertices cancels the internal edges. The same argument applies to $D,A$.
+
+The two possible local orders at $x$ impose respectively
+\[
+\begin{array}{llll}
+ A_1=C_2,& C_1=B_1,& B_2=D_1,& D_2=A_2,\\
+ A_1=D_1,& D_2=B_1,& B_2=C_2,& C_1=A_2.
+\end{array}
+\]
+In either row the sum identities give $B=C$ and $D=A$. What remains is one equality between the closed pieces, $A_1=B_2$ or $A_2=B_1$. Exactly half of the pairs of colorings satisfy it, by toggling all bits on one piece. Thus $b=b_U+b_V-1$, with the empty circle assigned two boundary components. Euler characteristic gives the sum of genera. Every coloring on a piece extends across the equality, so the possibility of different colors on an edge is unchanged.\hfill$\square$
+
+Consequently both properties hold exactly when they hold on every piece, separately for each property. An extremal sum requires both summands to be extremal. Repeat the split until no isolated letters remain and discard empty pieces. In particular, inserting adjacent pairs preserves both answers, extending the four examples on the first page. Compare [1, Corollaries 4.3--4.4] and [2, Lemma 12].
+
+\subh{Parity lemma}
+An edge of type $\UU$ occurs somewhere in some rotation if and only if $c\ne0$.
+
+If $c=0$, (3) gives $\BB$ everywhere. Otherwise put the positions on a cycle and let $\tau$ pair equal letters. Draw arrows $i\to\tau(i\pm1)$ modulo $2n$. Positions two apart share an out-neighbor. Some pair of equal letters is at positions of the same parity, since $c_j=r_j-\ell_j-1\bmod 2$. Thus an arrow links the parity classes. The digraph is weakly connected and has equal in- and out-degrees, hence is strongly connected.
+
+Take a shortest directed path from some $i$ to $\tau(i)$, minimizing over $i$. No two internal positions carry the same letter, since a repeat gives a shorter path or a removable circuit. The end letter is absent internally. In the word the path follows ordinary edges, changing visits at each intermediate letter. It starts and returns at position $i$ by distinct edges, since the first and last internal visits would otherwise be mates. At each intermediate letter choose the rotation making the required turn. At the base the two used half-edges are opposite. Choose a half-edge of the other visit and the order taking it to the departure and the return to it. The boundary now traverses its edge in both directions.\hfill$\square$
+
+\newpage
+\hd{7\quad The minimum property in genus one}
+
+\subh{Theorem 4}
+Suppose the minimum genus is at most one. Perform the splits of Section 6. The minimum property holds if and only if, in each remaining piece, either all interlacement degrees are even or the interlacement graph is complete.
+
+\subh{Reduction}
+An all-even piece has only $\BB$ edges. For a clique all letters alternate pairwise, forcing a repeat word after renaming. If the clique order is even every rotation has genus one [1, Theorem 4.2], so the minimum property holds. Odd cliques have all degrees even. This proves sufficiency.
+
+Conversely let a remaining piece have $c\ne0$. Its minimum is at least one by the nonzero border of (1), and hence exactly one by additivity. Every letter interlaces some other letter. By the parity lemma some edge has type $\UU$ somewhere. The minimum property then supplies a rotation giving $\UU$ there at genus one. By (3) its marked matrix is zero.
+
+\subh{Passing one visit}
+Suppose $B_k(x)=0$ and the next visit is to $i$. Write $e_i$ for the coordinate vector and $A_i$ for column $i$ of $A$. Move the mark over this visit and reverse the rotation there. Since $a$ changes by $e_i$, equations (1) and (2) give
+\[
+           B_{k+1}(x+e_i)=e_i\wedge(c+A_i).
+\]
+Its image does not contain $c$. In fact $c$ has even positive weight, so $c\notin\langle e_i\rangle$. If $c$ belonged to $\langle e_i,c+A_i\rangle$, the coefficient of $c+A_i$ would be one and $A_i$ would belong to $\langle e_i\rangle$. This is impossible because $A_i$ is nonzero with zero entry at $i$.
+
+The new edge can therefore be $\UU$. By the minimum property a possibly different rotation makes its marked matrix zero. Iterating around the circuit shows that \emph{every} marked edge has a zero matrix for some rotation.
+
+\subh{Cuts on triangles}
+Choose rotations giving zero just before and after an occurrence of $i$, and let $f$ be their bitwise difference. Subtracting the two equalities gives
+\begin{equation}
+                  A_{jl}(f_j+f_l)=[j=i]c_l+c_j[l=i].
+ \tag{6}
+\end{equation}
+For any odd-degree $l$ and any $i\ne l$, put $j=i$. This forces $A_{il}=1$, so every odd vertex is universal.
+
+There are at least two odd vertices $i,j$. An even vertex $v$ would complete a triangle with them. In (6) for this $i$, we get $f_i+f_j=1$ but $f_i+f_v=f_j+f_v=0$. This contradiction leaves only odd vertices, all universal. The piece is a clique.\hfill$\square$
+
+\subh{Example}
+The word \w{ABABCDECDE} has minimum one, with interlacement graph $K_2\sqcup K_3$. No vertex is isolated. It fails the minimum property even though each connected component separately is a clique. The splits in the theorem matter.
+
+\newpage
+\hd{8\quad The maximum property through genus two}
+
+\subh{Theorem 5}
+Suppose the maximum genus is at most two. The maximum property fails exactly when the nonisolated vertices induce a star $K_{1,m}$ with $m\ge2$.
+
+\subh{Proof}
+For maximum at most one, Wang [3, Theorem 6.5] gives an edgeless graph or one active clique. Here and below active means nonisolated. For an odd clique all degrees are even. For an even clique the maximum is the only genus, and each edge can be $\BB$ by [1, Lemma 4.1]. This last fact follows also by following alternating cycles through a chosen parity of edges as in [2, proof of Lemma 17] or [3, Theorem 5.4].
+
+Now suppose $\beta=2$. If the property fails, Section 5 forces every two-by-two minor on disjoint row and column sets to vanish. Thus for any four distinct vertices
+\[
+                    A_{ij}A_{kl}=A_{ik}A_{jl}=A_{il}A_{jk}.
+\]
+By the graph argument of [3, proof of Theorem 6.5], the active graph is a clique or a star. Indeed two disjoint edges force a four-clique. Comparing any other edge with disjoint edges in that clique makes both its ends adjacent to all other clique vertices. Comparing edges to different clique vertices then joins any two new ends. If there are no disjoint edges, all edges share a vertex or form a triangle. The clique case has maximum at most one.
+
+\subh{Exact counts on a star}
+Splits at isolates keep the connected star intact. Each removed isolate contributes a factor two to the counts on inherited edges. The remaining word, in a suitable cyclic order, is
+\[
+              0\,1\,2\cdots m\,0\,m\cdots 2\,1,\qquad n=m+1 .
+\]
+Each leaf crosses the center and no other leaf, forcing the order on the second side. Put $p=m\bmod 2$, write $a=(a_0,s)$, and let $\one$ now have length $m$. Equations (1)--(2) give
+\[
+ c=(p,\one),\quad B=\begin{pmatrix}0&d^T\\d&0\end{pmatrix},
+ \quad d_i=1+m-i+x_0+x_i\pmod 2.
+\]
+Every $d$ occurs twice. The full form has half-rank one for constant $d$, two otherwise. The marked leaf block is $s\wedge\one$ and the central column below its diagonal is $d+a_0\one+p s$.
+
+For constant $s$ the marked half-rank is zero precisely at $d=a_0\one+p s$, and one otherwise. For nonconstant $s$ the leaf block has rank two with image $\langle s,\one\rangle$. Bordering gives half-rank one when $d$ lies in this span and two otherwise. Thus (3) gives
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Edge & $\UU$ at 1 & $\BB$ at 1 & $\UU$ at 2 & $\BB$ at 2\\ \midrule
+$k=0,1,n,n+1$ (constant $s$) & 2 & 2 & $2^n-4$ & 0\\
+All other $k$ & 0 & 4 & 4 & $2^n-8$\\ \bottomrule
+\end{tabular}
+\end{center}
+The first row always obstructs the maximum property. Summing by genus recovers the unmarked star counts in [3, p.~20].\hfill$\square$
+
+\newpage
+\hd{9\quad Rank two and independent checks}
+
+\subh{Corollary}
+If $r\le2$, the minimum property holds exactly when all degrees are even or there are exactly two active vertices. The maximum property holds exactly when the active graph is not a star with at least two leaves.
+
+Indeed $\beta\le r$ by the lift. When $c\ne0$, rank two gives minimum genus one by [3, Theorem 6.2, (23)]. All active vertices belong to one connected component because two nontrivial components would have total rank at least four. Hence all remain together under splitting. A clique of even order has full binary adjacency rank, since $(I+\one\one^T)^2=I$ in that order. The only possible even clique has size two. Apply Theorems 4 and 5.
+
+\subh{Exhaustive check}
+We compare the recurrence with a direct traversal of boundary cycles. A dart along a band goes to the next dart in cyclic order after reversing across the band. The marked edge has type $\UU$ if its two darts belong to the same orbit. The number of orbits gives the genus by Euler characteristic [3, Section 2]. Word positions are indexed. We identify only renamings.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Words & Both & Minimum only & Maximum only & Neither\\ \midrule
+1 & 1 & 1 & 0 & 0 & 0\\
+2 & 3 & 3 & 0 & 0 & 0\\
+3 & 15 & 12 & 0 & 0 & 3\\
+4 & 105 & 53 & 0 & 24 & 28\\
+5 & 945 & 255 & 45 & 285 & 360\\
+6 & 10\,395 & 1\,421 & 540 & 4\,612 & 3\,822\\ \bottomrule
+\end{tabular}
+\end{center}
+The comparison covers 697\,334 rotations and all 135\,134 choices of marked edge on 11\,464 words. Thus the first examples on page 1 are of least possible order for their outcomes except for the positive example, where we chose the least order with a crossing. Additional tests compare the exact formulas on large stars and on a 5\,000-vertex word of rank two.
+
+\subh{Reproduction}
+From the repository root run
+\begin{center}
+\begin{minipage}{.85\textwidth}
+\ttfamily
+python3 edges/analyze.py ABACBC --counts --witness 1\\
+make check-edges\\
+make lean
+\end{minipage}
+\end{center}
+
+\subh{Formal scope}
+The \href{https://github.com/Yanze6767/math-research/blob/main/edges/formal.md}{Lean development} starts from the equivalence classes of directed edge sides under the local rotations. It verifies (3), the paired rows, the weighted recurrence, Theorem 2 and its two decision tests on all words. It also proves the propagation and triangle arguments in Theorem 4 assuming an initial witness, a genus-one rotation and no isolates. The literature comparisons, cost bounds, symbolic test and other structural arguments are mathematical proofs in this note. The Python program is checked separately.
+
+\newpage
+\hd{10\quad Sources and scope}
+
+\subh{[1] Question and conventions}
+Ryan C. Arredondo, \href{https://digitalcommons.usf.edu/etd/4979/}{\emph{Properties of Graphs Used to Model DNA Recombination}}, MA thesis, University of South Florida, 2014. Question 2 is on p.~43. See pp.~6--7 and 23--25 for the word, rotation and edge conventions, especially Remark 4.1 and Definition 4.5. Lemma 4.1 supplies a rotation with two boundary components at a given edge. Theorem 4.1, pp.~27--28, explains the interest in extremal rotations for gluing. Corollaries 4.3--4.4 concern loops. Definition 4.9 and Theorem 4.2 on p.~32 give the marked counts and the repeat and return examples. Theorem 4.3 treats concatenation.
+
+\subh{[2] Rigid rotations and gluing}
+Dorothy Buck, Egor Dolzhenko, Nataša Jonoska, Masahico Saito and Karin Valencia, \href{https://doi.org/10.37236/3825}{\emph{Genus Ranges of 4-Regular Rigid Vertex Graphs}}, Electronic Journal of Combinatorics \textbf{22}(3) (2015), P3.43. See Lemma 4 on intervals, Lemma 12 on the cross sum, Lemma 14 on p.~11 on connecting a pretzel, Lemma 15 on the planar case and the proof of Lemma 17 on alternating cycles.
+
+\subh{[2a] Version distinction}
+The same authors, \arx{1211.4939v1}, 21 November 2012, Lemma 3.7(ii), p.~11. The preprint asks for some rotation giving a single boundary along the chosen edge. The journal article [2] already replaces this with a minimum-genus rotation. The example in Section 3 illustrates the distinction.
+
+\subh{[3] Binary forms and rotation counts}
+Qihang Wang, \href{https://doi.org/10.5281/zenodo.23434456}{\emph{Genus Ranges and Extremal Rotation Counts of Rigid 4-Regular Graphs}}, v2.0, 17 October 2026. Theorems 5.1--5.3 and 6.1 give the form, the lift, the subspace bound and the weighted recurrence for the ordinary genus spectrum. Theorem 5.4 gives the alternating-edge construction. Lemma 5.6 gives the border identities (17)--(18). Theorems 6.2 and 6.5 give the rank-two and maximum-one classifications. The Pfaffian arguments in Section 5 use Theorems 7.2 and 8.1.
+
+\subh{What changes when the edge is marked}
+The shift of the rows and the two ranks from one state distinguish the two sides of a specified edge. They lead to the two decision criteria, the all-edge computation and the marked counts in this note. In particular the unmarked coefficients alone cannot distinguish gaps zero and one in \w{ABACBC}.
+
+\subh{Status}
+The results concern the graph model of [1] with a specified transverse Euler circuit. No assertion about biological processes is intended. The \href{https://github.com/Yanze6767/math-research/blob/main/SOURCES.md}{source guide} records the literature search and its limitations. This draft makes no priority claim.
+\end{document}

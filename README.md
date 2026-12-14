@@ -2,7 +2,7 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The main notes address questions from 2013–14 about chord diagrams, genus frequencies and double occurrence words. They include a classification of two-value genus ranges, a criterion for equal frequencies, the first failure of a minimum-length formula and an exact algorithm for the nesting index. Each argument can be read without running code.
+The main notes address questions from 2013–14 about chord diagrams, genus frequencies and double occurrence words. They include a classification of two-value genus ranges, a criterion for equal frequencies, two tests for marked edges, the first failure of a minimum-length formula and an exact algorithm for the nesting index. Each argument can be read without running code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
 
@@ -21,6 +21,14 @@ Lean verifies the [two possible ranges](formal/MathResearch/Chord/Two.lean), $\{
 [Construction and obstruction](balanced/) · [5-page PDF](balanced/proof.pdf) · [Source](balanced/proof.tex) · [Lean proof](balanced/formal.md) · [Checks](balanced/checks.txt)
 
 [Arredondo, Conjecture 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) asks when a rigid graph can realize each of two consecutive genera in half its rotations. The answer on $n$ vertices for genera $m,m+1$ is **exactly $m\ge1$ and $n\ge2m+1$**. The construction works at the least possible order. Reversing the rotations at two fixed vertices pairs the two classes. The obstruction at $m=0$ follows from [Wang, Theorem 6.5](https://doi.org/10.5281/zenodo.23434456) and also has a direct boundary-coloring proof. [Lean checks the classification](formal/MathResearch/Rigid/Positions.lean) on double occurrence words of every positive size.
+
+## Marked edges at extremal genera
+
+[Read the argument](edges/) · [11-page PDF](edges/proof.pdf) · [Source](edges/proof.tex) · [Lean proof](edges/formal.md) · [Try a marked edge](edges/#try-a-marked-edge)
+
+[Arredondo, Question 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) asks when one can prescribe the boundary behavior of an edge at minimum or maximum genus. **A single table of two ranks answers both questions and counts the rotations at every genus.** The tests apply separately to each edge. Their four possible outcomes all occur.
+
+[Lean verifies both equivalences](formal/MathResearch/Edge/Question.lean) in the rigid rotation model. The proof shifts the rows of [Wang's binary lift](https://doi.org/10.5281/zenodo.23434456) according to the position of the marked edge. At maximum genus two the only obstruction to the maximum property is a star with at least two leaves after isolated letters are ignored.
 
 ## The shortest word of nesting index 17
 
@@ -79,6 +87,7 @@ Run these commands from the repository root. Each target can run independently.
 ```sh
 make check-chord-genus
 make check-balanced
+make check-edges
 make check-nesting
 make check-insertion
 make check-distance
@@ -88,7 +97,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All eleven checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All twelve checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

@@ -3,6 +3,7 @@ import MathResearch.Chord.Exceptions
 import MathResearch.Chord.Parity
 import MathResearch.Counterexample
 import MathResearch.Distance.Repeat
+import MathResearch.Edge.Clique
 import MathResearch.Insertion.Count
 import MathResearch.Insertion.Examples
 import MathResearch.Insertion.Fast
@@ -36,6 +37,23 @@ import MathResearch.Rigid.Positions
 #print axioms MathResearch.Rigid.refutation
 #print axioms MathResearch.Rigid.word_classification
 #print axioms MathResearch.Rigid.word_zero_case
+#print axioms MathResearch.Rigid.Edge.border_rank
+#print axioms MathResearch.Rigid.Edge.shear_rank
+#print axioms MathResearch.Rigid.Edge.unifacial_iff
+#print axioms MathResearch.Rigid.Edge.cut_rank
+#print axioms MathResearch.Rigid.Edge.cut_handles
+#print axioms MathResearch.Rigid.Edge.gram_rank
+#print axioms MathResearch.Rigid.Edge.Model.state_types
+#print axioms MathResearch.Rigid.Edge.exact_score
+#print axioms MathResearch.Rigid.Edge.Model.frequencies
+#print axioms MathResearch.Rigid.Edge.Model.minimum_iff
+#print axioms MathResearch.Rigid.Edge.Model.maximum_iff
+#print axioms MathResearch.Rigid.Edge.Model.question_two
+#print axioms MathResearch.Rigid.Edge.word_criteria
+#print axioms MathResearch.Rigid.Edge.degree_nonzero
+#print axioms MathResearch.Rigid.Edge.across
+#print axioms MathResearch.Rigid.Edge.all_gaps
+#print axioms MathResearch.Rigid.Edge.clique_of_minimum
 #print axioms MathResearch.Nesting.Word.block_iff_literal
 #print axioms MathResearch.Nesting.Word.round_iff_maximal
 #print axioms MathResearch.Nesting.index_seventeen

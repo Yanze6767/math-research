@@ -26,6 +26,15 @@ The draft derives a cyclic ordering of endpoints, constructs a genus-one attachm
 
 The [manuscript](balanced/proof.pdf) constructs a word at the least possible order for every positive lower genus and gives a two-vertex involution exchanging the genera. The coloring argument in §3 recovers the planar obstruction directly. The rigid graph has one vertex per letter, with two rotations. Burns et al. use four attachments per letter in the annulus model.
 
+## Marked edges at extremal genera
+
+- **Ryan C. Arredondo**, [2014 thesis](https://digitalcommons.usf.edu/etd/4979/), **Question 2, p. 43**. See pp. 6–7, 23–25, Definition 4.5, Lemma 4.1 and Theorem 4.1 on gluing. Corollaries 4.3–4.4 treat loops. Definition 4.9 and Theorem 4.2 on p. 32 give the generalized frequencies for a marked closure edge and the repeat and return examples. Theorem 4.3 treats concatenation.
+- **Dorothy Buck, Egor Dolzhenko, Nataša Jonoska, Masahico Saito and Karin Valencia**, [*Genus Ranges of 4-Regular Rigid Vertex Graphs*](https://doi.org/10.37236/3825), *Electronic Journal of Combinatorics* 22(3) (2015), P3.43. See Lemmas 4, 12, 14, 15 and the proof of Lemma 17. The [2012 version, Lemma 3.7(ii), p. 11](https://arxiv.org/pdf/1211.4939v1#page=11), uses existence at some genus. **The published Lemma 14 already specifies minimum genus.** The example `ABACBC` illustrates why the distinction is necessary.
+- **Qihang Wang**, [v2.0](https://doi.org/10.5281/zenodo.23434456), Theorems 5.1–5.4, Lemma 5.6 and Theorem 6.1. The [proof](edges/proof.pdf) uses Wang's form, border argument, affine mask systems and weighted subspace recurrence. Theorems 6.2 and 6.5 give rank-two counts and the maximum-one classification including the four-vertex argument. Theorems 7.2 and 8.1 supply the multilinear Pfaffian and complementary-minor arguments. The [direct audit](edges/check.py) uses the dart indexing of §2.
+- **Hayden Hunter, Nataša Jonoska and Masahico Saito**, [*Changes in genus ranges of 4-regular graphs by insertions of certain subgraphs*](https://zbmath.org/7953852), *Congressus Numerantium* 232 (2019), 165–188. The bibliographic record and Wang's discussion were available. We could not inspect the full text for overlap with the edge questions.
+
+The [marked recurrence](edges/) shifts exactly the straddling rows and keeps the root separate until the final two rank evaluations. The [Lean guide](edges/formal.md) covers the general table criteria and part of the low-genus classification. The subspace optimization, symbolic kernel criterion, full structural arguments and star counts appear in the manuscript.
+
 ## Minimum length at fixed nesting index
 
 - **Ryan C. Arredondo**, [*Properties of Graphs Used to Model DNA Recombination*](https://digitalcommons.usf.edu/etd/4979/), University of South Florida, MA thesis (2014). The [manuscript](nesting/proof.pdf) uses §3.3, pp. 11–15, for the rules, maximality and nesting index. See Corollary 3.1, Lemmas 3.2–3.3, Table 1 on p. 16 and Theorem 3.1 on the forbidden configuration. **Conjecture 1, p. 42**, is the precise target. The 5- and 11-letter words are Arredondo's examples from pp. 42–43.
@@ -48,7 +57,7 @@ The [manuscript](insertion/proof.pdf) proves the converse to the necessary timin
 
 ## Literature check for the 2014 problems
 
-On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index”, “double occurrence words”, “genus spectrum” and “assembly graphs”. The search located the planar obstruction above. We did not locate an earlier proof of the positive equal-frequency construction, of the two-value chord classification, of the failure of the minimum-length formula, of the polynomial nesting-index algorithm or of the insertion characterization in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
+On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index”, “double occurrence words”, “genus spectrum” and “assembly graphs”. The search located the planar obstruction above. We did not locate an earlier proof of the positive equal-frequency construction, of the two-value chord classification, of the failure of the minimum-length formula, of the polynomial nesting-index algorithm, of the insertion characterization or of both marked-edge criteria in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
 
 ## Exact distance for gapped pattern moves
 

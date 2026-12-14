@@ -1,0 +1,17 @@
+order   words   yes/yes   yes/no   no/yes   no/no
+1   1   1   0   0   0
+2   3   3   0   0   0
+3   15   12   0   0   3
+4   105   53   0   24   28
+5   945   255   45   285   360
+6   10395   1421   540   4612   3822
+Checked 11464 words, 697334 rotations and 135134 marked edges.
+All applicable parity, small-genus and rank-two classifications agree.
+Checked 16 further words at orders 7 through 10 with fixed seed 58939.
+ABAB failing minimum edges [], failing maximum edges [].
+ABACBC failing minimum edges [0, 3], failing maximum edges [0, 1, 2, 3, 4, 5].
+ABACBDCD failing minimum edges [0, 1, 2, 3, 5, 6, 7], failing maximum edges [].
+ABACBDECDE failing minimum edges [], failing maximum edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].
+Witness masks agree with dart cycles through order 4 and on all 20 selected words.
+Checked repeats at orders 2 to 10 and stars at orders 50, 51, 2000 and 2001.
+Checked 10000 edges with 5000 vertices and interlacement rank 2.

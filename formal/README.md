@@ -1,6 +1,6 @@
 # Lean verification
 
-[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -39,6 +39,12 @@ The [formal model guide](../chord-genus/formal.md) relates the boundary rules to
 In `MathResearch.Rigid`, [`word_classification`](MathResearch/Rigid/Positions.lean) proves that there exists a double occurrence word on $n>0$ letters with the requested equal spectrum exactly when $m>0$ and $n\ge2m+1$. The two genera are $m$ and $m+1$. [`word_zero_case`](MathResearch/Rigid/Positions.lean) supplies both the premise and the impossibility of any balanced replacement at every $n\ge3$. The [original implication](MathResearch/Rigid/Arredondo.lean) is proved for positive $m$ and refuted when zero is included.
 
 [`genus_exists_unique`](MathResearch/Rigid/Euler.lean) derives the exact Euler equation for all masks from boundary walks and a binary kernel. [`matched_chain`](MathResearch/Rigid/Pairing.lean) pairs all masks of a family at the smallest possible order. [`pad_count`](MathResearch/Rigid/Padding.lean) extends it to larger orders. [`no_half`](MathResearch/Rigid/Obstruction.lean) excludes a planar fraction of one half. The word `123123` has precisely [two planar and six genus-one masks](MathResearch/Rigid/Three.lean).
+
+## Marked edges at extremal genera
+
+[Arredondo, Question 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) · [Formal model and theorem statements](../edges/formal.md) · [Mathematical proof](../edges/proof.pdf)
+
+[`MathResearch.Rigid.Edge.word_criteria`](MathResearch/Edge/Question.lean) proves both decisions for every word. [`cut_handles`](MathResearch/Edge/AtEdge.lean) detects a single boundary by the loss of one unit of half-rank. [`Model.frequencies`](MathResearch/Edge/Profile.lean) counts the two boundary types using a weighted recurrence. [`clique_of_minimum`](MathResearch/Edge/Clique.lean) gives the structural implication in genus one under the hypotheses stated in the [guide](../edges/formal.md).
 
 ## Arredondo's minimum-length conjecture
 
