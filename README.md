@@ -34,6 +34,14 @@ ABCDEFGHIJKLMNOPDCQIGRSTLKBAPOSFEQJHTRNM
 
 A reduction in 17 steps is easy to exhibit. The proof that 16 steps cannot suffice uses the crossing graph to limit the letters that can disappear in simultaneous rounds. The [Lean theorem `first_failure`](formal/MathResearch/Minimum.lean) verifies the formula for every smaller positive index, the exact minimum at 17 and the failure of the prediction there. A separate direct audit checks all $2^{20}$ restrictions of this word.
 
+## Exact distance for gapped repeats
+
+[Read the argument](distance/) · [9-page PDF](distance/proof.pdf) · [Source](distance/proof.tex) · [Lean proof](distance/formal.md) · [Shortest-path solver](distance/solver.py)
+
+[Nabergall's 2017 thesis, Conjecture 2.2.9, p. 23](https://digitalcommons.usf.edu/etd/6912/) asks for the minimum number of moves between arbitrary words when a move inserts or deletes two equal blocks with a gap. **The exact distance is computable.** A path of any fixed length can be encoded by quadratic word equations. [Lean verifies the total distance function](formal/MathResearch/Distance/Distance.lean), including when no path exists.
+
+The note also [classifies connected components](formal/MathResearch/Distance/Components.lean) for arbitrary gapped pattern families and [characterizes confluence](formal/MathResearch/Distance/Confluence.lean). A finite list of patterns, even with reversal, admits a polynomial-space algorithm. A decidable infinite list can encode the halting problem even on a one-letter alphabet with graph diameter three.
+
 ## A binomial gcd counterexample
 
 [Mathematical proof](binomial/) · [6-page PDF](binomial/proof.pdf) · [Formal statements and build instructions](formal/)
@@ -64,12 +72,13 @@ Run these commands from the repository root. Each target can run independently.
 make check-chord-genus
 make check-balanced
 make check-nesting
+make check-distance
 make check
 make pdf
 make lean
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The nine checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The ten checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

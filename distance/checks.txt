@@ -1,0 +1,11 @@
+Binary endpoints through length four, unordered with repetition
+distance 0 31
+distance 1 40
+distance 2 80
+distance infinity 345
+Validated both directions for 496 pairs.
+'ab' -> 'bbab' -> 'ba'
+'abcabd' -> 'cd'
+'abc' -> 'cbcbabc' -> 'cba'
+'aabbcc' -> 'bbcc' -> 'cc' -> ''
+Prime construction: 4096 mixed gcds against 64 target primes each.

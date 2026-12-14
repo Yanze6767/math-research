@@ -1,0 +1,294 @@
+\input{preamble.tex}
+\paper{Combinatorics on words\quad / \quad Edit distance}{Exact distance for gapped pattern moves}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rep}{\alpha\alpha}
+\newcommand{\rv}{\alpha\alpha^{R}}
+\newcommand{\al}{\Sigma}
+\newcommand{\st}{\al^*}
+\newcommand{\dis}{d_P}
+\newcommand{\seq}[1]{\texttt{#1}}
+\begin{document}
+\titleblock{Exact distance for gapped pattern moves}{Nabergall's Conjecture 2.2.9 and the questions on connected components}
+
+\subh{The problem}
+One move inserts or deletes two equal nonempty blocks, with an arbitrary gap between them. For finite words $u,v$ over a finite or countable alphabet $\al$, is the least number of moves computable? The distance is infinite if there is no path. This is Conjecture 2.2.9 of Lukas Nabergall's 2017 thesis [1, p.~23]. We use its Definitions 2.1.1, 2.1.7 and 2.2.1--2.2.2 throughout. Letters can repeat any number of times. The related paper [2] reports computability for double occurrence words.
+
+\subh{Theorem 1}
+For $P=\{\rep\}$ the exact distance $\dis(u,v)$ is computable, including the value $\infty$. A shortest path can be recovered whenever the distance is finite.
+
+The gap matters. For example, $\seq{ab}\to\seq{bbab}\to\seq{ba}$ inserts two copies of \seq{b} and then deletes the first and last letters. This path is shortest since distinct equal-length words cannot be adjacent.
+
+\hd{Encoding the whole path}
+
+\subh{First check parity}
+Each move preserves the parity of every letter count. Conversely, if all parities match, insert $vv$ at the front of $u$ unless $v=\eps$. In the suffix $vu$ each letter occurs evenly, so delete pairs of identical single letters until only the prefix $v$ remains. Thus it suffices to test
+\[
+                 0\le k\le 1+\frac{|u|+|v|}{2}.
+\]
+This uses the construction of [1, Lemma 2.2.6] directly on the input words.
+
+\subh{Then fix a budget $k$}
+For $k=0$, test equality. For each $i=1,\dots,k$ give move $i$ four fresh word variables and write
+\[
+      A_i=L_i X_i M_i X_i R_i,\qquad B_i=L_i M_i R_i .
+\]
+Choose $(U_i,V_i)=(A_i,B_i)$ for a deletion and $(B_i,A_i)$ for an insertion. For each of the finitely many choices of directions impose
+\[
+       u=U_1,\qquad V_i=U_{i+1}\quad(1\le i<k),\qquad V_k=v. \tag{1}
+\]
+Allow $X_i=\eps$ here. These are precisely padding steps. Deleting them from any solution gives a genuine path of length at most $k$, and any shorter path can be padded.
+
+\textbf{Every variable has exactly two occurrences in the entire system.} A context occurs on both sides of its move, and the repeated block occurs twice on the long side. The intermediate words themselves need no additional variables.
+
+\newpage
+\hd{A terminating test for (1)}
+
+The following is the classical Nielsen transformation for quadratic word equations, also called Levi's method [3, \S3.1, Proposition 3.1]. Here it acts on a whole system. A token is one letter or one variable, regardless of the length later assigned to that variable.
+
+\subh{Search rules}
+Start with (1). Visit each distinct residual system at most once. Discard identities and cancel any common initial token on the two sides of an equation. An empty system accepts. Otherwise select an equation and compare the heads on its two sides.
+
+\begin{enumerate}
+\item If one side is empty, the other head must be a variable $X$ with empty value. Erase $X$ throughout the system. If that head is a letter, abandon the branch.
+\item Different letters cannot match. With a variable $X$ facing a letter $a$, try erasing $X$ or substituting $X\mapsto aX$ everywhere and cancelling the leading $a$ on both sides.
+\item With distinct variables $X,Y$, try erasing either, or substitute $X\mapsto YX$ or $Y\mapsto XY$ everywhere and cancel the new common head.
+\end{enumerate}
+
+The variable on the right of its own substitution names the remaining suffix. Each extension branch expands one variable of multiplicity at most two by one token per occurrence and then cancels two tokens. Even the count of the added token cannot increase. Erasure and direct cancellation only shorten the system. There are finitely many states over the initial token set, even if $\al$ itself is infinite.
+
+\subh{Correctness}
+Any solution of a successor lifts to a solution of its parent by composing with the substitution. In the other direction, follow a given solution. An empty leading variable can be erased. Otherwise the two nonempty initial values are prefixes of the same word, so one is a prefix of the other. Choose the corresponding extension branch. The sum of the lengths of all assigned values decreases there. On direct cancellation or empty erasure it stays fixed while the token count decreases. Discarding an empty identity decreases the number of equations. This lexicographic descent reaches acceptance. A repeated state can always be bypassed.
+
+Starting with empty values at acceptance and composing backwards gives a witness. Testing $k$ in increasing order now proves Theorem~1.
+
+\subh{An explicit size bound}
+Separate the $k+1$ equations by protected markers on both sides. There are $s=|u|+|v|+10k$ tokens in total. With $m$ distinct tokens at most
+$F=(\sum_{i=0}^{s}m^i)^2$ pairs of residual terms are possible. An accepting path without repeated states has fewer than $F$ edges. Each backwards step increases the largest assigned length $b$ to at most $2b+1$. Thus a successful test has a witness with every move variable shorter than $2^F$. The search does not enumerate words up to this bound.
+
+\newpage
+\hd{Components for arbitrary pattern families}
+
+A pattern is a finite list of variables and reversed variables. In an instance, give each variable $x$ a nonempty word $f(x)$, using its reversal for $x^R$. Different variables can receive the same word. Each occurrence is a contiguous block. Each gap, including the two exterior gaps, is arbitrary. Deletion keeps the gaps and removes all these blocks. Insertion is its inverse.
+
+Allow a finite or infinite family $P$. Discard empty patterns, which change nothing. If no pattern remains, every word is isolated. Otherwise let $m(p,x)$ count all occurrences of $x$ and $x^R$ together in $p$, and put
+\[
+             g=\gcd\{m(p,x):p\in P,\ m(p,x)>0\}.
+\]
+For $P=\{\alpha\beta\alpha^R\beta\}$, for example, $g=2$. Two copies of distinct variables contribute the two multiplicities $2,2$ even if their images happen to agree.
+
+\subh{Theorem 2}
+For every such family the exact criterion for a path is
+\[
+     \boxed{\quad \dis(u,v)<\infty\quad\Longleftrightarrow\quad
+                   |u|_a\equiv |v|_a\pmod g\quad\text{for every }a\in\al .\quad} \tag{2}
+\]
+Indeed, each deletion subtracts $\sum_x m(p,x)|f(x)|_a$ occurrences of $a$. This proves necessity. The converse uses the arbitrary gaps in an essential way.
+
+\subh{A batch of one multiplicity}
+Fix $m=m(p,x)>0$. To insert $m$ copies of a letter $a$ at any prescribed sites, use $p$ with $x\mapsto aa$ and all other variables mapped to $a$. Place the $m$ doubled blocks at the prescribed sites in order. All other blocks can be placed immediately before the next doubled block or after the last one. The original word lies entirely in gaps, and repeated sites are allowed.
+
+Now delete an instance of the same pattern with every image equal to $a$. Use all the extra singletons and the first letter of each doubled block. The unused letters go into gaps. Precisely the prescribed $m$ letters remain. Reversal has no effect on this construction. Reversing the two moves removes any $m$ marked copies.
+
+\subh{A batch of size $g$}
+Write $g$ as a finite signed sum of positive multiplicities, with repetitions allowed. Such a sum exists even for an infinite family. The least positive integer generated by the multiplicities under nonnegative subtraction divides each of them by repeated subtraction, and every common divisor divides that integer. It is therefore $g$.
+
+Perform the positive batches first, inserting the $g$ desired letters and any surplus. The prescribed order can be obtained by inserting each batch at its sites relative to the letters already present. Remove the surplus in the negative batches. This realizes arbitrary insertion or deletion of $g$ equal letters.
+
+\newpage
+\hd{Counting components and recognizing confluence}
+
+\subh{Completing the proof of Theorem 2}
+Suppose the counts agree modulo $g$. Choose a word $F$ containing $t_a$ copies of each letter, where
+\[
+                   0\le t_a<g,\qquad t_a\equiv -|u|_a\pmod g.
+\]
+Only finitely many $t_a$ are positive. Both $vF$ and $Fu$ have counts divisible by $g$. From $vFu$ one can clear the prefix $vF$ to reach $u$, or clear the suffix $Fu$ to reach $v$. Each clearing uses the batches just proved. This establishes (2).
+
+\subh{How many components?}
+Each vector of residues with finite support is realized by listing its letters with the specified multiplicities. For $q$ letters there are exactly $g^q$ components. For countably infinitely many letters there is one component if $g=1$, and countably infinitely many if $g>1$.
+
+\subh{Theorem 3}
+Assume $\al$ is nonempty. Call $P$ \emph{confluent} in the sense of [1, Definition 2.1.10] if every deletion sequence starting at a word reducible to $\eps$ leaves a word reducible to $\eps$. Then
+\[
+        P\text{ is confluent}\quad\Longleftrightarrow\quad
+        P\text{ contains a pattern of length }g .
+\]
+Such a pattern necessarily uses one underlying variable, in either orientation at each occurrence.
+
+To see necessity, let $D$ be the set of words reducible to $\eps$. It is closed under insertions, since they can be undone. Confluence says it is also closed under deletions. Thus it is the entire component of $\eps$. By (2), $a^g$ belongs to $D$ for any letter $a$. The first deletion must use a pattern of length at most $g$. Every positive multiplicity is at least $g$, giving the claimed equality and the assertion about one variable.
+
+Conversely, a pattern of length $g$ can delete any $g$ marked copies of a letter by assigning that letter to every variable. Every word with all counts divisible by $g$ therefore reduces to $\eps$. The congruences are preserved by every deletion, proving confluence.
+
+\subh{Reading the question in [1, p.~55]}
+For a finite alphabet and a family containing a nonempty pattern, finiteness of the number of components holds without any confluence hypothesis. For the countably infinite alphabets also allowed in [1, \S1.2], even the confluent family $\{\rep\}$ has infinitely many components. Distinct single letters are already in different components. The empty family is a separate degenerate case.
+
+\newpage
+\hd{Polynomial space for every finite list of patterns}
+
+\subh{Theorem 4}
+Given an explicitly listed finite family $P$ of gapped patterns, possibly using reversal, the threshold problem $\dis(u,v)\le k$ is in PSPACE even with $k$ in binary. The exact distance, including $\infty$, can be computed in polynomial space.
+
+Again discard empty patterns. Handle an empty list, identical endpoints and disconnected pairs directly. Let $L$ be the maximum pattern length and $N=|u|+|v|$. We first show that a connected pair satisfies
+\[
+                                \dis(u,v)\le 4LN. \tag{3}
+\]
+The estimate controls the number of equations needed even for very large input thresholds.
+
+\subh{Counting batches}
+Let $r$ be the smallest positive multiplicity. If $g=r$, one multiplicity gives $g$. Otherwise consider the directed graph on $\mathbb Z/r\mathbb Z$ whose steps add any positive multiplicity. The reachable residues from zero form the subgroup generated by these steps, since each inverse can be realized by repeated addition. In particular $g$ is reachable.
+
+A shortest path to $g$ uses at most $r-1$ steps, since it never repeats a residue. Let $S$ be their sum as integers. Then
+\[
+                    S=g+jr,\qquad 0\le j<L
+\]
+because $S$ is positive and $S\le(r-1)L$. Subtracting $j$ copies of $r$ gives a signed sum for $g$ with at most $2L$ terms. Each term takes two moves by the construction on page~3.
+
+For the word $F$ on page~4, each letter with $t_a>0$ occurs in both endpoints. Thus $|F|\le(g-1)\min(|u|,|v|)$, and the two clearings together require
+\[
+                            \frac{N+2|F|}{g}\le N
+\]
+batches. This proves (3).
+
+\subh{The decision problem}
+Replace $k$ by $\min(k,4LN)$. For distinct endpoints, collapse every fresh letter to one fixed endpoint letter. This letterwise map preserves the endpoints, equality of blocks, nonemptiness and reversal. It therefore suffices to work over the finite endpoint alphabet.
+
+Introduce words $W_0=u,\ldots,W_k=v$. At stage $i$ take the disjunction of $W_{i-1}=W_i$ and all choices of pattern and direction. For $p=s_1\cdots s_\ell$ the two terms for that move are
+\[
+                  Z_0 f(s_1) Z_1 \cdots f(s_\ell) Z_\ell,\qquad Z_0 Z_1\cdots Z_\ell .
+\]
+Equate them to $W_{i-1},W_i$ in the chosen order, using fresh gaps and variable images for each choice. Require each image to belong to the regular language $\al^+$. Use reversal for signed occurrences.
+
+\newpage
+\subh{The external theorem}
+The existential formula has polynomial size. Reversal is the monoid involution fixing the letters and pairing each word variable with its formal reverse. Diekert, Gutiérrez and Hagenah [4, preprint \S4, Theorem~4] explicitly allow fixed constants and regular constraints. Their polynomial-space algorithm decides the formula. Repeating the test for increasing thresholds up to (3) uses the same space, proving Theorem~4. This is an upper bound. It makes no hardness claim for the distance problem.
+
+\hd{A decidable infinite family with uncomputable distance}
+
+\subh{Theorem 5}
+There is a single decidable set of ordinary power patterns, over a one-letter word alphabet, whose graph is connected of diameter three but whose exact distance is uncomputable. Here decidability concerns membership of a finite pattern in a set. The recursively defined pattern structures of [1, Chapter~3] are a separate notion.
+
+\subh{Encoding}
+Identify the word $a^n$ with $n$. A move with pattern $X^d$ changes $n$ by any positive multiple of $d$ in either direction, provided the result is nonnegative. In particular two signed multiples can be applied with the positive ones first.
+
+Fix an effective enumeration of programs on blank input, with program 0 halting at time zero and program 1 running forever. For each $i\ge0$, decode $(e,t)$ by
+\[
+            i=(e+t)(e+t+1)/2+t,\qquad e(i)=e.
+\]
+Let $H_i$ mean that program $e$ first halts at time $t$. This event is decidable by bounded simulation. Partition the primes greater than three computably into three disjoint sequences $(\alpha_i),(\beta_i),(p_i)$, for example by position modulo three. Put
+\[
+ A_i=2p_{e(i)}\beta_i\prod_{j<i}\alpha_j,\qquad
+ B_i=3p_{e(i)}\alpha_i\prod_{j<i}\beta_j .
+\]
+Include $X^{A_i}$ for every $i$, and $X^{B_i}$ exactly when $H_i$ holds. Membership is decidable because $A_i,B_i\ge2^i$, so only finitely many indices need be tested for a given exponent.
+
+\subh{Three steps suffice}
+We have $e(0)=0$, $e(1)=1$ and $\gcd(A_0,A_1)=2$. Also $B_0$ occurs and is odd. Bézout's identity writes any integer difference as a sum of signed multiples of $A_0,A_1,B_0$. Consolidate each coefficient in one move, skipping zero coefficients. Applying the increases first keeps every intermediate length nonnegative.
+
+\subh{Why the halting predicate is undecidable}
+A test on blank input would decide whether program $e$ halts on input $x$, by compiling $x$ into a new program. A program that on input $e$ loops if this test predicts halting of $e$ on $e$, and halts otherwise, contradicts the test on its own index. See [5, \S1] for the diagonal argument.
+
+\newpage
+\subh{Two steps encode halting}
+No exponent divides the prime $p_e$, since each contains a factor 2 or 3. Starting at zero, two moves can reach $p_e$ precisely if two allowed exponents have gcd dividing $p_e$. Necessity follows by taking the signed difference. For sufficiency use Bézout's identity and apply increases first. A zero coefficient is impossible by the one-move observation.
+
+Two $A$'s share 2, and two $B$'s share 3. For mixed pairs the following three cases exhaust the possibilities.
+\[
+\begin{array}{ccl}
+ i<j &\Longrightarrow& \beta_i\mid\gcd(A_i,B_j),\\
+ i>j &\Longrightarrow& \alpha_j\mid\gcd(A_i,B_j),\\
+ i=j &\Longrightarrow& \gcd(A_i,B_i)=p_{e(i)}.
+\end{array}
+\]
+The first two divisors are outside the target sequence. The last equality follows from disjointness of the prime sequences and the strict inequalities in the products. Consequently
+\[
+          \boxed{\quad d_P(\eps,a^{p_e})=
+              \begin{cases}2&\text{if program } e\text{ halts},\\
+                             3&\text{otherwise.}\end{cases}\quad}
+\]
+The known looping program attains distance three. A distance algorithm, even on explicitly written unary words, would decide halting. This proves Theorem~5.
+
+\hd{What changes for strict or literal repeats?}
+
+Here we answer the variants of [1, p.~55] for the single pattern $\rep$. A \emph{strict} occurrence has empty internal gap. A \emph{literal} occurrence has a single letter for $X$. These conditions can be imposed separately or together.
+
+\subh{Strict repeats}
+The component criterion is again parity. Adjacent letters can be interchanged by
+\[
+             ab\ \longrightarrow\ (ba)(ba)ab\ \longrightarrow\ babb\
+                 \longrightarrow\ ba .
+\]
+The first move inserts a square, the next two remove adjacent equal letters. Sorting each endpoint in a fixed order and cancelling pairs therefore connects equal parities through the same square-free list of odd letters. For $n=|u|$ and $m=|v|$, this takes at most $3\binom n2+3\binom m2+(n+m)/2$ moves. System (1) with each $M_i$ omitted remains quadratic, so the same procedure computes the strict distance.
+
+\subh{Strict and literal together}
+The sole operation is $aa\leftrightarrow\eps$. Repeatedly cancel adjacent equal letters. The terminal word is unique. Two available cancellations either commute or overlap in $aaa$ with identical results, so induction on length proves uniqueness. Thus a path exists precisely when the two terminal words agree. In that case deleting down to them and reversing one reduction takes at most $(n+m)/2$ moves. The graph has finite degree over the endpoint alphabet, so bounded breadth-first search computes the minimum.
+
+\newpage
+\hd{An exact formula for literal repeats with gaps}
+
+Label every occurrence in the initial word and keep its identity until deleted. If a path preserves the common subsequence $C$ of original letters, put
+\[
+       D_a=|u|_a-|C|_a,\qquad I_a=|v|_a-|C|_a,\qquad
+       o(C)=\#\{a:D_a\text{ is odd}\}.
+\]
+A common subsequence includes a choice of the preserved positions in both words. When parities match, the exact literal distance with arbitrary gaps is
+\[
+       \boxed{\qquad
+       \min_{C}\left\{\frac{|u|+|v|}{2}-|C|+o(C)\right\} .\qquad}
+\]
+Otherwise it is infinite.
+
+Indeed, let $z_a$ count the newly inserted copies of $a$ that are later deleted. Both $D_a+z_a$ and $I_a+z_a$ are even, so $z_a\ge1$ whenever $D_a$ is odd. Summing the numbers of inserted and deleted letters and dividing by two gives the lower bound.
+
+Conversely, align $u$ and $v$ at the chosen copies of $C$, keeping the unaligned positions disjoint. In each gap place the remaining letters of $u$ followed by those of $v$. Add one surplus copy of each letter counted by $o(C)$. From $u$ insert all missing letters of this merged word in equal pairs. The count to be inserted for each letter is even, and the gaps allow every prescribed site. Now delete the unaligned $u$ positions and the surplus copies, also in equal pairs. This attains the displayed value. In particular, enumerating all common subsequences is a finite algorithm.
+
+\subh{Example}
+For $u=\seq{ab},v=\seq{ba}$ keeping the \seq{a} costs one insertion and one deletion, as on page~1. Keeping neither would cost four moves with that prescribed empty surviving subsequence.
+
+\hd{Verification and scope}
+
+The Lean development in \seq{formal/MathResearch/Distance/} proves Theorem~1 as a total exact function returning a natural number or \seq{none}. It uses all orientations and a structural search depth bounded by $F$, pruning ancestors. It also proves the component and confluence criteria of Theorems~2--3, the finite component count and the infinite-alphabet counterexample. The polynomial-space statement, the undecidability reduction and the restricted variants are separate mathematical arguments.
+
+The Python solver returns paths for Theorem~1. To reduce search, it moves insertions before deletions, as suggested in [1, pp.~23--24]. At a deletion followed by an insertion, superimpose the two sets of deleted and inserted blocks on the common middle word. In each gap place the first set's blocks, then the second set's blocks, preserving both orders. Either set can now be deleted, giving the other endpoint. Swapping successive such pairs orders all the moves.
+
+\newpage
+\hd{Reproducibility and references}
+
+From the repository root, \seq{make check-distance} checks the implementation on every unordered pair, including equal pairs, of binary words of length at most four. For both directions of each finite pair, it verifies each returned edge directly from the two positions and block length. Independent enumeration of intermediate words through length ten supplies two-step witnesses. The lower bounds use parity, equality and direct enumeration of one-step deletions, so they require no cutoff on the size of an intermediate word.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Distance & $0$ & $1$ & $2$ & $\infty$ & Total\\
+\midrule
+Unordered pairs & 31 & 40 & 80 & 345 & 496\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The same test checks the prime incidence calculation for $0\le i,j,e<64$. These are arithmetic consistency checks. The uniform argument in Theorem~5 is what proves undecidability. The reference solver can take substantial time and memory even for short inputs.
+
+\subh{Sources}
+The problem, its conventions and its parity argument come from [1]. The reduction to a quadratic system uses classical word-equation methods [3]. For general finite pattern lists the external decision theorem is [4]. The definitions and conjecture numbers in this note refer to the thesis. The abstract of [2] provides related context. No claim of priority is made.
+
+\begingroup
+\small
+\begin{enumerate}
+\renewcommand{\labelenumi}{[\theenumi]}
+\item L. Nabergall.
+\href{https://digitalcommons.usf.edu/etd/6912/}{\emph{Patterns in Words Related to DNA Rearrangements}}.
+MA thesis, University of South Florida, 2017. See \S1.2, pp.~6--7, \S\S2.1--2.2, pp.~8--24, especially Lemma~2.2.6 and Conjecture~2.2.9, and the closing questions on p.~55.
+\item N. Jonoska, L. Nabergall and M. Saito.
+\href{https://doi.org/10.3233/FI-2017-1563}{Patterns and Distances in Words Related to DNA Rearrangement}.
+\emph{Fundamenta Informaticae} 154 (2017), 225--238. Abstract.
+\item A. W. Lin and R. Majumdar.
+\href{https://doi.org/10.46298/LMCS-17(4:4)2021}{Quadratic Word Equations with Length Constraints, Counter Systems, and Presburger Arithmetic with Divisibility}.
+\emph{Logical Methods in Computer Science} 17(4), article 4 (2021). \S3.1, pp.~4:5--4:6. \arx{2007.15478}.
+\item V. Diekert, C. Gutiérrez and C. Hagenah.
+\href{https://doi.org/10.1016/j.ic.2005.04.002}{The existential theory of equations with rational constraints in free groups is PSPACE-complete}.
+\emph{Information and Computation} 202 (2005), 105--140. We use the free \emph{monoid} theorem in \arx{cs/0103018v1}, \S4, Theorem~4, pp.~7--8.
+\item J. D. Hamkins and T. Nenu.
+\href{https://doi.org/10.1093/logcom/exaf075}{Did Turing prove the undecidability of the halting problem?}
+\emph{Journal of Logic and Computation} 36(1), exaf075 (2026). See \arx{2407.00680v3}, \S1.
+\end{enumerate}
+\endgroup
+\end{document}

@@ -2,6 +2,7 @@ import MathResearch.Blocks
 import MathResearch.Chord.Exceptions
 import MathResearch.Chord.Parity
 import MathResearch.Counterexample
+import MathResearch.Distance.Repeat
 import MathResearch.Minimum
 import MathResearch.Rigid.Positions
 
@@ -37,5 +38,16 @@ import MathResearch.Rigid.Positions
 #print axioms MathResearch.Nesting.minimum_seventeen
 #print axioms MathResearch.Nesting.first_failure
 #print axioms MathResearch.Nesting.refutation
+#print axioms MathResearch.Distance.decideEqn_iff
+#print axioms MathResearch.Distance.test_iff
+#print axioms MathResearch.Distance.distance_none
+#print axioms MathResearch.Distance.distance_min
+#print axioms MathResearch.Distance.conjecture_2_2_9
+#print axioms MathResearch.Distance.Pattern.modulus_exists
+#print axioms MathResearch.Distance.Pattern.components
+#print axioms MathResearch.Distance.Pattern.class_count
+#print axioms MathResearch.Distance.Pattern.confluence_iff
+#print axioms MathResearch.Distance.Pattern.drop_repeat
+#print axioms MathResearch.Distance.Pattern.infinite_repeat
 #print axioms MathResearch.Chung.refutation
 #print axioms MathResearch.Chung.numerical_gcd

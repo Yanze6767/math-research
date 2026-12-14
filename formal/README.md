@@ -1,6 +1,6 @@
 # Lean verification
 
-[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -63,6 +63,14 @@ In `MathResearch.Nesting`, a word of size $n$ is represented by distinct pairs o
 The three checks bound the number of letters deleted in rounds by 4 for one round, 5 for two rounds and 6 without a round limit. If $b$ rounds remove $s$ letters, the total cost is $20-s+b$. Thus 16 steps are impossible. A 40-character word of index 17 contradicts the conjectured minimum of 42 characters.
 
 **The complete minimum table through 17 is formalized.** The declaration `minimum_seventeen` proves that 20 distinct letters are necessary and sufficient. The joint theorem `first_failure` proves the conjectured formula for $1\le k<17$, the exact minimum at 17 and failure of the prediction there. The separate multiplicity question in the manuscript is outside that theorem.
+
+## Exact distance for gapped patterns
+
+[Nabergall's 2017 thesis, Conjecture 2.2.9, p. 23](https://digitalcommons.usf.edu/etd/6912/) · [Complete verification guide](../distance/formal.md) · [Mathematical proof](../distance/proof.pdf)
+
+[`MathResearch.Distance.conjecture_2_2_9`](MathResearch/Distance/Distance.lean) proves the correctness of a total function on arbitrary words. A finite output is the exact minimum number of gapped repeat moves. The output `none` means there is no path. The proof develops the [quadratic equation algorithm](MathResearch/Distance/Search.lean) and verifies the [encoding of every move](MathResearch/Distance/Encode.lean).
+
+For families of signed patterns, [`Pattern.components`](MathResearch/Distance/Components.lean) proves the gcd criterion for connectivity and [`Pattern.confluence_iff`](MathResearch/Distance/Confluence.lean) characterizes confluence in the thesis sense. The [component count](MathResearch/Distance/Cardinality.lean) is exact on every finite alphabet. The [single repeat](MathResearch/Distance/Repeat.lean) gives a confluent example with infinitely many components on an infinite alphabet.
 
 ## Chung's central gcd conjecture
 

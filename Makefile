@@ -3,12 +3,12 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := chord-genus balanced nesting binomial forest ternary partitions quadratic double-words
+NOTES := chord-genus balanced nesting distance binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean check check-chord-genus check-balanced check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean check check-chord-genus check-balanced check-nesting check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-chord-genus check-balanced check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-chord-genus check-balanced check-nesting check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
@@ -39,6 +39,11 @@ check-nesting: build/nesting-audit
 	./build/nesting-audit < nesting/witnesses.txt >> build/nesting.txt
 	diff -u nesting/checks.txt build/nesting.txt
 	@echo "Nesting-index checks passed."
+
+check-distance: | build
+	$(PYTHON) distance/check.py > build/distance.txt
+	diff -u distance/checks.txt build/distance.txt
+	@echo "Pattern distance checks passed."
 
 check-binomial: | build
 	$(PYTHON) binomial/check.py > build/binomial.txt
