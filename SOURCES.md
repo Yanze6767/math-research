@@ -18,6 +18,14 @@ The [formal classification for Conjectures 3.2–3.4](chord-genus/formal.md) use
 
 The draft derives a cyclic ordering of endpoints, constructs a genus-one attachment and proves the uniqueness statements by crossing tests. It addresses the missing feasibility condition in Conjecture 3.4 and treats the exceptional sizes separately. All claims use the annulus model of §2.
 
+## Equal frequencies for two consecutive genera
+
+- **Ryan C. Arredondo**, [*Properties of Graphs Used to Model DNA Recombination*](https://digitalcommons.usf.edu/etd/4979/), University of South Florida, MA thesis (2014), **Conjecture 2, p. 43**. The conventions on pp. 6–7 and 23 give the word model. See Definitions 4.1–4.3, Remark 4.1, Definition 4.6 and Proposition 4.1 for the surface and counting conventions. Corollary 4.3 on p. 31 doubles frequencies by adding an adjacent pair. Theorem 4.2 on p. 32 gives the counts for `123123`.
+- **Qihang Wang**, [*Genus Ranges and Extremal Rotation Counts of Rigid 4-Regular Graphs*](https://doi.org/10.5281/zenodo.23434456), v2.0, 17 October 2026. **Theorem 6.5, formula (27), pp. 21–22, already implies impossibility at lower genus zero.** The [C++ audit](balanced/audit.cpp) uses the dart convention of §2, equations (2)–(3). Theorem 1.3 concerns the two smallest possible counts at maximum genus.
+- **Christopher-Lloyd Simon**, [*Loops in surfaces, chord diagrams, interlace graphs: operad factorisations and generating grammars*](https://arxiv.org/abs/2310.08806v4). [Proposition 1.11, Corollary 1.13 and Theorem 1.14, pp. 11–12](https://arxiv.org/pdf/2310.08806v4#page=11), give the intersection pairing, even-degree condition and framing multiplicity underlying the planar case.
+
+The [manuscript](balanced/proof.pdf) constructs a word at the least possible order for every positive lower genus and gives a two-vertex involution exchanging the genera. The coloring argument in §3 recovers the planar obstruction directly. The rigid graph has one vertex per letter, with two rotations. Burns et al. use four attachments per letter in the annulus model.
+
 ## Minimum length at fixed nesting index
 
 - **Ryan C. Arredondo**, [*Properties of Graphs Used to Model DNA Recombination*](https://digitalcommons.usf.edu/etd/4979/), University of South Florida, MA thesis (2014). The [manuscript](nesting/proof.pdf) uses §3.3, pp. 11–15, for the rules, maximality and nesting index. See Corollary 3.1, Lemmas 3.2–3.3, Table 1 on p. 16 and Theorem 3.1 on the forbidden configuration. **Conjecture 1, p. 42**, is the precise target. The 5- and 11-letter words are Arredondo's examples from pp. 42–43.
@@ -30,9 +38,9 @@ The [Lean proof](formal/MathResearch/Minimum.lean) verifies the first failure, i
 
 The 20-letter witness in [witnesses.txt](nesting/witnesses.txt) came from a satisfiability search. The proof checks its nesting index and shows why no smaller positive index violates the proposed formula. The separate construction on edgeless graphs concerns the question on p. 14.
 
-### Literature check for the two older problems
+## Literature check for the 2014 problems
 
-On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index” and “double occurrence words”. We did not locate an earlier resolution of these specific statements in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
+On 14 December 2026 we checked the cited versions and searched for follow-up results using arXiv, OpenAlex citation records and Zenodo. Search terms included the titles above, “genus ranges of chord diagrams”, “nesting index”, “double occurrence words”, “genus spectrum” and “assembly graphs”. The search located the planar obstruction above. We did not locate an earlier proof of the positive equal-frequency construction, of the two-value chord classification or of the failure of the minimum-length formula in the results examined. Searches can miss unpublished work, different terminology and unindexed papers. This is a record of the search, with no claim of priority.
 
 ## Central binomial coefficients
 

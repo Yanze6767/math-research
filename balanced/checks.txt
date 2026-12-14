@@ -1,0 +1,12 @@
+Two-vertex module: all four signed rotations verified.
+Six input cycles, four choices each: 24 transfers, 12 paired closures.
+Adjacent pair: both rotations preserve the strand and add one boundary.
+n matchings masks range_0_1 balanced_by_positive_minimum
+1 1 2 0 0 0 0
+2 3 12 0 0 0 0
+3 15 120 1 3 0 0
+4 105 1680 8 28 0 0
+5 945 30240 46 185 10 0
+6 10395 665280 232 1050 375 0
+7 135135 17297280 1093 5460 4788 70
+Chain and padding: 36 words, 8388568 masks, 4194284 pairs verified.

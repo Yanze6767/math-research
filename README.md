@@ -2,7 +2,7 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
 
-The two main notes address conjectures stated in 2014. One classifies chord diagrams of every size. The other identifies the first failure of a proposed minimum-length formula. Both arguments can be read without running code.
+The three main notes address conjectures stated in 2014. They classify two-value genus ranges on chord diagrams, determine when two genera occur equally often on rigid graphs and identify the first failure of a minimum-length formula. Each argument can be read without running code.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
 
@@ -15,6 +15,12 @@ The two main notes address conjectures stated in 2014. One classifies chord diag
 **Every diagram with exactly two attainable genera admits genus one.** The key is to choose, for each chord, an arc containing no complete chord. The chosen starts and ends have the same cyclic order. Placing the starts on one circle and the ends on the other then produces one boundary component per chord.
 
 Lean verifies the [two possible ranges](formal/MathResearch/Chord/Two.lean), $\{0,1\}$ and $\{1,2\}$, in the combinatorial boundary model. It proves [uniqueness for the first range](formal/MathResearch/Chord/Tail.lean), [uniqueness for the second](formal/MathResearch/Chord/Triangle.lean) and the [complete exceptional lists](formal/MathResearch/Chord/Exceptions.lean) at two and four chords. The existence assertion in Conjecture 3.4 requires $n\ge3$, a condition missing in the printed wording. A separate audit covers 5,941 diagrams up to symmetry and 88,911,460 attachments through seven chords.
+
+## Equal frequencies for consecutive genera
+
+[Construction and obstruction](balanced/) · [5-page PDF](balanced/proof.pdf) · [Source](balanced/proof.tex) · [Checks](balanced/checks.txt)
+
+[Arredondo, Conjecture 2, p. 43](https://digitalcommons.usf.edu/etd/4979/) asks when a rigid graph can realize each of two consecutive genera in half its rotations. The answer on $n$ vertices for genera $m,m+1$ is **exactly $m\ge1$ and $n\ge2m+1$**. The construction works at the least possible order. Reversing the rotations at two fixed vertices pairs the two classes. The obstruction at $m=0$ follows from [Wang, Theorem 6.5](https://doi.org/10.5281/zenodo.23434456) and also has a direct boundary-coloring proof.
 
 ## The shortest word of nesting index 17
 
@@ -56,13 +62,14 @@ Run these commands from the repository root. Each target can run independently.
 
 ```sh
 make check-chord-genus
+make check-balanced
 make check-nesting
 make check
 make pdf
 make lean
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The eight checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. The nine checks run offline. They test finite claims and implementations.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

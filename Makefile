@@ -3,12 +3,12 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := chord-genus nesting binomial forest ternary partitions quadratic double-words
+NOTES := chord-genus balanced nesting binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean check check-chord-genus check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean check check-chord-genus check-balanced check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-chord-genus check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-chord-genus check-balanced check-nesting check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
@@ -21,6 +21,15 @@ check-chord-genus: build/chord-audit
 	$(PYTHON) chord-genus/check.py build/chord-ranges.txt > build/chord-genus.txt
 	diff -u chord-genus/checks.txt build/chord-genus.txt
 	@echo "Chord genus checks passed."
+
+build/balanced-audit: balanced/audit.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-balanced: build/balanced-audit
+	$(PYTHON) balanced/check.py > build/balanced.txt
+	./build/balanced-audit >> build/balanced.txt
+	diff -u balanced/checks.txt build/balanced.txt
+	@echo "Balanced genus spectrum checks passed."
 
 build/nesting-audit: nesting/audit.cpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@

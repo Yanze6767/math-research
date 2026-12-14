@@ -2,11 +2,12 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All eight manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All nine manuscripts are in English. They are AI-assisted drafts awaiting independent review.
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
 | Genus ranges of chord diagrams | [5 pages](chord-genus/proof.pdf) | [Classification](chord-genus/) | [LaTeX](chord-genus/proof.tex) |
+| Equal frequencies for consecutive genera | [5 pages](balanced/proof.pdf) | [Construction and obstruction](balanced/) | [LaTeX](balanced/proof.tex) |
 | Minimum length at fixed nesting index | [9 pages](nesting/proof.pdf) | [Counterexample](nesting/) | [LaTeX](nesting/proof.tex) |
 | Central binomial coefficients | [6 pages](binomial/proof.pdf) | [Counterexample](binomial/) | [LaTeX](binomial/proof.tex) |
 | Double partitions | [7 pages](partitions/proof.pdf) | [Sign argument](partitions/proof.en.md) | [LaTeX](partitions/proof.tex) |
