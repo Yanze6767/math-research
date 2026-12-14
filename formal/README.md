@@ -1,6 +1,6 @@
 # Lean verification
 
-[Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Genus ranges](MathResearch/Chord/Two.lean) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,14 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Genus ranges of chord diagrams
+
+[Burns, Jonoska and Saito, Conjecture 3.2](https://arxiv.org/pdf/1410.6148v1#page=5) · [Formal model](../chord-genus/formal.md) · [Geometric proof](../chord-genus/proof.pdf)
+
+[`MathResearch.Chord.Diagram.conjecture_3_2`](MathResearch/Chord/Two.lean) proves the two-value range theorem for an arbitrary number of chords. The quantified choices allow both feet of each chord to be placed independently on the two sides. Genus is computed from the number of boundary components by Euler characteristic. The [model guide](../chord-genus/formal.md) explains the geometric interpretation.
+
+[Boundary.lean](MathResearch/Chord/Boundary.lean) identifies the arcs joined by a boundary walk. [Circuit.lean](MathResearch/Chord/Circuit.lean) proves the Cohn–Lempel equality for this model by a bijection between colorings and a binary kernel with one free bit. [Separated.lean](MathResearch/Chord/Separated.lean) proves the separated-triple obstruction and [Mixed.lean](MathResearch/Chord/Mixed.lean) constructs the genus-one attachment. The proof is independent of the finite enumeration in the manuscript.
 
 ## Arredondo's minimum-length conjecture
 

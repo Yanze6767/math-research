@@ -1,6 +1,6 @@
 # Chord diagrams with exactly two orientable genera
 
-[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md)
+[Five-page proof](proof.pdf) · [LaTeX](proof.tex) · [Lean proof of 3.2](../formal/MathResearch/Chord/Two.lean) · [Formal model](formal.md) · [Check the classification](check.py) · [Enumerate rotations](audit.cpp) · [Results](checks.txt) · [All notes](../README.md)
 
 **Main result.** Every chord diagram with exactly two attainable genera admits an attachment of genus one. This gives a proposed proof of Conjecture 3.2 of [Burns, Jonoska and Saito](https://doi.org/10.1142/S0218216515500224), followed by a classification for Conjectures 3.3–3.4. The proof works for arbitrary size and uses no finite search.
 
@@ -42,6 +42,10 @@ Attach every start on the inner circle and every end on the outer circle. The in
 - The triangle reads $T$. The isolated chords are adjacent pairs. If they occupied two different gaps of $T$, one triangle chord would separate them, giving the forbidden triple. The converse constructions are from the proof of **Lemma 5.2** in the original paper.
 
 The [manuscript](proof.pdf#page=4) proves the exceptional cases and gives the details of the boundary arguments.
+
+## Formal verification
+
+The [Lean project](../formal/) checks the general proof of Conjecture 3.2 in the combinatorial boundary model. It also checks the Cohn–Lempel equality used to pass from boundary components to a binary matrix. The [model guide](formal.md) gives the precise correspondence. Run `make lean` from the repository root.
 
 ## Reproduction
 

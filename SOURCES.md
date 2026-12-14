@@ -14,6 +14,8 @@ Page numbers refer to printed pages of the cited versions. For theses the PDF vi
 | Proposition 4.1 and [Lemma 4.4, pp. 7–8](https://arxiv.org/pdf/1410.6148v1#page=7) | The interval property and the obstruction from a chord with a complete chord on either side |
 | Lemmas 4.3, 5.1 and the [proof of Lemma 5.2, p. 9](https://arxiv.org/pdf/1410.6148v1#page=9) | Existence of the two standard families with the required ranges |
 
+The [formal proof of Conjecture 3.2](chord-genus/formal.md) uses the binary nullity formula of **M. Cohn and A. Lempel**, [*Cycle decomposition by disjoint transpositions*](https://doi.org/10.1016/0097-3165%2872%2990010-6), *Journal of Combinatorial Theory, Series A* 13 (1972), 83–89. See **Lorenzo Traldi**, [*Binary nullity, Euler circuits and interlace polynomials*, Theorem 1](https://arxiv.org/pdf/0903.4405v2#page=1) for the permutation statement. The [Lean derivation](formal/MathResearch/Chord/Circuit.lean) proves the disk case by counting binary boundary colorings.
+
 The draft derives a cyclic ordering of endpoints, constructs a genus-one attachment and proves the uniqueness statements by crossing tests. It addresses the missing feasibility condition in Conjecture 3.4 and treats the exceptional sizes separately. All claims use the annulus model of §2.
 
 ## Minimum length at fixed nesting index
