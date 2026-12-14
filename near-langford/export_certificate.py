@@ -14,7 +14,7 @@ def export():
         "# Near-Langford sequences of arbitrary defect",
         "# Project initiated by Yanze Liu, 14 December 2026",
         "# OpenAI Codex developed the search programs and Lean formalization.",
-        "# https://github.com/Yanze6767/math-research/blob/f888508ef9a3658e0af373d86cd75bec9f00eeb0/AUTHORSHIP.md",
+        "# https://github.com/Yanze6767/math-research/blob/392e6da2d3b927542a2309c5153ce8a6d1beccf5/AUTHORSHIP.md",
         "# https://github.com/Yanze6767/math-research",
         "#",
         "# Classification data for pp. 4-6 of the paper.",

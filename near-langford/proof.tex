@@ -2,7 +2,7 @@
 \usepackage{tikz}
 \definecolor{ochre}{HTML}{AA481C}
 \paper{Pairings\quad / \quad Near-Langford sequences}{Near-Langford sequences of arbitrary defect}
-\newcommand{\repo}[2]{\href{https://github.com/Yanze6767/math-research/blob/f888508ef9a3658e0af373d86cd75bec9f00eeb0/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/Yanze6767/math-research/blob/392e6da2d3b927542a2309c5153ce8a6d1beccf5/#1}{#2}}
 \newcommand{\leanfile}[2]{\repo{formal/MathResearch/Langford/#1.lean}{#2}}
 \newcommand{\nn}{\mathbb Z_{\ge0}}
 \hypersetup{
@@ -31,7 +31,7 @@ When does deleting one integer from an interval of positive integers leave a per
 
 {\small\textbf{Keywords}\quad Near-Langford sequence, perfect Skolem set, perfect matching, Lean~4.}
 
-{\small\textbf{\repo{AUTHORSHIP.md}{Contributions and AI use}}\quad OpenAI Codex developed the construction and proof, wrote the search programs and Lean formalization, ran the checks and drafted this manuscript. The draft awaits independent review.}
+{\small\textbf{\repo{AUTHORSHIP.md}{Methodology and AI use}}\quad OpenAI Codex developed the construction and proof, wrote the search programs and Lean formalization, ran the checks and drafted this manuscript. Page~7 describes the search and the available model information.}
 
 \subh{Theorem}
 Let $a,m,b$ be integers with $1\le a\le m\le b$ and $a<b$. Put
@@ -259,7 +259,7 @@ For the first-page example the inverse of region 1 gives $(x,y,z)=(2,5,1)$. Its 
 \newpage
 \hd{Certificate and conclusion of the proof}
 
-The \href{https://github.com/Yanze6767/math-research/tree/f888508ef9a3658e0af373d86cd75bec9f00eeb0/formal/MathResearch/Langford}{electronic appendix} is part of the proof. It gives the trees in thirteen files, \texttt{Cases00.lean} through \texttt{Cases30.lean}. The PDF attachment \texttt{near-langford-certificate.txt} contains the same data. Use the attachments panel or run \texttt{pdfdetach -save 1 proof.pdf} to extract it. Ignore blank lines and lines beginning with \texttt{\#}. Each \texttt{row} line begins a tree.
+The \href{https://github.com/Yanze6767/math-research/tree/392e6da2d3b927542a2309c5153ce8a6d1beccf5/formal/MathResearch/Langford}{electronic appendix} is part of the proof. It gives the trees in thirteen files, \texttt{Cases00.lean} through \texttt{Cases30.lean}. The PDF attachment \texttt{near-langford-certificate.txt} contains the same data. Use the attachments panel or run \texttt{pdfdetach -save 1 proof.pdf} to extract it. Ignore blank lines and lines beginning with \texttt{\#}. Each \texttt{row} line begins a tree.
 
 \subh{Format}
 The four digits after \texttt{row} identify a root on page 4. Read the following lines in preorder. In the Lean files these are the lines of the string after \texttt{strips\%}. A line containing just $q$ with $0\le q<12$ is a branch, followed by the left subtree and the right subtree. Rotate $(u,v,w)$ to the left by $q\bmod3$ places. For $q\ge9$ also swap the last two variables. Now use the zero split for $q<3$, the even split for $3\le q<6$, and the comparison split for $6\le q<12$.
@@ -296,7 +296,7 @@ All leaf checks pass. The splits cover their parents, and the roots cover (1) an
 \subh{Finding the layouts}
 For a fixed order of the blocks and fixed cuts, (3) and the three stop tests form a linear system in the widths. Small matchings supply candidate orders by grouping adjacent nested pairs. The search retained the parts of the widths that grow with the parameters. At two gaps whose separation grows like a required starting distance, a new label with constant width may fit. Inserting such labels and solving again can correct the constant terms. The resulting tables include layouts found by inserting two or three labels together.
 
-The search used numerical linear algebra and heuristics to select promising splits. Only nonnegative integer width vectors and the splits themselves enter the proof. For example, a candidate with an incorrectly repeated label fails the slot check regardless of how it was found. The \href{https://github.com/Yanze6767/math-research/blob/f888508ef9a3658e0af373d86cd75bec9f00eeb0/SOURCES.md#near-langford-sequences}{source notes} credit the software used in exploratory computations.
+The search used numerical linear algebra and heuristics to select promising splits. Only nonnegative integer width vectors and the splits themselves enter the proof. For example, a candidate with an incorrectly repeated label fails the slot check regardless of how it was found. The \href{https://github.com/Yanze6767/math-research/blob/392e6da2d3b927542a2309c5153ce8a6d1beccf5/SOURCES.md#near-langford-sequences}{source notes} credit the software used in exploratory computations.
 
 \subh{Using a construction}
 The inverse formulas on page 4 select a root. Follow the comparisons to a leaf, then evaluate each width. With the fixed appendix this takes a bounded number of arithmetic operations on integers of $O(\log(n+1))$ bits for feasible input. Writing the full word takes $O(n)$ operations. A single letter can be read without expansion by finding its block and applying (3).
@@ -312,7 +312,7 @@ lake build MathResearch.Langford.Nordh
 The kernel verifies \texttt{MathResearch.Langford.near\_langford} for $a<m<b$ and \texttt{sum\_tests} for the inclusive domain. Their axiom reports contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The label count, depth statistics and running time are separate facts about the supplied tables and programs.
 
 \subh{Contributions and review}
-Yanze Liu initiated the project and set its research goals. OpenAI Codex derived the block argument and used search programs to generate the layouts. Both the Lean proof and the Python checks use these tables. The checks do not establish priority or verify that the formal statement captures the original question. See the \repo{AUTHORSHIP.md}{contribution statement} and \repo{SOURCES.md}{source notes}.
+Yanze Liu initiated the project and set its goals. OpenAI Codex produced the layouts, diagram, arguments and text. Codex running GPT-6 prepared the disclosure and reran the checks. Earlier files do not identify the model version for each task. The Lean and Python checks share the same tables. The draft awaits independent review and makes no priority claim. See the \repo{AUTHORSHIP.md}{contribution statement} and \repo{SOURCES.md}{source notes}.
 
 \subh{References}
 {\small
