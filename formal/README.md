@@ -1,6 +1,6 @@
 # Lean verification
 
-[Two missing distances](../two-defects/formal.md) · [Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Two prescribed vacancies](../two-holes/formal.md) · [Two missing distances](../two-defects/formal.md) · [Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,12 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Two prescribed vacancies
+
+[Reid and Shalaby, Conjecture 2 (2006), p. 930](https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf#page=22) · [Formal guide](../two-holes/formal.md) · [Proof](../two-holes/proof.pdf)
+
+[`MathResearch.Hooks.small` and `obstruction`](MathResearch/Hooks/Small.lean) verify the classification through order six and the necessary conditions at every order. The unbounded [displacement lemma](MathResearch/Hooks/Swing.lean), [two-vacancy correction](MathResearch/Hooks/Relay.lean), [placement](MathResearch/Hooks/Placement.lean) and [assembly](MathResearch/Hooks/Assembly.lean) are formalized. Sufficiency above order six uses the [separate computer-assisted argument](../two-holes/). Build these modules with `lake build MathResearch.Hooks.Assembly MathResearch.Hooks.Small` from `formal/`.
 
 ## Two missing distances
 

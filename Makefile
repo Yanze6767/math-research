@@ -3,15 +3,30 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := two-defects xrays skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
+NOTES := two-holes two-defects xrays skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean lean-index check check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean lean-index check check-two-holes check-two-holes-fresh check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-two-holes check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
+
+build/holes-%: two-holes/%.cpp $(wildcard two-holes/*.hpp) | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+HOLES := build/holes-produce build/holes-verify build/holes-small build/holes-construct
+
+check-two-holes: $(HOLES)
+	$(PYTHON) two-holes/check.py > build/two-holes.txt
+	diff -u two-holes/checks.txt build/two-holes.txt
+	@echo "Two-vacancy checks passed."
+
+check-two-holes-fresh: $(HOLES)
+	$(PYTHON) two-holes/check.py --fresh > build/two-holes-fresh.txt
+	diff -u two-holes/checks.txt build/two-holes-fresh.txt
+	@echo "Two-vacancy search and checks passed without stored hints."
 
 check-two-defects: | build
 	$(PYTHON) two-defects/check.py > build/two-defects.txt

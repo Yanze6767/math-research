@@ -2,10 +2,31 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All fifteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All sixteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+
+## Conjectures from 2005 to 2014
+
+These nine statements appear in seven manuscripts. The dates refer to the versions linked below. The [source notes](SOURCES.md) give the journal versions, earlier cases and search limits. The three conjectures on chord diagrams share one proof. The two formulations of the missing-distance problem count once.
+
+| Original statement | Result in the draft | Scope of verification |
+| --- | --- | --- |
+| [Bebeacua et al. (2005), end of §3](https://arxiv.org/pdf/math/0506334v1#page=5) | [Refuted](xrays/proof.pdf). The least counterexamples have order nine. There is no bound on the run length. | [Lean](xrays/formal.md) including minimality |
+| [Nordh (2005), Conjecture 9](https://arxiv.org/pdf/math/0506155v1#page=5) | [Proved with the indicated modulus correction](two-defects/proof.pdf). Parity suffices apart from four known exceptions. | [Lean](two-defects/formal.md) for every order |
+| [Nordh (2005), Conjecture 13](https://arxiv.org/pdf/math/0506155v1#page=8) | [Proved](skolem/proof.pdf). The number of perfect Skolem-type sequences is always one modulo four. | [Lean](skolem/formal.md) for every order |
+| [Reid and Shalaby (2006), Conjecture 2](https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf#page=22) | [Corrected classification](two-holes/proof.pdf). Parity suffices from order seven. There are 27 smaller exceptions including reversals. | [Lean for part of the proof](two-holes/formal.md) and [C++ symbolic verification](two-holes/#what-the-computer-proves) |
+| [Arredondo (2014), Conjecture 1](https://digitalcommons.usf.edu/etd/4979/) | [Refuted](nesting/proof.pdf). The minimum at index 17 is 40. The formula gives 42. | [Lean](formal/MathResearch/Minimum.lean) including first failure |
+| [Arredondo (2014), Conjecture 2](https://digitalcommons.usf.edu/etd/4979/) | [Classified](balanced/proof.pdf). Equal frequencies for $m,m+1$ are possible exactly for $m\ge1$ and $n\ge2m+1$. | [Lean](balanced/formal.md) in the rigid rotation model |
+| [Burns et al. (2014), Conjecture 3.2](https://arxiv.org/pdf/1410.6148v1#page=5) | [Proved](chord-genus/proof.pdf#page=2). Every two-value range contains genus one. | [Lean](chord-genus/formal.md) in the boundary model |
+| [Burns et al. (2014), Conjecture 3.3](https://arxiv.org/pdf/1410.6148v1#page=5) | [Proved](chord-genus/proof.pdf#page=4). The range $\{0,1\}$ determines the diagram except at two chords. | [Lean](chord-genus/formal.md) including both classes at order two |
+| [Burns et al. (2014), Conjecture 3.4](https://arxiv.org/pdf/1410.6148v1#page=5) | [Classified](chord-genus/proof.pdf#page=4). The range $\{1,2\}$ requires at least three chords. There are four classes at four chords and one for every other feasible size. | [Lean](chord-genus/formal.md) including the missing small-order condition |
+
+The [binary X-ray conjecture in §4](https://arxiv.org/pdf/math/0506334v1#page=7) is a separate question and remains open here. See [the full list](#all-manuscripts) for the later conjectures, research questions, reproductions and partial results.
+
+## All manuscripts
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
+| Two prescribed vacancies | [12 pages](two-holes/proof.pdf) | [Classification and verification](two-holes/) | [LaTeX](two-holes/proof.tex) |
 | Two missing distances | [10 pages](two-defects/proof.pdf) | [Existence and construction](two-defects/) | [LaTeX](two-defects/proof.tex) |
 | Permutation X-rays | [4 pages](xrays/proof.pdf) | [Counterexamples and uniqueness](xrays/) | [LaTeX](xrays/proof.tex) |
 | Perfect Skolem-type sequences | [6 pages](skolem/proof.pdf) | [Congruence and distance sets](skolem/) | [LaTeX](skolem/proof.tex) |

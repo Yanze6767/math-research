@@ -4,6 +4,8 @@ import MathResearch.Chord.Parity
 import MathResearch.Counterexample
 import MathResearch.Distance.Repeat
 import MathResearch.Edge.Clique
+import MathResearch.Hooks.Assembly
+import MathResearch.Hooks.Small
 import MathResearch.Insertion.Count
 import MathResearch.Insertion.Examples
 import MathResearch.Insertion.Fast
@@ -15,6 +17,16 @@ import MathResearch.Skolem.Nordh
 import MathResearch.XRay.Classification
 
 /-! Print the axiom dependencies of each formalized result. -/
+#print axioms MathResearch.Hooks.Swing.criterion
+#print axioms MathResearch.Hooks.swing_pack
+#print axioms MathResearch.Hooks.relay
+#print axioms MathResearch.Hooks.relay_pack
+#print axioms MathResearch.Hooks.avoids
+#print axioms MathResearch.Hooks.from_pack
+#print axioms MathResearch.Hooks.test_iff
+#print axioms MathResearch.Hooks.small
+#print axioms MathResearch.Hooks.obstruction
+#print axioms MathResearch.Hooks.refutation
 #print axioms MathResearch.Near.replace_left
 #print axioms MathResearch.Near.recipe
 #print axioms MathResearch.Near.Frame.assemble

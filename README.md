@@ -1,10 +1,20 @@
 # Research notes in combinatorics and number theory
 
-[Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [All manuscripts](README.en.md)
+[Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [Conjecture status](README.en.md#conjectures-from-2005-to-2014) · [All manuscripts](README.en.md#all-manuscripts)
 
-The main notes address questions from 2005–06 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. The papers give mathematical proofs that can be read independently of the code.
+The main notes address questions from 2005–06 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. Each paper states its assumptions and proof method. The two-vacancy classification uses a finite symbolic computation.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+
+## Two prescribed vacancies in a near-Skolem sequence
+
+[Read the classification](two-holes/) · [12-page PDF](two-holes/proof.pdf) · [Source](two-holes/proof.tex) · [Lean scope](two-holes/formal.md) · [Generate a word](two-holes/#try-a-word)
+
+[Reid and Shalaby, Conjecture 2, p. 930 (2006)](https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf#page=22) asks when every distance from $1$ to $n$ except $m$ can occur in a matching of $1,\ldots,2n$ with vacancies $p,q$.
+
+**For every $n\ge7$ the exact condition is $m+p+q\equiv\lfloor n/2\rfloor\pmod2$.** There are [19 exceptions up to reversal](two-holes/#exceptions) below seven, including two known from the extended Rosa case. The [worked family](two-holes/proof.pdf#page=8) illustrates how a prescribed vacancy moves along a strip.
+
+The proof is computer-assisted. [Lean](two-holes/formal.md) verifies necessity, the full result through order six and the general displacement lemmas. A [separate verifier](two-holes/verify.cpp) checks the unbounded families by exact inequalities, congruences and affine identities. [Reproduce the checks](two-holes/#reproduce-the-check) with or without stored search hints.
 
 ## Perfect Skolem sets with two missing distances
 
@@ -111,6 +121,7 @@ The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The 
 Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-two-holes
 make check-two-defects
 make check-xrays
 make check-skolem
@@ -126,7 +137,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All fifteen checks run offline. They test finite claims and implementations.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All sixteen checks run offline. The two-vacancy check uses Python's `lzma` module and C++ support for 128-bit unsigned integers. It checks the symbolic cover as well as finite examples.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 

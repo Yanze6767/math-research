@@ -1,0 +1,88 @@
+Order 1 verified 1 of 1
+Exception 2 2 2 3
+Order 2 verified 5 of 6
+Exception 3 2 1 4
+Exception 3 1 2 4
+Exception 3 2 2 5
+Exception 3 2 3 4
+Order 3 verified 15 of 21
+Exception 4 2 1 5
+Exception 4 2 2 6
+Exception 4 1 2 7
+Exception 4 1 3 4
+Exception 4 3 3 4
+Exception 4 1 3 6
+Exception 4 1 4 5
+Order 4 verified 45 of 56
+Exception 5 1 4 5
+Exception 5 1 4 7
+Exception 5 1 5 6
+Exception 5 5 5 6
+Order 5 verified 110 of 115
+Exception 6 1 5 7
+Exception 6 2 6 7
+Exception 6 4 6 7
+Order 6 verified 194 of 198
+Words checked through order 9 1858
+Words checked through order 19 34833
+Words checked through order 29 184928
+Words checked through order 39 598093
+Words checked through order 49 1480398
+Words checked through order 59 3097753
+Words checked through order 69 5776268
+Words checked through order 79 9901813
+Words checked through order 89 15920538
+Words checked through order 99 24338273
+Printer checks passed through a word of 200000 positions
+Rejected truncated, extended and corrupted certificates and missing hints
+Slab 0 roots 143472 leaves 138965 2788 46374 2288 5434 1030 swings 352449 relays 26567 bridges 164667 double 26655
+Slab 1 roots 143528 leaves 139218 2784 46363 2545 5395 1086 swings 354001 relays 26648 bridges 165653 double 23731
+Slab 2 roots 143528 leaves 139287 2740 47789 579 177 28 swings 340089 relays 22963 bridges 158311 double 15574
+Slab 3 roots 143472 leaves 139066 2700 48045 477 333 4 swings 340043 relays 23370 bridges 158347 double 17200
+Slab 4 roots 143472 leaves 139061 2795 45881 2259 5406 901 swings 351953 relays 26798 bridges 164391 double 25544
+Slab 5 roots 143528 leaves 139308 2840 45649 2581 5318 1111 swings 353492 relays 27056 bridges 165284 double 23972
+Slab 6 roots 143528 leaves 139334 2887 46843 1015 208 24 swings 340352 relays 23360 bridges 158476 double 16012
+Slab 7 roots 143472 leaves 139091 2891 47006 945 386 184 swings 340560 relays 23618 bridges 158897 double 17563
+Slab 8 roots 143472 leaves 139074 2973 45285 2865 5451 990 swings 353325 relays 26896 bridges 165328 double 26690
+Slab 9 roots 143528 leaves 139338 2975 44912 3409 5176 1012 swings 354362 relays 26774 bridges 166113 double 23203
+Slab 10 roots 143528 leaves 139361 2988 46115 1360 348 0 swings 341107 relays 23274 bridges 159256 double 16037
+Slab 11 roots 143472 leaves 139112 2900 46481 1626 524 0 swings 341275 relays 23467 bridges 159465 double 17251
+Slab 12 roots 143472 leaves 139078 2943 44674 3405 5417 956 swings 353254 relays 26504 bridges 165339 double 25937
+Slab 13 roots 143528 leaves 139313 2912 44751 3687 5260 1085 swings 354330 relays 26508 bridges 165895 double 23077
+Slab 14 roots 143528 leaves 139359 2994 45838 1653 148 0 swings 339769 relays 22832 bridges 158581 double 15196
+Slab 15 roots 143472 leaves 139087 2947 46386 1442 269 4 swings 339271 relays 23011 bridges 158213 double 16427
+Slab 16 roots 143472 leaves 139009 2956 44851 3188 5032 997 swings 351585 relays 26148 bridges 164210 double 25374
+Slab 17 roots 143528 leaves 139218 2982 44876 3678 5033 1055 swings 353514 relays 26483 bridges 165412 double 23294
+Slab 18 roots 143528 leaves 139306 3075 46002 1474 87 4 swings 339382 relays 23002 bridges 157954 double 15595
+Slab 19 roots 143472 leaves 139022 2977 47090 1193 125 40 swings 339889 relays 23250 bridges 158342 double 16798
+Slab 20 roots 143472 leaves 138965 3019 45792 2873 5493 986 swings 353728 relays 27048 bridges 165343 double 24327
+Slab 21 roots 143528 leaves 139211 3009 45580 3007 5505 1071 swings 354585 relays 27067 bridges 165888 double 21320
+Slab 22 roots 143528 leaves 139249 3124 46614 836 342 20 swings 339490 relays 23091 bridges 158062 double 15231
+Slab 23 roots 143472 leaves 138988 2940 47428 592 206 0 swings 338633 relays 23012 bridges 157722 double 16223
+Slab 24 roots 143472 leaves 138961 2977 45585 2335 5256 963 swings 351314 relays 26684 bridges 164289 double 25186
+Slab 25 roots 143528 leaves 139209 2978 45519 2600 5222 1072 swings 352942 relays 26835 bridges 165269 double 23329
+Slab 26 roots 143528 leaves 139210 3088 46651 670 150 20 swings 339002 relays 23057 bridges 157795 double 16035
+Slab 27 roots 143472 leaves 138962 3021 47317 625 384 0 swings 339668 relays 23689 bridges 158241 double 18167
+Slab 28 roots 143472 leaves 138963 3070 45105 1954 5264 1078 swings 350618 relays 26944 bridges 163895 double 26717
+Slab 29 roots 143528 leaves 139213 3069 45023 2207 5177 1146 swings 351809 relays 26881 bridges 164681 double 24654
+Slab 30 roots 143528 leaves 139210 3185 46113 416 302 20 swings 338007 relays 23151 bridges 157433 double 16706
+Slab 31 roots 143472 leaves 138960 3141 46381 414 320 20 swings 337856 relays 23304 bridges 157522 double 17853
+Slab 32 roots 143472 leaves 138961 3156 44962 2040 5144 1165 swings 350497 relays 26670 bridges 164036 double 26377
+Slab 33 roots 143528 leaves 139207 3183 44254 2197 5095 1264 swings 350963 relays 26328 bridges 164572 double 23453
+Slab 34 roots 143528 leaves 139207 3159 45963 288 260 20 swings 338142 relays 22665 bridges 157820 double 16548
+Slab 35 roots 143472 leaves 138958 3082 46221 290 280 0 swings 337397 relays 22721 bridges 157542 double 17280
+Slab 36 roots 143472 leaves 138959 2973 45246 2017 5316 1289 swings 351597 relays 26689 bridges 164590 double 26799
+Slab 37 roots 143528 leaves 139208 2961 45097 1974 5201 1408 swings 351636 relays 26578 bridges 164562 double 23438
+Slab 38 roots 143528 leaves 139209 3071 46205 377 124 0 swings 337685 relays 22582 bridges 157499 double 16066
+Slab 39 roots 143472 leaves 138961 2974 46806 409 160 0 swings 337637 relays 22685 bridges 157177 double 17291
+Slab 40 roots 143472 leaves 138961 2874 45697 2051 4966 1365 swings 351259 relays 26401 bridges 164069 double 26609
+Slab 41 roots 143528 leaves 139209 2885 45719 2057 4997 1364 swings 352378 relays 26391 bridges 164746 double 24049
+Slab 42 roots 143528 leaves 139216 2998 46694 325 120 0 swings 338603 relays 22645 bridges 157588 double 16831
+Slab 43 roots 143472 leaves 138968 2911 47532 379 158 20 swings 339261 relays 23013 bridges 158057 double 17984
+Slab 44 roots 143472 leaves 138965 2888 46369 2072 5559 1209 swings 353950 relays 27099 bridges 165519 double 26702
+Slab 45 roots 143528 leaves 139211 2862 46307 2111 5456 1252 swings 354227 relays 26861 bridges 165625 double 23469
+Slab 46 roots 143528 leaves 139239 2843 47903 391 278 20 swings 340602 relays 22932 bridges 158568 double 15156
+Slab 47 roots 143472 leaves 139001 2711 48455 400 242 0 swings 339790 relays 23009 bridges 158141 double 16687
+Total roots 6888000 total leaves 9273459
+Leaves by depth 6678148 142199 2213749 79576 132504 27283
+Swings 16607278 relays 1194561 bridges 7754385 successive cuts 991617

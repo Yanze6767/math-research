@@ -1,0 +1,411 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\definecolor{ochre}{HTML}{A54B20}
+\paper{Skolem sequences\quad / \quad Two prescribed vacancies}{Two prescribed vacancies in a near-Skolem sequence}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\td}[1]{\text{\mdseries\ttfamily #1}}
+\newcommand{\vac}{\mathcal V}
+\newcommand{\req}{\mathcal D}
+\newcommand{\ext}{\mathcal E}
+\begin{document}
+\titleblock{Two prescribed vacancies in a near-Skolem sequence}{A computer-assisted classification for Conjecture 2 of Reid and Shalaby}
+
+Fix integers $1\le m\le n$ and $1\le p<q\le 2n$. Leave positions $p,q$ blank. Write each integer $d\in[1,n]\setminus\{m\}$ twice, exactly $d$ places apart. Can this be done? The resulting word, with zeros for blanks, is a $(p,q)$-extended $m$-near-Skolem sequence [1, Definition~12].
+
+\subh{Theorem}
+Such a word exists if and only if
+\[
+ \boxed{\quad m+p+q\equiv\lfloor n/2\rfloor\pmod 2\quad}
+\]
+and neither $(m,p,q)$ nor $(m,2n+1-q,2n+1-p)$ occurs in the row for $n$ below. All intervals of indices in this paper are inclusive.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cl}
+\toprule
+$n$ & Exceptions $(m,p,q)$ up to reversal\\
+\midrule
+2 & $(2,2,3)$\\
+3 & $(2,1,4),\ (1,2,4),\ (2,2,5),\ (2,3,4)$\\
+4 & $(2,1,5),\ (2,2,6),\ (1,2,7),\ (1,3,4),\ (3,3,4),\ (1,3,6),\ (1,4,5)$\\
+5 & $(1,4,5),\ (1,4,7),\ (1,5,6),\ (5,5,6)$\\
+6 & $(1,5,7),\ (2,6,7),\ (4,6,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \textbf{the four parity cases of Conjecture 2 [2, p.~930] are exact for every $n\ge7$}. Two of the small exceptions already follow from the extended Rosa classification [1, 3].
+
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.82cm]
+  \foreach \x/\y/\h in {1/4/1.08,2/9/2.45,3/8/1.64,11/13/.86}
+    \draw[sea,thick] (\x,.29) ..controls + (0,\h) and +(0,\h)..(\y,.29);
+  \foreach \x/\y/\h in {6/12/-1.36,10/14/-1.2}
+    \draw[ochre,thick] (\x,-.29) ..controls + (0,\h) and +(0,\h)..(\y,-.29);
+  \foreach \v [count=\i from 1] in {3,7,5,3,0,6,0,5,7,4,2,6,2,4}
+    \node[text=ink,font=\sffamily\bfseries] at (\i,0) {\v};
+  \foreach \i in {5,7}\draw[ochre,thick,rounded corners=2pt] (\i-.27,-.28) rectangle (\i+.27,.28);
+\end{tikzpicture}
+
+{\small A word for $(n,m,p,q)=(7,1,5,7)$. The same triple fails at order six.}
+\end{center}
+The proof uses direct finite checks through order 99. For larger orders we prove displacement lemmas and verify a finite cover by families of constructions. Each family applies to an unbounded progression of half-orders, subject to its stated inequalities. The last check is in C++ and the scope of the separate Lean verification is given on p.~11.
+
+\newpage
+\hd{Parity, previous cases and small orders}
+\subh{Necessity}
+Let $H=\lfloor n/2\rfloor$. A pair $i,i+d$ contributes $d$ modulo two to the sum of occupied positions. Summing gives
+\[
+ n(2n+1)-p-q\equiv \frac{n(n+1)}2-m\pmod2.
+\]
+Now $n(n+1)/2\equiv n+H\pmod2$. This is the necessary condition of Reid [1, Theorem 6.1], written as one congruence. Reversing a word preserves all distances and the condition.
+
+\subh{The scope of the question}
+Reid [1, item 2, p.~54] and Reid and Shalaby [2, Conjecture 2] propose that parity suffices. If $m=n$, the problem becomes a $(p,q)$-extended Rosa sequence of order $n-1$. The two known exclusions for positive Rosa order [1, Theorem 2.4], due to Linek and Shalaby [3], give $(n,m,p,q)=(2,2,2,3)$ and $(5,5,5,6)$. In the first case only positions 1 and 4 are available for distance 1.
+
+Theorem 14 of [2] treats the prescribed pair $2n-2,2n-1$. A vacancy at the first or last position reduces to the single-vacancy problem studied by Baker, Linek and Shalaby [4]. The question with \emph{two missing distances and no vacancies} is Conjecture 3 of [2]. We use the strip method of the companion note [5], whose replacement step was motivated by Gu, Zhang and Cao [6, pp.~70--71]. The proofs below are self-contained apart from the supplied finite computation.
+
+\subh{Direct checks for $1\le n<100$}
+For a set $S$ of available sites and a list $D$ of remaining distances, try every $i\in S$ with $i+d\in S$ for the first distance $d$. Recurse after deleting $i,i+d$ and $d$. With $D$ empty, accept exactly when $S$ is empty. Splitting on the pair of length $d$ proves the equivalence by induction. Starting with $[1,2n]\setminus\{p,q\}$ and the required labels gives the following counts, including reversals.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Order & 1&2&3&4&5&6&7--99\\
+\midrule
+Pass parity & 1&6&21&56&115&198&24,337,903\\
+Have a word & 1&5&15&45&110&194&24,337,903\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recursion in Lean checks the entire table of exceptions through order six. For orders 7--99 the C++ program supplies a witness for every admissible input. It can move a pair into a vacancy, exchange the omitted distance with a pair, or reverse a word to accelerate the search. It checks all coordinates afresh. Each of $n-1$ required distances supplies two sites at the right separation. Together with $p,q$ these must hit every site, so all $2n$ sites are distinct. No search limit can certify impossibility.
+
+\newpage
+\hd{Two strips and a finite remainder}
+For the construction use \textbf{zero-based} positions. Write $P=p-1$, $Q'=q-1$ and $n=2H+e$, $e\in\{0,1\}$. The parity test is unchanged. Assume $H\ge50$. We describe rules with bounded parameters. Pages 9--11 explain how we verify that every input has a rule.
+
+\subh{Layout}
+Choose $k\ge1$, $\rho\in\{0,1\}$, and margins $a,c\ge0$ with $a+c\le2k-1$. Put $D_0=n-k-\rho$, $D_1=n-k-1+\rho$. Use two strips
+\[
+ [A_0,A_0+D_0]=[a,a+D_0],\quad
+ [A_1,A_1+D_1]=[2n-1-c-D_1,2n-1-c].
+\]
+There are $g=2k-1-a-c$ positions between them. Choose a cutoff $2\le B\le \min(D_0,D_1)$. In a strip $[A,A+D]$ write
+\[
+ U_+(t)=A+t,\qquad U_-(t)=A+D-t,\qquad
+ L=1+\left\lfloor(D-B)/2\right\rfloor.
+\]
+At each rank $0\le t<L$ put the ordinary pair $U_+(t),U_-(t)$ of length $D-2t$. These pairs use the two arms. They leave the \emph{core} $[A+L,A+D-L]$ free.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.79cm]
+ \foreach \x in {0,8.75}{
+    \fill[sea!10] (\x,-.2) rectangle ++(7.45,.4);
+    \fill[ochre!30] (\x+3,-.2) rectangle ++(1.45,.4);
+    \foreach \i in {0,...,5}{
+      \pgfmathsetmacro{\height}{2.05-.24*\i}
+      \draw[sea] (\x+.22+.49*\i,.21) ..controls +(0,\height) and +(0,\height).. (\x+7.23-.49*\i,.21);
+    }
+    \node[font=\small\sffamily,text=ink] at (\x+1.5,-.65) {left arm};
+    \node[font=\small\sffamily,text=ochre] at (\x+3.725,-.65) {core};
+    \node[font=\small\sffamily,text=ink] at (\x+5.95,-.65) {right arm};
+ }
+ \node[text=ink] at (8.1,0) {$g$};
+ \node[text=ink] at (-.55,0) {$a$};
+ \node[text=ink] at (16.75,0) {$c$};
+\end{tikzpicture}
+
+{\small The two diameters have opposite parities. Rank zero is the outermost pair.}
+\end{center}
+Across both strips the ordinary lengths are exactly $[B,n-k]$, once each. Maintain a set $\vac$ of free positions and a set $\req$ of lengths still to place. Initially $\vac$ consists of the margins and cores, while
+\[
+ \req=[1,B-1]\cup[n-k+1,n].
+\]
+The next four pages give local changes to these sets. A change can move a vacancy far along an arm or omit a distance deep inside it. Its effect on $\vac$ and $\req$ is confined to a bounded number of sites and lengths. Once both vacancies and the omission have been accounted for, an ordinary matching calculation on the remaining sets finishes the construction.
+
+
+\newpage
+\hd{A displacement lemma}
+In local coordinates suppose bond $i$ can be replaced by two ranks $l_i,r_i$ with $l_i+r_i=2i$. We need one prescribed gap on the first side and two consecutive unused ranks on the second.
+
+\subh{Lemma 1}
+Let $h\ge1$, $b\ge0$ and $M=h+2b-1$. Integers $\delta_i$ for $1\le i\le M$ can be chosen with
+\[
+ \{i+\delta_i\}=[1,M+1]\setminus\{h\},\qquad
+ \{i-\delta_i\}=[-1,M]\setminus\{b-1,b\}
+\]
+if and only if $(h,b)\ne(3,1)$. Both lists have distinct entries.
+
+\subh{Proof}
+For $(3,1)$, rank 1 would need two entries summing to 2. None is available. For $b=0$ use zero shifts. Induct on $M$. The following lists, checked by addition and subtraction, handle the three inputs that would recurse to $(3,1)$.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+$(h,b)$ & $\delta_1,\ldots,\delta_M$\\
+\midrule
+$(3,4)$ & $0,0,4,4,-1,-1,-1,3,0,0$\\
+$(4,3)$ & $1,1,-2,5,1,-1,1,-1,1$\\
+$(6,1)$ & $2,0,-2,0,2,-1,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $h>b+2$, start with $b$ shifts of $2$ and two shifts of $-b$. This uses $[1,b+2]$ on the first side and $[-1,b-2]\cup\{2b+1,2b+2\}$ on the second. Append the list for $(h-b-2,b)$, translating the indices and both sets of ranks by $b+2$. These blocks give the required sets.
+
+Now $h\le b+2$. Put $t=\lfloor h/2\rfloor$, $A=b+t$. For each row below take a smaller solution with $A-1$ indices and the parameters $h',b'$ indicated. For $i<A$ use $\delta_i=k-\delta'_{A-i}$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$h$ & $M$ & $h'$ & $b'$ & $k$ & $\delta_A$ & $\delta_i$ for $i>A$\\
+\midrule
+$2t+1$ & $2A$ & $A+1-h$ & $t$ & 1 & $A+1$ & 0\\
+$2t$ & $2A-1$ & $A+2-h$ & $t-1$ & 2 & $1-A$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $h'\ge1$ by $h\le b+2$ and the exclusion of $(3,1)$, and $b'\ge0$. The small ranks transform by $l=A+k-l'$, $r=A-k-r'$. In the first row this gives $[1,A]\setminus\{h\}$ and $[0,A]\setminus\{b-1,b\}$. In the second it gives $[2,A+1]\setminus\{h\}$ and $[-1,A-1]\setminus\{b-1,b\}$. The center and tail supply the remaining entries in each row. This completes the induction. \hfill$\square$
+
+\newpage
+\hd{Putting a vacancy on an arm}
+Fix one strip. Use the sign $s\in\{+1,-1\}$ for the chosen arm, and $-s$ for its opposite. The vacancy is wanted at $U_s(x)$, $0\le x<L$. Select a stride $z\in[1,B-1]$ and an integer $f$ such that
+\[
+  -z\le f<2z,\qquad f<L,\qquad x=f+2bz,\qquad b\ge0.
+\]
+Call the following operation a \emph{swing}. It changes only ranks congruent to $f$ modulo $z$, one extra site and two sites of the core. Put
+\[
+ M=\left\lfloor\frac{L-1-f}{z}\right\rfloor,\quad
+ R=f+(M+1)z,\quad h=M+1-2b.
+\]
+Then $M\ge0$ and $h\ge1$. Require $(h,b)\ne(3,1)$.
+
+\subh{1. Release any outer pairs}
+For each $t=f,f-z,\ldots$ with $t\ge0$, remove the ordinary pair, add its two sites to $\vac$ and put its length $D-2t$ in $\req$. When $f<0$ this list is empty. All remaining ranks of this residue are exactly $f+z,\ldots,f+Mz$ in steps of $z$.
+
+\subh{2. Reserve the extra sites}
+Take $U_s(f)$ and $U_{-s}(R),U_{-s}(R+z)$ out of $\vac$. All must be available. In particular $f<0$ requires a free site outside this strip. The latter two sites must be in the core, so $L\le R$ and $R+z\le D-L$. Take the short length $z$ out of $\req$.
+
+\subh{3. Rearrange}
+Number the remaining ranks from the core outwards by
+\[
+ T(i)=R-iz,\qquad 1\le i\le M.
+\]
+The extra first-side site has index $M+1$ and the opposite two have indices $0,-1$. Apply Lemma 1, using the pairs
+\[
+ \big(U_s(T(i+\delta_i)),\ U_{-s}(T(i-\delta_i))\big)
+ \quad(1\le i\le M).
+\]
+Both physical endpoints have moved by $-s z\delta_i$, so their separation is exactly $D-2T(i)$. On the opposite arm put length $z$ at local indices $b-1,b$. Lemma 1 now leaves exactly $T(h)=x$ on side $s$ empty. This holds also when $b=0$, including an empty ordinary list.
+
+\subh{Disjointness}
+Two residue classes $t\equiv r_i\pmod{z_i}$ in the same strip are disjoint if their residues differ modulo $\gcd(z_1,z_2)$. We impose this test on the entire progressions used by different operations, in addition to checking every reservation from $\vac$ and $\req$.
+
+\newpage
+\hd{When two ranks are congruent}
+For two positions on the same arm, swings can conflict even when their intended vacancies are far apart. Here is a local correction that works for arbitrarily large gaps.
+
+\subh{Lemma 2}
+Suppose the wanted ranks are $x<y$ on arm $s$, with $4\mid y-x$. First make vacancies at $x-2$ and $y+2$ on that arm. Suppose all ordinary pairs at ranks
+\[
+ I=\{x,y\}\cup\{x-1,x+1,x+3,\ldots,y-1,y+1\}
+\]
+are still intact. The vacancies can be moved to $x,y$ without changing the multiset of distances.
+
+\subh{Proof}
+At each $i\in I$ replace the two ranks by $i+\delta_i$ on arm $s$ and $i-\delta_i$ on arm $-s$. Both endpoints translate by $s\delta_i$. Use the shifts
+\[
+\begin{array}{c|c|c|c}
+ i & x-1,x & x+1,x+3,\ldots,y-1 & y,y+1\\ \hline
+ \delta_i & -1,-1 & +2,-2,+2,-2,\ldots,+2,-2 & +1,+1 .
+\end{array}
+\]
+The middle list has even length. On the chosen side its consecutive pairs of entries exchange places. The four end entries become $x-2,x-1,y+1,y+2$. On the other side the middle images alternate between two progressions starting at $x-1$ and $x+5$, each of step four. Together they cover the progression from $x-1$ to $y+1$ of step two except $x+1,y-1$. The four end images supply those missing ranks and $x,y$. Thus the opposite ranks are permuted and the chosen ranks are $(I\setminus\{x,y\})\cup\{x-2,y+2\}$. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.84cm]
+ \foreach \t in {-2,...,10}{
+  \node[font=\scriptsize,text=ink] at (\t,2.23) {$\t$};
+  \fill[ink!35] (\t,1.78) circle (1.35pt);
+  \fill[ink!35] (\t,0) circle (1.35pt);
+ }
+ \foreach \i/\j in {-1/-2,0/-1,1/3,3/1,5/7,7/5,8/9,9/10}
+    \draw[->,sea,thick,shorten >=2pt] (\i,1.78)--(\j,0);
+ \foreach \t in {-2,10}\draw[ochre,thick] (\t,1.78) circle (3.4pt);
+ \foreach \t in {0,8}\draw[ochre,thick] (\t,0) circle (3.4pt);
+ \node[anchor=east,font=\small\sffamily,text=ink] at (-2.5,1.78) {Before};
+ \node[anchor=east,font=\small\sffamily,text=ink] at (-2.5,0) {After};
+\end{tikzpicture}
+
+{\small Chosen arm for $y-x=8$, in ranks relative to $x$. Circles mark the vacancies.}
+\end{center}
+The checker calls this correction a \emph{relay}. The two effective swing targets must be in the arm. For each occupied progression in this strip, its step must be even, its residue of the same parity as $x$, and neither $x$ nor $y$ may lie in it. These tests keep $I$ intact. For instance when $12\mid y-x$, strides 6 and 12 can use the two effective residues, which differ modulo six.
+
+
+\newpage
+\hd{Removing a length from a strip}
+If $m$ is already in $\req$, simply delete it. Otherwise cut its ordinary pair from the strip containing $m$. A rule may also cut a second length $\beta=H+K\ne m$ and restore it later as a \emph{bridge} between two free sites. Every cut length must be in the original band of ordinary lengths of its strip.
+
+\subh{Lemma 3. One cut}
+To cut $D-2T$ with $0\le T<L$, choose a short length $d$ from $\req$, a sign $s$, and write $r$ for the first integer at least $L$ congruent to $T$ modulo $d$. Require $r\le D-L$ and $U_s(r)$ available. Reserve the progression of $T$ modulo $d$ in this strip, subject to the disjointness tests on pp.~5--6. Then the update is
+\[
+ \req\gets\req\setminus\{d\},\qquad
+ \vac\gets(\vac\setminus\{U_s(r)\})\cup\{U_{-s}(r-d)\}.
+\]
+
+\textit{Proof.}
+Use $U_s(T),U_s(T+d)$ for $d$. At $i=T+d,T+2d,\ldots,r-d$ use $U_s(i+d)$ and $U_{-s}(i-d)$. These endpoints translate by $sd$, preserving the distance. The new ranks on side $s$ are $T,T+d,\ldots,r$. The opposite ranks are $T,T+d,\ldots,r-2d$. This proves the update, including $r=T+d$ when the latter list is empty. Different progressions share no ordinary ranks, and a reserved core site cannot be taken twice. \hfill$\square$
+
+\subh{Two successive cuts}
+There is an alternative when both cuts are in one strip with no swings. Cut the larger length first with $d=1$, choosing sign $\epsilon=\pm1$. This translates \emph{every} remaining pair of larger rank by $\epsilon$. The entire core moves by the same amount. For $\epsilon=1$ the leftmost core site disappears and one site opens on the right. For $\epsilon=-1$ the opposite happens. This is just Lemma 3.
+
+Now apply Lemma 3 at the larger rank, using a second short length $d>1$ and adding $\epsilon$ to both sites in the update. All ranks used by this second cut are strictly beyond the first cut. Only the residue of the larger rank modulo $d$ affects the result. This explains the double-cut test on p.~9.
+
+\subh{Closing}
+Delete any prescribed vacancy supplied directly by $\vac$. If a bridge is used, take its two endpoints out of $\vac$ and verify their separation $\beta$. Finally consume both sites and the indicated length for every closing pair. Both sets must end empty. Each update has tracked disjoint sites and distinct distances exactly, so these tests suffice for a word.
+
+\newpage
+\hd{A worked family}
+Here is one rule that covers a difficult alignment. It gives a short example of how to inspect a certificate by hand. For odd $H\ge 51$ take
+\[
+ n=2H+1,\quad m=1,\quad Q'=H,\quad
+ 3\le P\le H-5,\quad P\equiv3\pmod4 .
+\]
+Use $(k,\rho,a,c,B)=(8,0,3,9,8)$. The strips are $[3,2H-4]$ and $[2H,4H-8]$, both with $L=H-7$. Their cores are $[H-4,H+3]$ and $[3H-7,3H-1]$.
+
+Apply a swing on the left arm of the first strip, with $z=2$, $f=0$ and $x=P-3$. Here $b=(P-3)/4$ and $M=(H-9)/2>4$. Since $x<L$, we have $h=M+1-2b\ge1$. Release rank zero and reserve its left site, so the distance $2H-7$ returns to $\req$. The other two reservations are $H+3,H+1$ because $R=H-7$. Length 2 is used by the swing. Delete $H$ as the second vacancy and 1 as the omitted length.
+
+No cut or bridge is needed. The following pairs close the construction.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+Distance & Start & End & Distance & Start & End\\
+\midrule
+$2H+1$ & $H-4$ & $3H-3$ & $2H-6$ & 2 & $2H-4$\\
+$2H$ & $H-2$ & $3H-2$ & $2H-7$ & $H+2$ & $3H-5$\\
+$2H-1$ & $H-3$ & $3H-4$ & 7 & $4H-7$ & $4H$\\
+$2H-2$ & 0 & $2H-2$ & 6 & $3H-7$ & $3H-1$\\
+$2H-3$ & $2H-1$ & $4H-4$ & 5 & $4H-6$ & $4H-1$\\
+$2H-4$ & 1 & $2H-3$ & 4 & $4H-3$ & $4H+1$\\
+$2H-5$ & $H-1$ & $3H-6$ & 3 & $4H-5$ & $4H-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries in the two distance columns are $3,\ldots,7$ and $2H-7,\ldots,2H+1$. Subtracting each start from its end gives the displayed polynomial. The 28 endpoints are exactly
+\[
+\begin{aligned}
+ & [0,2]\ \cup\ [2H-4,2H-1]\ \cup\ [4H-7,4H+1]\\
+ & {}\cup [H-4,H-1]\ \cup\ \{H+2\}\ \cup\ [3H-7,3H-1].
+\end{aligned}
+\]
+These are precisely the unreserved sites. In particular, $P$ has disappeared completely from the closing calculation. Only the displacement list changes as $P$ varies.
+
+\newpage
+\hd{Verifying an infinite family}
+The checker represents a family by $H=H_0+Qj$, $j\ge0$, together with $e$ and one condition on each of $P,Q',m$. A condition either fixes the value to $uH+v$ or places it between two affine functions, inclusive, in one residue class modulo $s\mid Q$. The domain also satisfies $0\le P<Q'<2n$ and $1\le m\le n$. All slopes are integral.
+
+\subh{Bounds and residues}
+Rounding a lower bound up to its residue class adds the same offset at every step. Rounding an upper bound down has the same property. Thus a lower bound dominates a line for all $j$ if it does so at $H_0$ and its slope is at least as large. The upper test is dual. A fixed expression has constant residue modulo $d$ if $d\mid uQ$. For an interval condition require $d\mid s$. Taking ranks relative to an arm just adds a line or subtracts from a line. All these tests are sufficient, even if some of the families are empty at $H_0$.
+
+\subh{Swings}
+The checker verifies $0\le x<L$, $f\le x$, $x\equiv f\bmod 2z$ and all the tests of p.~5. Since $z\mid Q$ and $L$ has slope one, $M$ increases by $Q/z$ per step. The single forbidden input requires $M=4$ and $x=f+2z$. If the first equation has a nonnegative integral step, reject when the second is allowed there. The first core rank $R$ has slope one, so testing $R+z\le D-L$ at $H_0$ suffices. For a relay, $P<Q'$ orders the two ranks according to the chosen arm. Congruence modulo four and the tests of p.~6 then suffice.
+
+\subh{Cuts}
+For length $u$ test $B\le u\le D$ and $u\equiv D\bmod2$. The cut rank $(D-u)/2$ has constant residue modulo $d$ when $d\mid Q$ and $u$ has constant residue modulo $2d$. Hence $r$ on p.~7 also has slope one. Separate $m$ and $\beta$ by bounds or different residues. For successive cuts, use the smaller length for the second cut. When their order can change, require that both possible lengths have the same constant residue modulo $2d$.
+
+\subh{Bookkeeping}
+The remaining sites and distances in $\vac,\req$ are affine. Each reservation and each closing pair must match both coefficients, with multiplicity. For compactness the producer encodes a line $aH+b$ by $t=aC+b$ with $C=H_0+50Q$. The verifier decodes $a=\lfloor(t+C/2)/C\rfloor$, $b=t-aC$ and checks the polynomial identities. Equality at a sample order would be insufficient. Disjointness follows from the initial layout and the proved updates, which preserve disjointness at every order.
+
+
+\newpage
+\hd{Why the finite cover is exhaustive}
+Start with 48 choices $(H_0,e)$, $50\le H_0\le73$, $e=0,1$, and period $Q=24$. This covers $n\ge100$ exactly once. Use the five centers
+\[
+ C_0=0,\quad C_1=H,\quad C_2=n,\quad C_3=2n-H,\quad C_4=2n.
+\]
+For either position take every single offset in $[C_i-8,C_i+7]$ on the board, and each of the 24 residues on every intervening interval $[C_i+8,C_{i+1}-9]$. This gives $64+96=160$ choices. For $m$ use the 12 constants $1,\ldots,12$, each residue on $[13,n-5]$, and $n-4,\ldots,n$, giving 41 choices.
+
+Discard failures of parity, which is constant on each product. Allow both orders of the residues within the same intervening interval, even two equal residues. A position choice reflects to a unique choice under $x\mapsto 2n-1-x$. Take the lexicographically earlier pair of indices under reversal. The verifier checks that every pair of choices is represented in one orientation unless its lower first position is at least its upper second position for all $H$. There are $6{,}888{,}000$ retained roots.
+
+\subh{Subdivisions}
+At any depth accept a verified rule or descend to \emph{every} child specified by \td{cases.hpp}. The rows give the new periods for $H$, variable positions and variable labels, followed by the thresholds used for splitting off individual offsets.
+\begin{center}
+\begin{tabular}{crrrr rr}
+\toprule
+Depth & $Q$ & Positions & $m$ & Radius & Low & Top\\
+\midrule
+1&24&24&24&16&25&6\\
+2&48&24&48&17&26&6\\
+3&48&48&48&18&26&7\\
+4&96&48&48&26&50&9\\
+5&96&96&96&30&50&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+A larger period simply enumerates the finer residues. At an interval end, one may peel off the first or last admissible value as a single affine expression, retaining the residual interval. Do this for a position within the indicated band $[C_i-r,C_i+r-1]$ at either end, and for $m$ below Low or above $n-\mathrm{Top}$ at the corresponding outer end. At depth two also split the remaining variable $m$ into values below, inside and above $[H-19,H+19]$, listing every matching offset inside. The first two rows peel before refining the position and label moduli. Later rows refine first. Some pieces deliberately overcover the parent. None of these operations can omit an input.
+
+\newpage
+\hd{Verification and reproducibility}
+\subh{Tightening bounds}
+In a subdivision one can use $P<Q'$ to shorten an interval. Let $g$ be the gcd of the two position moduli, counting a fixed value as modulus zero. For $g>0$ the gap is at least the least positive representative of $Q'-P$ modulo $g$. That representative is constant along the family. Use this gap to lower the upper bound on $P$ or raise the lower bound on $Q'$ when the corresponding bounds have equal slopes. Round to the appropriate residues. Discard a position pair only when the lower bound for $P$ dominates the upper bound for $Q'$ throughout. An initial $H$ may be skipped if a rounded interval is empty or the two positions cannot be strictly ordered there.
+
+\subh{Finite computation}
+The program \td{produce.cpp} looks for layouts and steps. To match the free sites it uses exact cover with one column per site and per length and one row per admissible pair, using dancing links [7]. A failed search can only request subdivision or stop with an error. The optional hints select candidates to save time. They are unnecessary for regeneration.
+
+The separate program \td{verify.cpp} takes the roots in the order prescribed on p.~10 and reads the rule or subdivision at each node. It checks the rule with \td{audit.hpp} or verifies every child recursively. It rejects extra or missing data. No search code is linked to this verifier. The counts below include repeated uses of a rule.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Depth & 0 & 1 & 2\\
+Rules & 6,678,148 & 142,199 & 2,213,749\\
+\midrule
+Depth & 3 & 4 & 5\\
+Rules & 79,576 & 132,504 & 27,283\\
+\bottomrule
+\end{tabular}
+\end{center}
+All roots pass. By induction on the tree and the preceding lemmas, every admissible input with $H\ge50$ has a word. Together with p.~2 this proves the theorem. \hfill$\square$
+
+\subh{What to check}
+At the repository root run \td{make check-two-holes}. Compare the output for the 48 groups with \td{two-holes/checks.txt}. The verifier also expands examples and checks their words directly. The universal step is the coefficient and congruence calculation on p.~9.
+
+The Lean files under \td{formal/MathResearch/Hooks} prove necessity, the exact small-order result through six, Lemmas 1 and 2 and their placement in a strip, and assembly of a full packing into a word. See [5] for the related formal replacement lemma. The finite checks above order six and their linkage to the strip argument are outside this Lean proof.
+
+\newpage
+\hd{References and attribution}
+\begingroup\small
+\textbf{[1]} Colin Reid.
+\href{https://hdl.handle.net/20.500.14783/1948}{\emph{Extended near-Skolem type sequences, infinite Skolem sequences, and related topics}}.
+MSc thesis, Memorial University of Newfoundland, 2005. Theorem 2.4, p.~10, lists the two exceptions for extended Rosa sequences. Definition 12, p.~14, sets out the two-vacancy problem. Theorem 6.1, pp.~52--53, gives the necessary conditions. Item 2 on p.~54 proposes sufficiency.
+
+\textbf{[2]} Colin Reid and Nabil Shalaby.
+\href{https://doi.org/10.12988/imf.2006.06076}{The existence of two new classes of near-Skolem type sequences}.
+\emph{International Mathematical Forum} \textbf{1} (19), 909--932, 2006. See \href{https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf\#page=14}{Theorem 14, p.~922}, and \href{https://www.m-hikari.com/imf-password/17-20-2006/shalabyIMF17-20-2006.pdf\#page=22}{Conjectures 1--3, p.~930}.
+
+\textbf{[3]} Václav Linek and Nabil Shalaby.
+\href{https://doi.org/10.1016/j.disc.2007.04.017}{The existence of $(p,q)$-extended Rosa sequences}.
+\emph{Discrete Mathematics} \textbf{308} (9), 1583--1602, 2008.
+For the precise statement we used the earlier account in [1].
+
+\textbf{[4]} C. A. Baker, V. Linek and Nabil Shalaby.
+Extended near Skolem sequences.
+\emph{Journal of Combinatorial Designs},
+\href{https://doi.org/10.1002/jcd.21801}{Part I}, \textbf{29} (11), 765--785, 2021,
+\href{https://doi.org/10.1002/jcd.21805}{Part II}, \textbf{29} (12), 833--869, 2021, and
+\href{https://doi.org/10.1002/jcd.21851}{Part III}, \textbf{30} (10), 637--652, 2022. These papers concern one vacancy. No result from this series is needed to verify the construction.
+
+\textbf{[5]} \href{https://github.com/Yanze6767/math-research/tree/main/two-defects}{\emph{Perfect Skolem sets with two missing distances}}.
+Companion research note in this repository, 14 December 2026. The replacement in Lemma 3 is the same operation in ranks measured from the outside. Its application here restricts it to progressions disjoint from the vacancy operations.
+
+\textbf{[6]} Kunxuan Gu, Fujie Zhang and Haitao Cao.
+\href{https://ajc.maths.uq.edu.au/download/87/ajc_v87_p068.pdf}{The existence of $(1,m)$-near-Skolem sequences}.
+\emph{Australasian Journal of Combinatorics} \textbf{87} (1), 68--85, 2023. See the insertion of length two on pp.~70--71.
+
+\textbf{[7]} Donald E. Knuth.
+\href{https://arxiv.org/abs/cs/0011047v1}{Dancing Links}. arXiv:cs/0011047v1, 2000.
+See the exact cover algorithm and its reversible list operations.
+
+\textbf{[8]} Alexey Ignatiev, António Morgado and João Marques-Silva.
+\href{https://doi.org/10.1007/978-3-319-94144-8_26}{PySAT: A Python Toolkit for Prototyping with SAT Oracles}. SAT 2018, 428--437.
+We used PySAT with \href{https://github.com/arminbiere/cadical/releases/tag/rel-1.9.5}{CaDiCaL 1.9.5} to explore short displacement patterns during discovery. The final checks require neither package.
+\endgroup
+
+\subh{Review status}
+AI assisted with the constructions, programs and exposition. This draft awaits independent review. See \td{SOURCES.md} for the search record and limits. We make no claim of priority.
+\end{document}
