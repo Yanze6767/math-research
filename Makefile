@@ -3,15 +3,27 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := two-holes two-defects xrays skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
+NOTES := near-langford two-holes two-defects xrays skolem chord-genus balanced edges nesting insertion distance binomial forest ternary partitions quadratic double-words
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: lean lean-index check check-two-holes check-two-holes-fresh check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
+.PHONY: lean lean-index check check-near-langford check-two-holes check-two-holes-fresh check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words pdf $(addprefix pdf-,$(NOTES))
 
-check: check-two-holes check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
+check: check-near-langford check-two-holes check-two-defects check-xrays check-skolem check-chord-genus check-balanced check-edges check-nesting check-insertion check-distance check-binomial check-forest check-ternary check-partitions check-quadratic check-double-words
 
 build:
 	mkdir -p build
+
+check-near-langford: | build
+	$(PYTHON) near-langford/check.py > build/near-langford.txt
+	diff -u near-langford/checks.txt build/near-langford.txt
+	$(PYTHON) near-langford/construct.py 4 10 17 | grep -Fx 'Word 12 6 17 15 13 8 4 6 16 11 4 14 12 8 9 7 5 13 15 17 11 5 7 9 16 14'
+	$(PYTHON) near-langford/construct.py 4 10 17 --at 20 | grep -Fx '17'
+	$(PYTHON) near-langford/construct.py 4 10 17 --blocks | grep -Fx 'Row 1211'
+	$(PYTHON) near-langford/construct.py 3 7 13 | grep -F 'opposite parity'
+	$(PYTHON) near-langford/construct.py 4 6 12 | grep -F 'exceeds'
+	! $(PYTHON) near-langford/construct.py 4 3 17 > /dev/null 2>&1
+	! $(PYTHON) near-langford/construct.py 4 10 17 --at 27 > /dev/null 2>&1
+	@echo "Near-Langford checks passed."
 
 build/holes-%: two-holes/%.cpp $(wildcard two-holes/*.hpp) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@

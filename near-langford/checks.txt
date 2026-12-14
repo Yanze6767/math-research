@@ -1,0 +1,12 @@
+Region  Trees  Leaves  MaxDepth  MaxLabels
+     0     32     499        13         19
+     1     32     406        14         17
+     2     32     773        18         17
+     3      8      35         6         11
+Total trees 104
+Symbolic leaves verified 1713
+Damaged leaves rejected 1713
+Independent matching decisions through nine pairs 714
+Inputs through eighty pairs 96446
+Full words verified on these inputs 43520
+Compressed queries at defect 10^100 passed

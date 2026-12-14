@@ -1,6 +1,6 @@
 # Lean verification
 
-[Two prescribed vacancies](../two-holes/formal.md) · [Two missing distances](../two-defects/formal.md) · [Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
+[Near-Langford sequences](../near-langford/formal.md) · [Two prescribed vacancies](../two-holes/formal.md) · [Two missing distances](../two-defects/formal.md) · [Permutation X-rays](../xrays/formal.md) · [Skolem-type sequences](../skolem/formal.md) · [Genus ranges](../chord-genus/formal.md) · [Equal genus frequencies](../balanced/formal.md) · [Marked edges](../edges/formal.md) · [Arredondo's Conjecture 1](MathResearch/Minimum.lean) · [Insertion stability](../insertion/formal.md) · [Nabergall's Conjecture 2.2.9](../distance/formal.md) · [Chung's Conjecture 5.2](MathResearch/Counterexample.lean) · [Axiom report](MathResearch.lean) · [All notes](../README.md)
 
 The project pins [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [mathlib 4.24.0](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). With Elan installed, run the following from the repository root.
 
@@ -11,6 +11,12 @@ lake env lean MathResearch.lean
 ```
 
 The first build downloads the dependencies in `lake-manifest.json`. Compiling mathlib from source can take time. The final command explicitly prints the axiom dependencies of the named results.
+
+## Near-Langford sequences
+
+[Nordh (2005), p. 16](https://arxiv.org/pdf/math/0506155v1#page=16) · [Formal guide](../near-langford/formal.md) · [Proof](../near-langford/proof.pdf)
+
+[`MathResearch.Langford.near_langford`](MathResearch/Langford/Nordh.lean) proves that the parity and total-distance tests suffice as well as being necessary for an interval with one internal distance removed. The theorem `sum_tests` includes endpoint omissions. [Plan](MathResearch/Langford/Plan.lean) verifies block pairings, [Branches](MathResearch/Langford/Branches.lean) proves that the case splits cover each family and [All](MathResearch/Langford/All.lean) assembles the residue classes. Build this topic with `lake build MathResearch.Langford.Nordh` from `formal/`.
 
 ## Two prescribed vacancies
 

@@ -2,7 +2,7 @@
 
 [Research overview](README.md) · [Sources and prior work](SOURCES.md) · [Bibliography](references.bib) · [Lean proofs](formal/)
 
-All sixteen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
+All seventeen manuscripts are in English. They are AI-assisted drafts awaiting independent review.
 
 ## Conjectures from 2005 to 2014
 
@@ -22,10 +22,15 @@ These nine statements appear in seven manuscripts. The dates refer to the versio
 
 The [binary X-ray conjecture in §4](https://arxiv.org/pdf/math/0506334v1#page=7) is a separate question and remains open here. See [the full list](#all-manuscripts) for the later conjectures, research questions, reproductions and partial results.
 
+## Near-Langford existence problem (2005)
+
+[Nordh, p. 16, paragraph before Theorem 28](https://arxiv.org/pdf/math/0506155v1#page=16) states a separate open question. We count it separately from the nine conjectures above. The [manuscript](near-langford/proof.pdf) gives an exact criterion for an interval of $n+1$ positive integers with one distance removed. The remaining sum $S$ must satisfy $S\equiv n\pmod2$ and $S\le n^2$, and these conditions suffice. [Lean verifies both directions](near-langford/formal.md) for all orders. The [prior cases](SOURCES.md#near-langford-sequences) include defects one and two and the extremal case. This result covers the interval family within the broader setting of [Conjecture 8](https://arxiv.org/pdf/math/0506155v1#page=4).
+
 ## All manuscripts
 
 | Topic | PDF | Read online | Source |
 | --- | --- | --- | --- |
+| Near-Langford sequences of arbitrary defect | [7 pages](near-langford/proof.pdf) | [Criterion and constructor](near-langford/) | [LaTeX](near-langford/proof.tex) |
 | Two prescribed vacancies | [12 pages](two-holes/proof.pdf) | [Classification and verification](two-holes/) | [LaTeX](two-holes/proof.tex) |
 | Two missing distances | [10 pages](two-defects/proof.pdf) | [Existence and construction](two-defects/) | [LaTeX](two-defects/proof.tex) |
 | Permutation X-rays | [4 pages](xrays/proof.pdf) | [Counterexamples and uniqueness](xrays/) | [LaTeX](xrays/proof.tex) |

@@ -10,6 +10,7 @@ import MathResearch.Insertion.Count
 import MathResearch.Insertion.Examples
 import MathResearch.Insertion.Fast
 import MathResearch.Insertion.Infinite
+import MathResearch.Langford.Nordh
 import MathResearch.Minimum
 import MathResearch.Near.Nordh
 import MathResearch.Rigid.Positions
@@ -17,6 +18,15 @@ import MathResearch.Skolem.Nordh
 import MathResearch.XRay.Classification
 
 /-! Print the axiom dependencies of each formalized result. -/
+#print axioms MathResearch.Langford.near_langford
+#print axioms MathResearch.Langford.criterion
+#print axioms MathResearch.Langford.sum_tests
+#print axioms MathResearch.Langford.necessary
+#print axioms MathResearch.Langford.read_word
+#print axioms MathResearch.Langford.track
+#print axioms MathResearch.Langford.accepted
+#print axioms MathResearch.Langford.verified
+#print axioms MathResearch.Langford.sufficient
 #print axioms MathResearch.Hooks.Swing.criterion
 #print axioms MathResearch.Hooks.swing_pack
 #print axioms MathResearch.Hooks.relay

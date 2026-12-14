@@ -1,0 +1,302 @@
+\input{preamble.tex}
+\usepackage{tikz}
+\definecolor{ochre}{HTML}{AA481C}
+\paper{Pairings\quad / \quad Near-Langford sequences}{Near-Langford sequences of arbitrary defect}
+\newcommand{\repo}[2]{\href{https://github.com/Yanze6767/math-research/blob/main/#1}{#2}}
+\newcommand{\leanfile}[2]{\repo{formal/MathResearch/Langford/#1.lean}{#2}}
+\newcommand{\nn}{\mathbb Z_{\ge0}}
+\begin{document}
+
+\titleblock{Near-Langford sequences of arbitrary defect}{A sum criterion and a construction verified for every order in Lean 4}
+
+Take the consecutive integers from $a$ to $b$ and delete one of them, $m$. Can we write each remaining integer $d$ twice so that its two positions differ by $d$? We require a word without blanks. For $a<m<b$ this is the near-Langford existence problem posed by Nordh [1, p.~16].
+
+\subh{Theorem}
+Let $1\le a\le m\le b$ with $a<b$. Put
+\[
+ D=\{a,a+1,\ldots,b\}\setminus\{m\},\qquad n=b-a,\qquad
+ S=\sum_{d\in D}d=\frac{(a+b)(n+1)}2-m.
+\]
+A word of length $2n$ exists if and only if
+\[
+ \boxed{\qquad S\equiv n\pmod 2\qquad\text{and}\qquad S\le n^2.\qquad}
+\]
+In every feasible case one can specify the matching by at most 19 pairs of equal-length blocks. Within each pair, match the blocks in reverse order.
+
+\begin{center}
+\begin{tikzpicture}[x=.594cm,y=1cm]
+  \foreach \x/\y/\col in {2/4/ochre,17/19/ochre,14/16/sea,21/23/sea}
+    \fill[fill=\col!11,rounded corners=2pt] (\x-.48,-.25) rectangle (\y+.48,.25);
+  \foreach \x/\y/\z in {2/19/2.05,3/18/1.55,4/17/1.05}
+    \draw[ochre,line width=.83pt] (\x,.25) ..controls +(0,\z) and +(0,\z)..(\y,.25);
+  \foreach \x/\y/\z in {14/23/1.52,15/22/1.09,16/21/.66}
+    \draw[sea,line width=.83pt] (\x,-.25) ..controls +(0,-\z) and +(0,-\z)..(\y,-.25);
+  \foreach \v [count=\i from 0] in {12,6,17,15,13,8,4,6,16,11,4,14,12,8,9,7,5,13,15,17,11,5,7,9,16,14}
+    \node[text=ink,font=\small\sffamily\bfseries,inner sep=0] at (\i,0) {\v};
+  \node[text=ochre,font=\small\sffamily] at (10.5,2.10) {Distances 13, 15, 17};
+  \node[text=sea,font=\small\sffamily] at (18.5,-1.68) {Distances 5, 7, 9};
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}
+\small \textbf{Example.} For $[4,17]$ with $10$ deleted, $n=13$ and $S=137$.
+The diagram highlights two pairs of blocks. The two copies of $17$ occupy
+positions 3 and 20. Page 5 gives the whole family containing this word.
+\end{minipage}
+\end{center}
+
+\subh{Scope}
+Nordh [1, Theorem 28] classified the extremal case $S=n^2$ for an internal omission. The theorem above covers the other sums as well. Defects one and two have earlier solutions [2, 3]. Deleting an endpoint gives the ordinary Langford problem [4]. The general question for arbitrary sets of distances in [1, Conjecture 8] remains outside the scope of this proof.
+
+\subh{Proof method}
+Each pair of blocks realizes a progression with step two. A finite set of layouts covers the parameters by allowing the block widths to vary affinely. The
+\leanfile{Nordh}{Lean theorem} checks both implications, including all layouts. The
+\repo{near-langford/construct.py}{constructor} uses the same data.
+
+\newpage
+\hd{Exactly which parameters need a construction?}
+
+Write $m=a+r$, so $0\le r\le n$ and
+\[
+ D=\{a,a+1,\ldots,a+n\}\setminus\{a+r\},
+ \qquad S=na+\frac{n(n+1)}2-r.
+\]
+The following obstructions are the parity and full-sum density conditions of Nordh [1, Theorem 6 and Corollary 7].
+
+\subh{Parity}
+Number the positions from $0$ to $2n-1$, and write $i_d<j_d$ for the two positions of $d$. Since they partition the positions into pairs,
+\[
+ S=\sum_{d\in D}(j_d-i_d)\equiv\sum_{t=0}^{2n-1} t\equiv n\pmod2.
+\]
+As $n(n-1)/2\equiv\lfloor n/2\rfloor\pmod2$, this is the condition
+\[
+ r\equiv na+\lfloor n/2\rfloor\pmod2. \tag{1}
+\]
+
+\subh{Total distance}
+For each pair use $j_d-i_d\le |j_d-n|+|i_d-n|$. Summing gives
+\[
+ S\le \sum_{t=0}^{2n-1}|t-n|=n^2
+ \quad\Longleftrightarrow\quad n(2a+1-n)\le 2r.
+\]
+Since $n>0$ and $0\le r\le n$, the admissible ranges are exactly
+\[
+ \begin{array}{rcl}
+ n\ge 2a+1&\text{with}&0\le r\le n,\\
+ n=2a&\text{with}&a\le r\le n,\\
+ n=2a-1&\text{with}&r=n.
+ \end{array} \tag{2}
+\]
+In particular, if $0<r<n$ then equality $S=n^2$ is possible only at $n=2a$, $r=a$. This is $b=3a$, $m=2a$, as in [1, Theorem 28].
+
+\subh{The other density tests}
+For the $j$ greatest distances the bound of [1, Corollary 7] is $j(2n-j)$. Their sum is at most $j(a+n)-j(j-1)/2$. This suffices when $j\le 2n-2a-1$, which includes all $j\le n$ for $n\ge2a+1$, and all $j<n$ for $n=2a$. The full sum is already controlled. When $n=2a-1$ the maximum distance is $a+n-1$, improving the displayed estimate by $j$ and covering every $j$.
+
+\subh{One endpoint reduction}
+When $r=0$, replace $(a,n,0)$ by $(a+1,n,n)$. The set $D$ and its sum are unchanged. It therefore suffices to construct words for $1\le r\le n$ satisfying (1) and (2). From here on we give the sufficiency proof.
+
+\newpage
+\hd{One layout realizes many distance sets}
+
+A \emph{layout} is a string in which each auxiliary label occurs twice. Give label $X$ a nonnegative integer width $w_X$. In layout order, place a block of $w_X$ consecutive positions at each occurrence of $X$. Width zero uses no positions. The auxiliary labels specify blocks, while the letters ultimately written in the word are the distances.
+
+\subh{Block lemma}
+Suppose the two blocks of $X$ begin at $L$ and $R$, with $L\le R$, and put $w=w_X$. Pair
+\[
+ (L+w-1-j,\ R+j),\qquad 0\le j<w.
+\]
+These pairs use every position in the blocks once. Their distances are
+\[
+ d_X,\ d_X+2,\ \ldots,\ d_X+2(w-1),
+ \qquad d_X=R-L-w+1. \tag{3}
+\]
+Equivalently, $d_X$ is one plus the sum of all widths strictly between the two occurrences, counting repetitions. Both assertions follow by subtraction.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=1cm]
+  \fill[sea!10,rounded corners=2pt] (-.48,-.26) rectangle (3.48,.26);
+  \fill[sea!10,rounded corners=2pt] (7.52,-.26) rectangle (11.48,.26);
+  \foreach \i/\j/\h in {0/11/1.96,1/10/1.48,2/9/1.00,3/8/.52}
+    \draw[sea,thick] (\i,.26) ..controls +(0,\h) and +(0,\h)..(\j,.26);
+  \foreach \i/\v in {0/11,1/9,2/7,3/5,8/5,9/7,10/9,11/11}
+    \node[font=\sffamily\bfseries\small,text=ink] at (\i,0) {\v};
+  \node[text=ink,font=\small\sffamily] at (5.5,0) {4 positions};
+  \node[below,text=sea] at (1.5,-.26) {$w=4$};
+  \node[below,text=sea] at (9.5,-.26) {$w=4$};
+\end{tikzpicture}
+
+{\small The four intervening positions belong to other blocks. The first distance is $5$.}
+\end{center}
+
+\subh{Three successive lists}
+Let $\rho=r\bmod 2$. Use the labels in alphabetical order, split after labels $h$ and $p$, counting from one. Each list is assigned a starting distance $d$ and an exclusive stop $e$. Put $\epsilon=2$ when $n\equiv r\pmod2$ and $\epsilon=1$ otherwise.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Labels & Distances to cover & Start & Exclusive stop\\
+\midrule
+$1,\ldots,h$ & Below the omitted value, same parity & $a+\rho$ & $a+r$\\
+$h+1,\ldots,p$ & Above it, same parity & $a+r+2$ & $a+n+\epsilon$\\
+$p+1,\ldots,k$ & Opposite parity & $a+1-\rho$ & $a+n+3-\epsilon$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each label $X$ check $d_X=d$, then set $d\gets d+2w_X$. At the end of each list check $d=e$. By (3) this supplies exactly the three progressions, even if a list is empty. Their disjoint union is $D$. Checking the total width of the layout is $2n$ completes the construction.
+
+
+\newpage
+\hd{Reducing an infinite domain to finite data}
+
+Write a parameter family as $B+uU+vV+wW$, where the vectors are in $(a,n,r)$ order and $u,v,w\in\nn$ vary independently. First use $x,y,z$ for the three free variables and the following starting vectors.
+\begin{center}
+\begin{tabular}{clcccc}
+\toprule
+Region & Condition & $B$ & $U$ & $V$ & $W$\\
+\midrule
+0 & $1\le r<a$ & $(2,5,1)$ & $(1,2,0)$ & $(0,1,0)$ & $(1,2,1)$\\
+1 & $a\le r<2a$, $r<n$ & $(1,2,1)$ & $(1,2,2)$ & $(0,1,0)$ & $(1,2,1)$\\
+2 & $2a\le r<n$ & $(1,3,2)$ & $(1,2,2)$ & $(0,1,0)$ & $(0,1,1)$\\
+3 & $r=n$ & $(1,1,1)$ & $(1,2,2)$ & $(0,1,1)$ & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To see exhaustiveness, the inverse triples in the four rows are
+\[
+ \begin{array}{ccl}
+ 0&& (a-r-1,\ n-2a-1,\ r-1),\\
+ 1&& (r-a,\ n-2a,\ 2a-r-1),\\
+ 2&& (a-1,\ n-r-1,\ r-2a),\\
+ 3&& (a-1,\ n+1-2a,\ 0).
+ \end{array}
+\]
+They are nonnegative by (2). Conversely the indicated parameters always satisfy (2) and the row condition. The last row ignores $z$.
+
+\subh{Residues}
+Set $x=x_0+4u$, $y=y_0+4v$, $z=z_0+4w$ with residues in $\{0,1,2,3\}$. For the last row set $z_0=0$. The residue triple determines (1). Each triple that passes gives a root of the construction, indexed by the region followed by $x_0y_0z_0$. The new base is $B+x_0U+y_0V+z_0W$, and the new directions are $4U,4V,4W$.
+
+\subh{Three ways to split}
+At any node, permute the three current variables and call them $u,v,w$. Both children have independent fresh variables $i,j,k\in\nn$. Their substitutions for $(u,v,w)$ are
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Left condition & Left child & Right child\\
+\midrule
+$u=0$ & $(0,j,k)$ & $(i+1,j,k)$\\
+$u$ even & $(2i,j,k)$ & $(2i+1,j,k)$\\
+$u\ge v$ & $(i+j,j,k)$ & $(i,i+j+1,k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row covers all triples. In the last row take $i=u-v$ on the left, or $j=v-u-1$ on the right. Substituting in the parent yields the child family. Thus a construction at every leaf suffices for the root, by induction on the finite tree. The unused variable in the first row is harmless.
+
+\newpage
+\hd{A worked infinite family}
+
+In region 1 take $(x_0,y_0,z_0)=(2,1,1)$. The root \leanfile{Cases12}{\texttt{1211}} has base $(4,9,6)$ and directions $(4,8,8),(0,4,0),(4,8,4)$. Take the comparison split on the last line of page 4 three times. First use the variables in the given order and go right. Before each of the next two splits exchange the first two current variables and go left. This yields
+\[
+ (a,n,r)=(4,13,6)+u(4,16,8)+v(4,20,8)+w(4,8,4).
+\]
+Here $n$ is odd, $r$ is even, and the layout is
+\[
+ \color{ink}\texttt{DBICABFHAEDCGIHGFE}.
+\]
+Cut the labels after C and F. Write $(c,i,j,k)$ for $c+iu+jv+kw$. The width column is the input. The column headed $d_X$ is computed by (3). The final column lists the distances at $u=v=w=0$.
+
+\begin{center}
+\begin{tabular}{cllll}
+\toprule
+Label & Width & Intervening labels & $d_X$ & Example\\
+\midrule
+A & $(1,0,0,0)$ & \texttt{BFH} & $(4,4,4,4)$ & $4$\\
+B & $(1,2,3,0)$ & \texttt{ICA} & $(6,4,4,4)$ & $6$\\
+C & $(1,2,1,2)$ & \texttt{ABFHAED} & $(8,8,10,4)$ & $8$\\
+\midrule
+D & $(1,2,5,0)$ & \texttt{BICABFHAE} & $(12,12,12,8)$ & $12$\\
+E & $(1,2,1,0)$ & \texttt{DCGIHGF} & $(14,16,22,8)$ & $14$\\
+F & $(1,0,0,2)$ & \texttt{HAEDCGIHG} & $(16,20,24,8)$ & $16$\\
+\midrule
+G & $(3,4,6,0)$ & \texttt{IH} & $(5,4,4,4)$ & $5,7,9$\\
+H & $(1,2,1,2)$ & \texttt{AEDCGI} & $(11,12,16,4)$ & $11$\\
+I & $(3,2,3,2)$ & \texttt{CABFHAEDCG} & $(13,16,18,8)$ & $13,15,17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance the two G blocks enclose one I and one H. Hence
+\[
+ d_{\mathrm G}=1+w_{\mathrm I}+w_{\mathrm H}=5+4u+4v+4w=a+1,
+ \quad d_{\mathrm H}=d_{\mathrm G}+2w_{\mathrm G}.
+\]
+At the end of the first list $d_{\mathrm C}+2w_{\mathrm C}=a+r$. The next list starts at $d_{\mathrm D}=a+r+2$. Its stop is $d_{\mathrm F}+2w_{\mathrm F}=a+n+1$. The last list stops at $d_{\mathrm I}+2w_{\mathrm I}=a+n+2$. Adding one copy of every width gives $n$. This checks an infinite family with all three variables free.
+
+For the first-page example the inverse of region 1 gives $(x,y,z)=(2,5,1)$. Its quotients $(0,1,0)$ take precisely this path, leaving $(0,0,0)$ in the final family.
+
+\newpage
+\hd{Certificate and conclusion of the proof}
+
+The \href{https://github.com/Yanze6767/math-research/tree/main/formal/MathResearch/Langford}{electronic appendix} is part of the proof. The thirteen files \texttt{Cases00.lean} through \texttt{Cases30.lean} contain the trees, grouped by region and first residue, with region 3 in a single file. Here is a complete rule for reading them independently.
+
+\subh{Format}
+The four digits in \texttt{row} identify a root on page 4. Read the lines of the quoted string after \texttt{strips\%} in preorder. A line containing just $q$ with $0\le q<12$ is a branch, followed by the left subtree and the right subtree. Rotate $(u,v,w)$ to the left by $q\bmod3$ places. For $q\ge9$ also swap the last two variables. Now use the zero split for $q<3$, the even split for $3\le q<6$, and the comparison split for $6\le q<12$.
+
+A leaf line gives $p$, $h$, the layout and one width vector per label in alphabetical order. Each vector consists of four nonnegative integers as on page 5. The root and each substitution determine affine vectors for $a,n,r$ at that leaf. The parities of $n$ and $r$ are constant because all root directions are multiples of four.
+
+\subh{Finite verification}
+For each leaf count the occurrences of every label, sum the block widths, and check the start and stop identities on page 3, equating all four coefficients. These checks imply the identities for all triples. The following totals come from the \repo{near-langford/check.py}{separate coefficient check} of the appendix.
+
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+Region & Roots passing (1) & Leaves & Greatest depth & Most labels\\
+\midrule
+0 & 32 & 499 & 13 & 19\\
+1 & 32 & 406 & 14 & 17\\
+2 & 32 & 773 & 18 & 17\\
+3 & 8 & 35 & 6 & 11\\
+\midrule
+All & 104 & 1,713 & 18 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Formal verification}
+The Lean proof uses a second method. It starts with disjoint intervals, then removes two available intervals at each step. It checks equal widths and $L+w_X+d_X=R+1$ and advances the required distance. The \leanfile{Plan}{soundness theorem} gives a packing. Since $D$ has $n$ positive elements, the $2n$ occupied positions exhaust the board. The \leanfile{Words}{word lemma} turns this packing into an actual word, with exactly two copies of each required letter.
+
+All leaf checks pass. The splits cover their parents, and the roots cover (1) and (2). Together with necessity this proves the theorem. \hfill$\square$
+
+
+\newpage
+\hd{Reproducing the result}
+
+\subh{Finding the layouts}
+For a fixed order of the blocks and fixed cuts, (3) and the three stop tests form a linear system in the widths. Small matchings supply candidate orders by grouping adjacent nested pairs. To enlarge the search we retained the parts of the widths that grow with the parameters. At two gaps whose separation grows like a required starting distance, a new label with constant width may fit. Inserting such labels and solving again can correct the constant terms. The resulting tables include layouts found by inserting two or three labels together.
+
+The search used numerical linear algebra and heuristics to select promising splits. Only nonnegative integer width vectors and the splits themselves enter the proof. For example, a candidate with an incorrectly repeated label fails the slot check regardless of how it was found. The \href{https://github.com/Yanze6767/math-research/blob/main/SOURCES.md#near-langford-sequences}{source notes} credit the software used in exploratory computations.
+
+\subh{Using a construction}
+The inverse formulas on page 4 select a root. Follow the comparisons to a leaf, then evaluate each width. With the fixed appendix this takes a bounded number of arithmetic operations on integers of $O(\log(n+1))$ bits for feasible input. Writing the full word takes $O(n)$ operations. A single letter can be read without expansion by finding its block and applying (3).
+
+\subh{Running the checks}
+From the \href{https://github.com/Yanze6767/math-research}{repository root} run
+\begin{verbatim}
+python3 near-langford/construct.py 4 10 17 --blocks
+make check-near-langford
+cd formal
+lake build MathResearch.Langford.Nordh
+\end{verbatim}
+The kernel verifies \texttt{MathResearch.Langford.near\_langford} for $a<m<b$ and \texttt{sum\_tests} for the inclusive domain. Their axiom reports contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The label count, depth statistics and running time are separate facts about the supplied tables and programs.
+
+\subh{References}
+{\small
+[1] G. Nordh, \href{https://arxiv.org/abs/math/0506155v1}{\emph{Perfect Skolem sets}}, \arx{math/0506155v1} (2005), pp.~2--4, 16. See \href{https://arxiv.org/pdf/math/0506155v1#page=16}{the paragraph before Theorem 28} for the existence problem. Journal version in \href{https://doi.org/10.1016/j.disc.2006.12.003}{Discrete Math. 308 (2008), 1653--1664}.
+
+[2] N. Shalaby, \href{https://doi.org/10.1016/0012-365X(92)00327-N}{\emph{The existence of near-Skolem and hooked near-Skolem sequences}}, Discrete Math. 135 (1994), 303--319. Cited via [1, Theorem 3] and [3, Theorem 1.2].
+
+[3] K. Gu, F. Zhang and H. Cao, \href{https://ajc.maths.uq.edu.au/download/87/ajc_v87_p068.pdf}{\emph{The existence of $(1,m)$-near-Skolem sequences}}, Australas. J. Combin. 87 (2023), 68--85, Theorem 2.3, p.~72. Their distance set is $[2,b]\setminus\{m\}$ in our notation.
+
+[4] J. E. Simpson, \href{https://doi.org/10.1016/0012-365X(83)90008-0}{\emph{Langford sequences: perfect and hooked}}, Discrete Math. 44 (1983), 97--104. Cited via the historical account in [1, Theorem 2 and p.~16].
+}
+\end{document}

@@ -2,9 +2,17 @@
 
 [Sources and prior work](SOURCES.md) · [BibTeX](references.bib) · [Lean project](formal/) · [Conjecture status](README.en.md#conjectures-from-2005-to-2014) · [All manuscripts](README.en.md#all-manuscripts)
 
-The main notes address questions from 2005–06 and 2013–14 about permutation X-rays, pairings, chord diagrams, genus frequencies and double occurrence words. Each paper states its assumptions and proof method. The two-vacancy classification uses a finite symbolic computation.
+The main notes address questions from 2005–06 and 2013–14 about near-Langford sequences, permutation X-rays, other pairing problems, chord diagrams, genus frequencies and double occurrence words. Each paper states its assumptions and proof method. The two-vacancy classification uses a finite symbolic computation.
 
 **Review status.** These are AI-assisted research drafts awaiting independent review. The [literature notes](SOURCES.md) identify prior results and the versions used. No priority claim is made.
+
+## Near-Langford sequences of arbitrary defect
+
+[Read the criterion](near-langford/) · [7-page PDF](near-langford/proof.pdf) · [Source](near-langford/proof.tex) · [Lean proof](near-langford/formal.md) · [Construct a word](near-langford/#construct-a-word)
+
+[Gustav Nordh (2005), just before Theorem 28](https://arxiv.org/pdf/math/0506155v1#page=16) asks which intervals of distances with one internal value omitted admit a perfect matching. For example, after deleting $10$ from $4,\ldots,17$, the [word on page 1](near-langford/proof.pdf#page=1) places the two copies of each remaining $d$ exactly $d$ positions apart.
+
+**If the $n$ remaining distances sum to $S$, a matching exists exactly when $S\equiv n\pmod2$ and $S\le n^2$.** The [Lean theorem](formal/MathResearch/Langford/Nordh.lean) covers every positive defect and every order, including both endpoint deletions in `sum_tests`. The [source notes](SOURCES.md#near-langford-sequences) identify the earlier cases. Nordh's broader Conjecture 8 for arbitrary sets remains outside this proof.
 
 ## Two prescribed vacancies in a near-Skolem sequence
 
@@ -121,6 +129,7 @@ The [Lean sources](formal/MathResearch/) cover the concrete counterexample. The 
 Run these commands from the repository root. Each target can run independently.
 
 ```sh
+make check-near-langford
 make check-two-holes
 make check-two-defects
 make check-xrays
@@ -137,7 +146,7 @@ make lean
 make lean-index
 ```
 
-- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All sixteen checks run offline. The two-vacancy check uses Python's `lzma` module and C++ support for 128-bit unsigned integers. It checks the symbolic cover as well as finite examples.
+- **Finite checks** use GNU Make, Python 3.8+, a C++17 compiler and, for the full suite, GMP development libraries. Each directory contains the expected output in `checks.txt`. All seventeen checks run offline. The two-vacancy check uses Python's `lzma` module and C++ support for 128-bit unsigned integers. It checks the symbolic cover as well as finite examples.
 - **PDFs** use XeLaTeX with Latin Modern, TikZ and the packages in [preamble.tex](preamble.tex). Each manuscript has a target such as `make pdf-nesting`. Build files go under `build/`.
 - **Lean** uses Elan, Lean 4.24.0 and pinned mathlib dependencies. The first build requires network access. See [formal/](formal/) for the declarations and axiom report.
 
