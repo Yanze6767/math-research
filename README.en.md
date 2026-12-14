@@ -32,6 +32,10 @@ For two colors, [Cho et al., Question 4.5](https://arxiv.org/abs/2106.12788v1) a
 
 [Keith, §5, p. 19](https://arxiv.org/pdf/2612.09320v1#page=19) asks whether the difference between counts with distinct and odd rough parts changes sign again after 1126. The [English proof](partitions/proof.en.md) rules out any further changes. Retaining the optional empty component from Theorem 17 shifts the unique crossing to 1181. The [Chinese manuscript](partitions/proof.pdf) also derives growth estimates for both counts.
 
+## Partitions into powers of an algebraic number
+
+[Kala and Zindulka, Questions 2–3](https://arxiv.org/pdf/2305.16688v2#page=8) ask which counts can occur. For $\beta=2+\sqrt2$, the [English proof](quadratic/proof.en.md) gives 3109 as the first missing count, with an [explicit witness for each smaller count](quadratic/examples.txt). It also gives examples attaining every count in every degree $d\ge2$. The [classification](quadratic/proof.pdf) covers quadratic integers $\beta>1$ with conjugate below one. [Zindulka's Problem 4](https://arxiv.org/pdf/2612.06707v1#page=10) remains open here for two conjugates above 2.
+
 ## Reproduction
 
 Run `python3 binomial/check.py` with Python 3.8+ for the counterexample. Run `make check` from the repository root for all finite checks. This also requires GNU Make, a C++17 compiler and the GMP development libraries. The two counting algorithms are compared on 18,000 pairs. The computations do not certify the analytic arguments.

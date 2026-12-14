@@ -3,12 +3,12 @@ PYTHON ?= python3
 CXX ?= c++
 CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 XELATEX ?= xelatex
-NOTES := binomial forest ternary partitions
+NOTES := binomial forest ternary partitions quadratic
 # Set PDF timestamp to the revision date of this collection (2026-12-14 UTC).
 SOURCE_DATE_EPOCH ?= 1797206400
-.PHONY: check check-binomial check-forest check-ternary check-partitions pdf $(addprefix pdf-,$(NOTES))
+.PHONY: check check-binomial check-forest check-ternary check-partitions check-quadratic pdf $(addprefix pdf-,$(NOTES))
 
-check: check-binomial check-forest check-ternary check-partitions
+check: check-binomial check-forest check-ternary check-partitions check-quadratic
 
 build:
 	mkdir -p build
@@ -45,6 +45,16 @@ check-partitions: build/partition-audit
 	./build/partition-audit < build/partition-counts.txt >> build/partitions.txt
 	diff -u partitions/checks.txt build/partitions.txt
 	@echo "Double partition checks passed."
+
+build/quadratic-audit: quadratic/audit.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< $(LDFLAGS) -o $@
+
+check-quadratic: build/quadratic-audit
+	$(PYTHON) quadratic/check.py build/quadratic-examples.txt > build/quadratic.txt
+	diff -u quadratic/examples.txt build/quadratic-examples.txt
+	./build/quadratic-audit < build/quadratic-examples.txt >> build/quadratic.txt
+	diff -u quadratic/checks.txt build/quadratic.txt
+	@echo "Quadratic checks passed."
 
 pdf: $(addprefix pdf-,$(NOTES))
 

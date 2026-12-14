@@ -36,6 +36,13 @@
 
 [双重分拆手稿](partitions/proof.pdf)的主论证是第 1–4 页，给出两种空分拆约定下的精确符号表，并排除后续所有变号。第 5–6 页另行推导增长率。[英文证明](partitions/proof.en.md)只保留符号判定部分。
 
+## 代数底分拆
+
+- **Vítězslav Kala 与 Mikuláš Zindulka**，[*Partitions into powers of an algebraic number*](https://arxiv.org/abs/2305.16688v2)，2024 年 1 月 30 日的 v2。[出版版本](https://doi.org/10.1007/s11139-024-00845-2) 刊于 *The Ramanujan Journal* 64 (2024)，537–551。预印本第 2 页定理 2 给出一个已知的全值域情形。[第 6–7 页](https://arxiv.org/pdf/2305.16688v2#page=6)用最小多项式比较系数。[第 8 页](https://arxiv.org/pdf/2305.16688v2#page=8)命题 11 讨论特殊输入，问题 2 点名 $2+\sqrt2$，问题 3 询问负共轭及更高次例子。
+- **Mikuláš Zindulka**，[*Counting representations in a rational base with unbounded digits*](https://arxiv.org/abs/2612.06707v1)，2026 年 12 月 4 日。第 2 页定理 1.1 和第 7–10 页引理 5.1、命题 5.6 给出有理底的改写方法和稀疏性估计。[第 10 页问题 4](https://arxiv.org/pdf/2612.06707v1#page=10) 要求分类二次整数底。
+
+[本稿](quadratic/proof.pdf)使用上述代数底分拆定义，推导正共轭小于 1 时的分界、负共轭情形的分类、任意次数的构造以及首个缺失值的计算。限制部件为一个固定数的幂是关键。允许任取全正代数整数作部件的问题有不同的计数对象。本稿未完成两个共轭都大于 2 的分类。
+
 ## 软件、署名与审阅
 
 数值证书可在本地离线复核。[GNU MP](https://gmplib.org/manual/) 用于 C++ 大整数计算。寻找三进制候选指数时使用了 SymPy 1.14.0，参见 Aaron Meurer 等，[*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103)，*PeerJ Computer Science* 3 (2017)，e103。验证器不需要安装 SymPy。

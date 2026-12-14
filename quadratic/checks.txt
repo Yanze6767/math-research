@@ -1,0 +1,15 @@
+Length 10 lower bound, length >= 11 lower bound: 3677 5989
+Lower bounds past the t cutoffs for h = 5..9: 3209 3524 7719 4670 36034
+h <= 1: 5 positive counts below 3109
+h <= 2: 42 positive counts below 3109
+h <= 3: 729 positive counts below 3109
+h <= 4: 2918 positive counts below 3109
+h <= 5: 3024 positive counts below 3109
+h <= 6: 3085 positive counts below 3109
+h <= 7: 3104 positive counts below 3109
+h <= 8: 3107 positive counts below 3109
+h <= 9: 3108 positive counts below 3109
+Candidate box size before monotonic pruning: 1446708
+Smallest missing positive count: 3109
+Coordinate recursion: all A, 0 <= B <= 322845, smallest missing positive count 3109.
+Examples checked independently: 3108.
