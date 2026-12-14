@@ -1,0 +1,13 @@
+/build/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/forest/counts.txt
+/forest/product
+/forest/verify
+.DS_Store

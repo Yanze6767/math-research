@@ -1,0 +1,45 @@
+case 2 OK
+case 3 OK
+case >=4 OK
+All rational bounds passed.
+m=20+   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=19   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=18   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=17   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=16   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=15   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=14   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=13   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=12   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=11   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=10   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=9   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=8   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=7   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=6   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=5   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=4   t[n]^2 > t[n-1]*t[n+1] at 3 5   OK
+m=3   t[n]^2 > t[n-1]*t[n+1] at 3   OK
+m=3: t11, f10, t12, f11 = 34395 17200 123998 61403
+m=2   t[n]^2 > t[n-1]*t[n+1] at 3 5 7   OK
+Verified through index 900 (central indices < 900).
+Product check m=0: all 900 pairs agree.
+Product check m=20: all 900 pairs agree.
+Product check m=19: all 900 pairs agree.
+Product check m=18: all 900 pairs agree.
+Product check m=17: all 900 pairs agree.
+Product check m=16: all 900 pairs agree.
+Product check m=15: all 900 pairs agree.
+Product check m=14: all 900 pairs agree.
+Product check m=13: all 900 pairs agree.
+Product check m=12: all 900 pairs agree.
+Product check m=11: all 900 pairs agree.
+Product check m=10: all 900 pairs agree.
+Product check m=9: all 900 pairs agree.
+Product check m=8: all 900 pairs agree.
+Product check m=7: all 900 pairs agree.
+Product check m=6: all 900 pairs agree.
+Product check m=5: all 900 pairs agree.
+Product check m=4: all 900 pairs agree.
+Product check m=3: all 900 pairs agree.
+Product check m=2: all 900 pairs agree.

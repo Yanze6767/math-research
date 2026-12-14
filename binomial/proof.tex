@@ -1,0 +1,183 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{sea}{HTML}{006D70}
+\definecolor{ink}{HTML}{162E44}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={中央区间二项式公因数的反例与密度定理}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}初等数论\quad / \quad 二项式系数与互素下标}
+\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.13}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.32}
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\newcounter{notesection}
+\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\coef}[1]{[z^{#1}]}
+\begin{document}
+\pdfbookmark[1]{主要结论}{overview}
+{\sffamily\bfseries\color{ink}\fontsize{20}{26}\selectfont 中央区间二项式公因数的反例与密度定理\par}
+{\color{sea}关于 Chan-Liang Chung，\arx{2612.11603v1}，第 5 节的三个问题\par}
+
+设 $P=p^e$ 是不超过 $n$ 的最大素数幂，$b=n-P$。记
+\[
+ G(n)=\gcd\left\{\binom nk : b<k<P,\ \gcd(k,n)=1\right\}.
+\]
+Chung 猜想 5.2 断言，当 $n>2$ 为奇数且不是素数幂时，$G(n)=np$。下面给出反例及其推广。第 2 页还回答了偶数情形的一个存在性问题，后半篇给出猜想 5.3 的密度结果。
+
+\subh{反例}
+取 $n=3^{21}+3^6+3=10460353935$。经试除可验证
+\[
+ n=3\cdot5\cdot43\cdot16217603,\qquad P=p=10460353873,\quad b=62.
+\]
+其中最后一个因子和 $p$ 为素数，$p+1,\ldots,n$ 均非素数幂。附带的 \texttt{check.py} 只需试除至各数的平方根。这里 $3\mid n$，$9\nmid n$。对任一合格下标 $k$，
+\[
+ \nu_3\binom nk=1+\nu_3\binom{n-1}{k-1},
+ \qquad n-1=3^{21}+3^6+2. \tag{1}
+\]
+由 Kummer 定理，右端第二项为零当且仅当三进制下从 $n-1$ 减去 $k-1$ 无须借位。又因 $3\nmid k$，只可能有 $k=c+i3^6+j3^{21}$，其中 $c=1,2$，$i,j=0,1$。这八个候选全部被排除。
+\begin{center}
+\begin{tabular}{c c l}
+\toprule
+$i,j$ & $k$ & 排除理由\\ \midrule
+$0,0$ & $1,2$ & 过小\\
+$1,0$ & $730,731$ & 分别与 $n$ 共有因子 $5,43$\\
+$0,1$ & $n-731,n-730$ & 分别与 $n$ 共有因子 $43,5$\\
+$1,1$ & $n-2,n-1$ & 过大\\ \bottomrule
+\end{tabular}
+\end{center}
+故 $9\mid G(n)$，但 $9\nmid np$，至此已推翻猜想。
+
+\subh{精确值}
+对 $q=3,5,43,16217603,p$，依次取合格下标 $244,127,64,64,64$，计算 $\nu_q\binom nk$ 得 $2,1,1,1,1$。这些也是下界，由上面的排除、$k\binom nk=n\binom{n-1}{k-1}$ 及 $k,n-k<p\le n<2p$ 得到。对于其他素数 $q\le n$，取不超过 $n$ 的最大 $q$ 幂为 $k$。则 $k>\sqrt n>62$（分 $q\le\sqrt n$ 和 $q>\sqrt n$ 两种情况），$k<P$ 且与 $n$ 互素，减去最高位的一个单位不借位。故
+\[
+ \boxed{G(n)=3np=328257011390784120765}.
+\]
+\newpage
+\hd{1\quad 两个无穷族}
+\subh{奇数反例有无穷多个}
+令 $a=6+84j$，$d=a+15$，$n=3^d+3^a+3$，$j\ge0$。则 $n$ 为奇数，$\nu_3(n)=1$。因为 $84$ 同时是 $4$ 和 $42$ 的倍数，费马小定理给出
+\[
+\begin{array}{c|cc}
+ &3^a &3^d\\ \hline
+ \bmod 5&-1&-2\\
+ \bmod 43&-2&-1
+\end{array}
+\]
+故 $5,43$ 都整除 $n$。又 $n\equiv7\pmod8$，所以 $n-1$ 是大于 $2$ 且不被 $4$ 整除的偶数，不能是素数幂。于是 $b\ge2$。和第 1 页完全相同，$k=1,2,n-2,n-1$ 均在区间外，$3^a+1,3^a+2$ 及其关于 $n$ 的补数与 $n$ 均不互素，故 $\nu_3(G(n))\ge2$。
+
+由素数定理，$b=o(n)$。而 $3^{a-1}/n\to1/(3^{16}+3)>0$。对充分大的 $j$，$b<3^{a-1}$，所以 $P>3^d$，$p\ne3$。取 $k=3^{a-1}+1$，它在中央区间内，由 $n-3k=3^d$ 知它与 $n$ 互素。从 $n-1$ 减去 $k-1=3^{a-1}$ 恰好借位一次。故 $\nu_3(G(n))=2$，$\nu_3(np)=1$。这证明了存在无穷多个反例。
+
+\subh{偶数问题}
+Chung 在猜想 5.3 后问，除 $2^r+2$ 以外，是否有无穷多个偶数满足 $G(n)\ne np$。答案是肯定的。取
+\[
+ u\ge3\text{ 为奇数},\qquad x=2^u,\qquad n=5x+2.
+\]
+$n-2$ 有两个非零二进制位，$n$ 被 $3$ 整除。由 Nagura 定理（$y\ge25$ 时 $(y,6y/5)$ 内有素数），取 $y=4x$ 得 $P>4x$，故 $p$ 为奇素数，$b<x+2$。
+
+对合格的奇数 $k$，$\nu_2\binom nk=1+\nu_2\binom{n-1}{k-1}$。因 $n-1=4x+x+1$，不借位只能是 $k=1,1+x,1+4x,n-1$。首尾不在区间内，另两个都被 $3$ 整除。再取 $k=2x+1$，显然 $b<k<P$，且 $n-2k=x$，所以它与 $n$ 互素。减去 $k-1=2x$ 恰好借位一次。因此
+\[
+ \nu_2(G(n))=2>1=\nu_2(np).
+\]
+前几个例子为 $42,162,642,2562$。若只求无穷性，可直接用素数定理代替 Nagura 定理。
+\newpage
+\hd{2\quad 猜想 5.3 的密度版本}
+令 $t\ge1$，$r=6t$，$n=2^r+2$。Chung 猜想 5.3 断言 $G(n)=4n$ 对每个 $t$ 成立。下面证明，对某个绝对常数 $c>0$，
+\[
+ \#\{1\le t\le X:G(2^{6t}+2)\ne4(2^{6t}+2)\}
+ \ll X\exp\big(-c(\log X)^{1/3}\big). \tag{2}
+\]
+特别地，猜想成立的 $t$ 具有自然密度 $1$。这个结论不排除稀疏的例外。
+
+\subh{化为三进制选位问题}
+先复述并核实原文定理 4.5 中所需的归约。$n-1=(4^t+1)(4^{2t}-4^t+1)$ 的两个因子互素且均大于 $1$（公因子整除 $3$，而 $4^t+1\equiv2\bmod3$）。$n$ 同时被 $2,3$ 整除，故 $P=2^r$，$b=2$。
+\begin{itemize}
+\item $n-1=2^r+1$。若 $k$ 合格，$k-1$ 为正偶数，设其最低非零位在第 $j$ 位（从 $0$ 起）。则二进制借位数为 $r-j$。$j=r-1$ 只会给出 $k=n/2$，不合格。取 $k=2^{r-2}+1$ 则 $4k-n=2$，故 $\nu_2(G(n))=3$。
+\item 对任意奇素数 $q\le n$ 且 $q\nmid n$，取不超过 $n$ 的最大 $q$ 幂，和第 1 页一样可排除 $q$。若奇素数 $q\mid n$ 且 $q\ne3$，则 $q\ge7$，因为 $2^{6t}+2\not\equiv0\bmod5$。取 $k=5$，从 $n-1$ 减去 $4$ 无须在 $q$ 进制借位，故 $\nu_q(G(n))=\nu_q(n)$。
+\end{itemize}
+现在 $M=(64^t-1)/9$，$n=9M+3$。因 $\nu_3(n)=1$，同 (1)，只需找到
+\[
+ k=2+9m,\qquad 0<m<M,\quad m\text{ 为奇数},\quad
+ m\preceq_3 M,\quad \gcd(k,n)=1. \tag{3}
+\]
+这里 $\preceq_3$ 表示逐位不超过。此时 $2<k<2^r$，$k-1$ 从 $n-1$ 中减去无须借位，$\nu_3(G(n))=1$。选择常数项 $2$ 只是充分条件。
+
+\subh{低位均匀性}
+以下 $X$ 取充分大的整数，$t$ 在 $1,\ldots,X$ 中均匀选取。置 $L=\lfloor(\log_3 X)/3\rfloor$。由提升指数引理，
+\[
+ \nu_3(64^s-1)=2+\nu_3(s)\qquad (s\ge1).
+\]
+故对 $t>t'$，对应的 $M,M'$ 满足 $\nu_3(M-M')=\nu_3(t-t')$。所以 $t\bmod 3^L\mapsto M\bmod 3^L$ 是双射。若 $t$ 按完整周期抽样，$M$ 的低 $L$ 位为独立均匀的三进制数字。实际抽样下每个余类的概率至多为均匀值的两倍。
+\newpage
+\hd{3\quad 小素数的筛选}
+仍在 $1\le t\le X$ 上取平均。只在 $t>L$ 时使用 $M>3^L$，另计 $O(L/X)$ 的例外。设 $M$ 的低位为 $U_0,\ldots,U_{L-1}$。给定这些数字，独立取 $V_j$，当 $U_j=0,1$ 时令 $V_j=U_j$，当 $U_j=2$ 时等概率取 $1,2$。令 $m=\sum_{j<L}V_j3^j$，$k=2+9m$。于是 $m\preceq_3 M$。以下 $\Pr_t^*$ 与 $\mathbb E_t^*$ 均固定 $t$，仅对 $V$ 的选择取概率和期望。
+
+令 $Y=\exp(L^{1/3})$，$K=2\lfloor(\log L)^2\rfloor+1$，$D=Y^K$，故 $\log D=o(\sqrt L)$。我们先证明，对于除去概率 $O(e^{-c_1 L/\log D})$ 的 $t$ 以外，所有 $2\le d\le D$ 且 $3\nmid d$ 同时满足
+\[
+ \left|\Pr_t^*(d\mid k)-1/d\right|\le e^{-c_2 L/\log D}. \tag{4}
+\]
+这里和下文的 $c_i$ 为正常数。
+
+\subh{证明 (4)}
+先对完整周期均匀的 $U$ 取平均。固定 $1\le h<d$，记 $e(x)=\exp(2\pi\ii x)$，则
+\[
+ \big|\mathbb E_t^* e(hk/d)\big|
+ =\prod_{j:U_j=2}|\cos(\pi\,9h3^j/d)|.
+\]
+因 $3$ 与 $d$ 互素，所有频率 $9h3^j/d$ 都不是整数。连续的 $\lceil\log_3 D\rceil+2$ 个位置中，必有一个位置使 $9h3^j/d$ 到最近整数的距离至少 $1/6$。否则这个距离从至少 $1/d$ 开始，每步乘以 $3$，矛盾。每个不相交区块的这一位置以 $1/3$ 的概率有 $U_j=2$。于是上式模长的外层期望至多为
+\[
+ \left(\frac23+\frac{\sqrt3}{6}\right)^{\lfloor L/(\lceil\log_3 D\rceil+2)\rfloor}.
+\]
+实际抽样至多再乘以 $2$。由 Markov 不等式并对至多 $D^2$ 个 $(d,h)$ 取并集，因 $\log D=o(L/\log D)$，除所述小概率外，所有这些模长都至多为 $e^{-c_2 L/\log D}$。由有限 Fourier 反演即得 (4)。
+
+\subh{截断容斥}
+设 $\mathcal P$ 为不超过 $Y$ 的素数去掉 $3$，包括 $2$。用奇数阶 $K$ 的 Bonferroni 下界及 (4)，得到
+\[
+ \Pr_t^*(q\nmid k\ \text{对一切 }q\in\mathcal P)
+ \ge\prod_{q\in\mathcal P}(1-1/q)
+ -\sum_{j>K}\frac{S^j}{j!}-D e^{-c_2 L/\log D},\quad
+ S=\sum_{q\in\mathcal P}1/q.
+\]
+因为所用的不同平方自由乘积均不超过 $D$，误差项至多有 $D$ 个。
+\newpage
+\hd{4\quad 大素数的平均贡献}
+令 $\sigma=1+1/\log Y$。由 Euler 乘积和积分比较，
+\[
+ S\le \exp(1)\sum_{q\ {\rm prime}}q^{-\sigma}
+ \le\exp(1)\log\zeta(\sigma)\le\exp(1)\log(1+\log Y).
+\]
+所以 $\prod_{q\in\mathcal P}(1-1/q)\ge e^{-2S}\gg L^{-2}$。又 $K\asymp(\log L)^2$，$S=O(\log L)$，用 $j!\ge(j/e)^j$ 可知上一页的阶乘尾和为 $o(L^{-2})$，另一误差也为 $o(L^{-2})$。故对满足 (4) 的 $t$，有至少 $c_3L^{-2}$ 的条件概率避开所有小素数（$3$ 自动避开）。这也保证 $m$ 为奇数且非零。
+
+\subh{大素数}
+只需考虑 $Y<q<9\cdot3^L$ 的素数，因为 $k$ 小于该上界。若 $q\mid 2^{6t}+2$，则 $2^{6t-1}\equiv-1\bmod q$，所以 $2$ 在模 $q$ 下的阶为 $2d_q$，其中 $d_q\mid6t-1$，$\gcd(d_q,6)=1$。无此可能的素数忽略。条件 $d_q\mid6t-1$ 限定 $t$ 在模 $d_q$ 的一个余类，与模 $3^L$ 的低位条件在完整周期内由中国剩余定理独立组合。由于 $3^Ld_q\le 9\cdot3^{2L}\le X$，实际抽样的联合概率至多为完整周期均匀概率的两倍。
+
+完整周期下，$V_j$ 独立，取 $0,1,2$ 的概率分别为 $1/3,1/2,1/6$。令 $\ell=\min(L,\lfloor\log_3 q\rfloor)$。固定较高位，$q\mid k$ 至多容许一个最低 $\ell$ 位的取值，因为 $3^\ell\le q$。故令 $\alpha=\log_3 2>1/2$，有
+\[
+ \Pr_{t,V}(q\mid n,\ q\mid k)\le 2\cdot2^{-\ell}/d_q
+ \ll q^{-\alpha}/d_q.
+\]
+在 $Q<q\le2Q$ 内，$d_q>\sqrt Q$ 的项对 $\sum 1/d_q$ 贡献至多 $O(\sqrt Q)$。对每个 $d\le\sqrt Q$，满足 $d_q=d$ 的素数都整除 $2^d+1$，至多有 $O(d)$ 个。故另一部分也是 $O(\sqrt Q)$。按二倍区间求和，
+\[
+ \mathbb E_t\Pr_t^*(\text{某个 }q>Y\text{ 同时整除 }k,n)
+ \ll Y^{1/2-\alpha}.
+\]
+若 $t>L$ 满足 (4) 却无合格选择，则大素数事件的条件概率至少是 $c_3L^{-2}$。因此失败比例至多为
+\[
+ O\big(L/X+e^{-c_1 L/\log D}+L^2 Y^{1/2-\alpha}\big).
+\]
+这就证明了 (2)。\hfill$\square$
+
+{\small\color{sea}原问题见 Chung，\arx{2612.11603v1}，第 10–11 页。反例的整数检验见附件。本文未断言猜想 5.3 对全部 $t$ 成立，也未给出偶数例外全集或所有素数的指数上界。}
+\end{document}

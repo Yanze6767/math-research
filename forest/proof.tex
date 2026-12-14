@@ -1,0 +1,295 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec,xcolor,fancyhdr}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{sea}{HTML}{006D70}
+\definecolor{ink}{HTML}{162E44}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={局部着色有根森林的计数比与严格对数凸性}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}组合枚举\quad / \quad 局部着色有根森林}
+\fancyhead[R]{\small\sffamily\color{ink}研究草稿\quad 2026.12.13}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\fancyfoot[L]{\small\color{ink}AI 辅助研究手稿\qquad 未经独立同行审阅}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.32}
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\newcounter{notesection}
+\newcommand{\hd}[1]{\par\stepcounter{notesection}\pdfbookmark[1]{#1}{sec.\thenotesection}{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\coef}[1]{[z^{#1}]}
+\begin{document}
+\pdfbookmark[1]{主要结论}{overview}
+{\sffamily\bfseries\color{ink}\fontsize{20}{26}\selectfont 局部着色有根森林的计数比与严格对数凸性\par}
+{\color{sea}Kim–Park 猜想 4.2 与 Cho 等人问题 4.5 的一个计算机辅助证明方案\par}
+\medskip
+给一棵无标号、无序的有根树的每条边涂上 $m$ 种颜色之一。在每个顶点，可以把它通向所有孩子的边的颜色同时做一次置换。各顶点的置换彼此独立。把同构和这些置换视为等价。记 $t_n$ 为 $n$ 个顶点的树的等价类数，$f_n$ 为这些树组成的无序森林的等价类数，$f_0=1$。下文省略上标 $(m)$。
+
+\subh{定理一\quad 计数比的精确分界}
+对 $m\ge3$，所有 $n\ge1$ 均有 $t_n<3f_{n-1}$。并且
+\[
+ t_n<2f_{n-1}\quad(1\le n<N_m),\qquad
+ t_n>2f_{n-1}\quad(n\ge N_m).
+\]
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+颜色数 $m$ & $3$ & $4$ & $\ge 5$\\ \midrule
+首次越过 $2$ 的下标 $N_m$ & $12$ & $10$ & $9$\\ \bottomrule
+\end{tabular}
+\end{center}
+这给出文献 [1] 猜想 4.2 所要求的统一界，并把阈值按颜色数细分。最接近分界的例子之一是 $m=3$ 时，$t_{11}=34395<34400=2f_{10}$，而 $t_{12}=123998>122806=2f_{11}$。
+
+\subh{定理二\quad 比值在哪里下降}
+对每个 $m\ge2$，恒有 $f_n^2<f_{n-1}f_{n+1}$（$n\ge1$）。对树，$t_n^2<t_{n-1}t_{n+1}$（$n\ge2$），仅有下表列出的例外，在例外处均为严格反向。
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+颜色数 $m$ & $2$ & $3$ & $\ge4$\\ \midrule
+$t_{n+1}/t_n<t_n/t_{n-1}$ 的全部下标 $n$ & $3,5,7$ & $3$ & $3,5$\\ \bottomrule
+\end{tabular}
+\end{center}
+特别地，[2] 问题 4.5 中的森林比值严格递增，树比值出现三次下降。第一次下降 $3>7/3$ 已可直接从 [2] 表 1 读出。两序列均小于 $4$ 的部分已由 [1] 证明。
+
+\subh{证明路线}
+把生成函数延拓到沿正实轴切开的圆盘，用切口两侧的虚部表示系数。两个计数差的生成函数在切口上岸都有正虚部。对对数凸性，正测度的矩给出定量下界。外圆的贡献按指数衰减，由此把无限问题压到下标 $900$ 以内。最后用整数递推及颜色数的单调性完成有限检验。本文没有构造 [1] 所期待的组合注入。
+\newpage
+\hd{1\quad 生成函数和统一估计}
+记 $F(z)=\sum_{n\ge0} f_nz^n$，$T(z)=\sum_{n\ge1} t_nz^n$，$U=\log F$。设
+\[
+ R(z)=\sum_{j\ge2}T(z^j)/j,\quad
+ H_k(z,u)=[w^k]\exp\left(w e^u+\sum_{j\ge2}F(z^j)w^j/j\right).
+\]
+根的孩子按边色分成 $m$ 个森林，可以有空森林，槽位无序。由多重集生成函数（亦见 [1] 第 4 节），
+\[
+ T=zH_m(z,U),\qquad U=G(z,U),\qquad G(z,u)=R(z)+zH_m(z,u).
+\]
+记 $h_k(u)=H_k(0,u)=\sum_{j=0}^k(e^u-1)^j/j!$，$E=G-zh_m$。从指数式看，$G,E$ 按 $z,e^u$ 展开系数非负，$E$ 从 $z^2$ 或更高次开始。并且 $\partial_u H_k=e^u H_{k-1}$（$k\ge1$）。
+
+\subh{小圆盘}
+去掉非空颜色组的数目限制，记相应函数为 $F_*,T_*$。增加 $m$ 时，保留原有的非空组便得到注入，因此 $F_*,T_*$ 逐项控制所有有限 $m$，且
+\[
+ F_*=\exp\sum_{j\ge1}T_*(z^j)/j,\qquad
+ T_*=z\exp\sum_{j\ge1}(F_*(z^j)-1)/j.
+\]
+对 $0\le s\le .08$ 有
+\[
+ T_*(s)\le1.12s,\quad F_*(s)\le1+1.25s,\quad
+ T_*'(s)\le1.3,\quad F_*'(s)\le1.6. \tag{1}
+\]
+从 $(F_*,T_*)=(1,0)$ 开始，交替更新 $T_*$ 和 $F_*$。令 $L(s)=\sum_{j\ge2}s^j/j$。前两界由 $e^{1.25(s+L)}\le1.12$ 和 $e^{1.12(s+L)}\le1+1.25s$ 保持，后一式用凸性只需检验两端。导数界由
+\[
+ 1.12(1+1.6s/(1-s))<1.3,\qquad 1.1\cdot1.3/(1-s)<1.6
+\]
+保持。各系数单调趋向形式解，故 (1) 成立。这也保证下文所有 $z^j$（$j\ge2$）项在所用闭圆盘的邻域解析。
+
+\subh{取值约定}
+以下小数均为精确有理数。固定本行参数，$\eta$ 用于控制 $E$。
+\begin{center}
+\begin{tabular}{c c c c c c}
+\toprule
+$m$ & 圆半径 $r$ & 右边界 $b$ & $\eta$ & $G(r,b)$ 上界 & $\rho$ 的区间（后证）\\ \midrule
+$2$ & $.28$ & $.71$ & $.069$ & $.789$ & $(.25,.258)$\\
+$\ge3$ & $.26$ & $.65$ & $.081$ & $.731$ & $(.20,.244)$\\ \bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\hd{2\quad 矩形边界上的估计}
+令 $u=a+\ii v$，考察开矩形 $\mathcal B=\{-.30<a<b,\ 0<v<.55\}$。若 $a\le0$，则 $1+a\le h_m(a)\le h_2(a)\le1$，这是交错级数估计。若 $a\ge0$，则 $h_m(a)\le\exp(e^a-1)$。置 $A=\max(1,\exp(e^a-1))$、$C=1.25L(r)$。由 (1)，$R(r)\le1.12L(r)<.055$。把 $H_m$ 的生成式分解为
+\[
+ \left(\sum_{k\ge0}h_k(u)w^k\right)
+ \exp\left(\sum_{j\ge2}(F(z^j)-1)w^j/j\right).
+\]
+用非负系数求和及求导得
+\begin{align*}
+ E(r,a)&\le1.12L(r)+rA(e^C-1),\\
+ E_z(r,a)&\le1.3r/(1-r)+A\big(e^C-1+1.6r^2 e^C/(1-r)\big).
+\end{align*}
+$m=2$ 时直接用 $E=R+z(F(z^2)-1)/2$，上面两式的第二项分别改用 $1.25r^3/2$ 和 $(1.25/2+1.6)r^2$。代入即得
+\[
+ E(r,b)<\eta,\quad E_z(r,b)<.98,\quad E(r,0)<.069,\quad E_z(r,0)<.69.
+\]
+特别地，$G(r,-.30)<.30$，$G(r,0)<.35$，$G(r,b)$ 满足前页表中上界。
+
+\subh{右边界所需的实变不等式}
+对 $0<p\le r$ 和 $0<v^2\le.12$，有
+\[
+ \frac{\Ima G(p,b+\ii v)}{v}-\frac{\Rea G(p,b+\ii v)}{b}>.15p. \tag{2}
+\]
+用下表给出 $h_m(b)$ 的上界 $h$，$h_m'(b),h_m''(b)$ 的下界 $d_1,d_2$，以及 $\partial_u^jG(p,b)/p$（$j=3,4$）的上界 $d_3,d_4$。
+\begin{center}
+\begin{tabular}{c c c c c c}
+\toprule
+$m$ & $h$ & $d_1$ & $d_2$ & $d_3$ & $d_4$\\ \midrule
+$2$ & $2.569$ & $4.13$ & $8.27$ & $17$ & $34$\\
+$3$ & $2.463$ & $4.47$ & $11.49$ & $35$ & $102$\\
+$\ge4$ & $2.499$ & $4.71$ & $13.28$ & $53$ & $220$\\ \bottomrule
+\end{tabular}
+\end{center}
+计算时，$b>0$ 使 $h_k$ 各阶导数在 $b$ 处随 $k$ 非减。上界用 $e^C h_m^{(j)}(b)$（$m=2$ 可去掉 $e^C$），最后一行可把 $h_m$ 换成 $\exp(e^u-1)$。同理 $\partial_u^2G(r,b)<4$，$h_m''(b)<14$，$h_m(b)>2.46$。
+\newpage
+\hd{3\quad 上半圆盘内的分支唯一性}
+由共轭性只需考虑 $v>0$。对每项 $e^{ku}$ 使用 $\sin t\ge t-t^3/6$ 及 $\cos t\le1-t^2/2+t^4/24$（$t\ge0$），并用 $E(p,b)\le p\eta/r$。(2) 左边除以 $p$ 后至少是
+\[
+ d_1-\frac{h+\eta/r}{b}
+ +v^2\left(\frac{d_2}{2b}-\frac{d_3}{6}-\frac{.12d_4}{24b}\right)>.15.
+\]
+最后只需将 $v^2=0,.12$ 代入三行数据。取 $v\to0$ 还得到
+$G_u(p,b)-G(p,b)/b\ge.15p$。
+
+\subh{排除边界零点}
+固定 $z=p+\ii q$，$|z|\le r,\ q>0$。考察 $u-G(z,u)$ 在矩形 $\mathcal B$ 边界上的零点。
+\begin{itemize}
+\item 左边界有 $|G(z,u)|\le G(r,-.30)<.30$。上边界若 $a\le0$，则 $|G|<.35$。若 $a\ge0$，由 $G(r,a)$ 关于 $a$ 的凸性及两端点的界，
+\[
+ |G|\le G(r,a)\le .35+.65a<\sqrt{a^2+.55^2}.
+\]
+\item 下边界上，沿竖直线段由 $p$ 积分到 $z$，得
+$\Ima G(z,a)\ge q(h_m(a)-E_z(r,a))>0$。当 $a\le0$ 用 $.70>.69$，当 $a\ge0$ 用 $1>.98$。
+\item 右边界若有解，必有 $v^2\le G(r,b)^2-b^2<.12$。此时
+\[
+ \Rea h_m(b+\ii v)\ge2.46-14v^2/2>1.6,\quad
+ \Ima h_m(b+\ii v)/v\ge d_1-.12d_3/6>0.
+\]
+若 $p\le0$，则 $\Rea G\le\eta<b$。若 $p>0$，对线性泛函
+$\Lambda(w)=\Ima w-(v/b)\Rea w$，由 (2) 得 $\Lambda(G(p,u))>0$。又
+\[
+ \Lambda(G(z,u)-G(p,u))
+ \ge q\left(1.6-.98\sqrt{1+v^2/b^2}\right)>0.
+\]
+这里用到了 $|E(z,u)-E(p,u)|\le qE_z(r,b)$。这与 $\Lambda(u)=0$ 矛盾。
+\end{itemize}
+由辐角原理，内部零点数按重数计为常数。取 $z=\ii\epsilon$ 趋于零，$G$ 在闭矩形上一致趋零，所有零点只能靠近 $0$，隐函数定理在此给出唯一解 $u=z+O(z^2)$，落在内部。因此整个上半圆盘恰有一个单根，解析地依赖于 $z$，与原生成函数确定的 $U$ 一致。下半圆盘取共轭。
+\newpage
+\hd{4\quad 实轴上的分支与切口}
+对 $-r\le x<0$，实函数 $G(x,a)-a$ 严格递减，因为 $G_u=x e^a H_{m-1}(x,a)<0$（$F(x^j)>0$）。它在 $-.30$ 为正，在 $b$ 为负，故有唯一实根。在根处 $G_x>0$，这是第 3 节下边界估计的实轴极限，具有严格正的下界。因此实根的导数 $G_x/(1-G_u)>0$，局部解析解在上方进入 $\mathcal B$，与 $U$ 接合。
+
+对 $0\le x\le r$，定义
+\[
+ M(x)=\min_{0\le a\le b}\{G(x,a)-a\}.
+\]
+该函数连续且 $M(x_2)-M(x_1)\ge x_2-x_1$（$x_2>x_1$），因为 $G_x\ge h_m(a)\ge1$。记 $\rho$ 为 $M$ 的零点，下面验证存在性和区间。
+
+\subh{夹住零点}
+当 $m=2$ 取 $(s,a)=(.25,.68)$，当 $m\ge3$ 取 $(.20,.50)$，均有 $G(s,a)\le sh_m(a)+s\eta/r<a$。在另一个端点，取
+\[
+ (x,a_0)=(.258,.68)\quad(m=2),\qquad (.244,.61)\quad(m\ge3).
+\]
+设 $R_0=\sum_{j=2}^5 (x^j+x^{2j})/j$，$B_2=1+x^2+2x^4$。对 $a\ge0$，
+\[
+ G(x,a)\ge P(a)=R_0+x
+ \begin{cases}
+ (e^{2a}+B_2)/2,&m=2,\\
+ (e^{3a}+3e^a B_2+2(1+x^3))/6,&m\ge3.
+ \end{cases}
+\]
+这里用了 $T(s)\ge s+s^2$ 以及 $H_m(x,a)\ge H_3(x,a)$（$m\ge3$）。后者由第 2 节的卷积式和 $h_k(a)$ 的单调性得到。代入得 $P(a_0)-a_0>.003$，$|P'(a_0)-1|<.01$，且 $P''(a)\ge x$。故 $P(a)-a\ge .003-.01^2/(2x)>0$。这样就得到了第 1 节的区间。
+
+\subh{从上方取边界值}
+当 $0<x<\rho$，严格凸函数 $G(x,a)-a$ 的第一个零点在 $(0,b)$，且 $G_u<1$。故同样可解析接合。$x=\rho$ 时极小点在内部，因为若 $G(\rho,b)=b$，由 (2) 的极限得 $G_u(\rho,b)>1$，不可能在右端取极小值。
+
+当 $\rho<x\le r$，闭矩形下边界无解（$a<0$ 时 $G(x,a)>0$），另外三条边仍由第 3 节的估计排除，其中右边用 (2)。故由辐角原理连续性，内部仍恰有一个单根。它就是 $U(x+\ii0)=a+\ii v$，$v>0$。于是 $U$ 在裂口圆盘内解析且有界。
+\newpage
+\hd{5\quad 从虚部得到正测度}
+在切口 $\rho<x\le r$ 上必有 $a>0$。否则
+\[
+ v=\Ima G(x,a+\ii v)\le v G_u(x,a)
+ \le v r \exp(1.25L(r))<v,
+\]
+其中用 $H_{m-1}(x,a)\le\exp(1.25L(r))$。再由 $1-\cos t\le t^2/2$ 和第 2 节的二阶导数界，
+\[
+ x-\rho\le M(x)\le G(x,a)-a
+ =G(x,a)-\Rea G(x,a+\ii v)\le 2v^2. \tag{3}
+\]
+因 $R(x)$ 实，$\Ima T=v$，$\Ima F=e^a\sin v\ge.9v$。这已足以研究对数凸性。对 $m\ge3$ 再定义 $D_-=T-2zF$ 和 $D_+=3zF-T$。有
+\[
+ \Ima D_-\ge(1-2r e^b)v>.003v.
+\]
+对 $H_m$ 中的每项用 $|\sin(kv)|\le k\sin v$（整数 $k\ge0$），得到
+\[
+ \Ima H_m(x,a+\ii v)\le e^a\sin v\,H_{m-1}(x,a),\qquad
+ H_{m-1}(x,a)\le\exp(e^b-1+1.25L(r))<2.64.
+\]
+于是 $\Ima D_+\ge .36x\,\Ima F>.003v$。这两条虚部不等式正对应于所求的两个计数界。
+
+\subh{系数公式}
+取 $A=F,T$ 或适用时的 $D_\pm$。在裂口圆盘内，$|F|\le e^b<2.04$，$|T|\le|U|+R(r)<1$，从而 $|A|<3$。把柯西积分路径推到外圆和切口两岸，利用两岸共轭，令 $y=\rho/x$，得到
+\begin{align*}
+ a_n:=\rho^n\coef n A&=B_n+\epsilon_n,\qquad
+ B_n=\int_{\rho/r}^1 y^n\,\dd\mu(y),\\
+ \dd\mu(y)&=\frac{\Ima A(\rho/y+\ii0)}{\pi y}\,\dd y,\qquad
+ |\epsilon_n|\le3(\rho/r)^n\le3(61/65)^n. \tag{4}
+\end{align*}
+具体地，上岸从 $\rho$ 走向 $r$，下岸反向，给出 $\pi^{-1}\int_\rho^r \Ima A(x+\ii0)x^{-n-1}\dd x$。端点附近的小圆弧由有界性可略去，也可先用小于 $r$ 的外半径再取极限。由 $\rho/r>.7$ 和 $|A|<3$ 可知 $\mu$ 的总质量小于 $1$。特别地 $0\le B_n\le1$。
+\newpage
+\hd{6\quad 显式截断和有限检验}
+当 $n\ge900$，在 $J=[1-4/n,1-1/n]\subset[\rho/r,1]$ 上，
+\[
+ y^n>1/100,\qquad x-\rho=\rho(1-y)/y>.2/n,\qquad v>.3/\sqrt n.
+\]
+第一式用 $(1-4/n)^n$ 递增，第三式由 (3) 得到。因此对 $F,T$ 有 $\dd\mu/\dd y>1/(20\sqrt n)$，对 $D_\pm$ 有 $\dd\mu/\dd y>1/(5000\sqrt n)$。又
+\[
+ n^5(61/65)^{n-1}<10^{-10}\qquad(n\ge900), \tag{5}
+\]
+检验首项并用相邻项比值递减即可。对 $D_\pm$，只用 $J$ 内长 $1/n$ 的子区间，便有 $B_n>1/(500000 n^{3/2})>|\epsilon_n|$，所以两个计数差均为正。
+
+对 $F,T$，由对称化恒等式，
+\[
+ B_{n-1}B_{n+1}-B_n^2
+ =\tfrac12\iint (ys)^{n-1}(y-s)^2\,\dd\mu(y)\dd\mu(s)
+ >\frac{1}{2000^2n^5}.
+\]
+下界只用 $J$ 最左和最右两个长度 $1/n$ 的区间交叉积分，二者距离 $1/n$，交换后抵消 $1/2$。把 $B$ 换回 $a$，由 (4) 及 $B_j\le1$，行列式误差至多 $12(61/65)^{n-1}+18(61/65)^{2n-2}$，由 (5) 严格小于上述下界。约去 $\rho^{2n}$ 即得严格对数凸性。
+
+\subh{有限检验的递推}
+写 $h_{k,n}=\coef n H_k(z,U(z))$。初值 $h_{k,0}=1$，$h_{0,n}=0$（$n>0$）。对 $n\ge1$，依次计算
+\[
+ t_n=h_{m,n-1},\quad
+ n f_n=\sum_{i,j\ge1,\ ij\le n} j t_j f_{n-ij},\quad
+ n h_{k,n}=\sum_{\substack{1\le i\le k,\ j\ge1\\ij\le n}} j f_j h_{k-i,n-ij}.
+\]
+这些式子来自多重集生成函数的对数求导。$k>n$ 时 $h_{k,n}=h_{k-1,n}$，因为非空组至多有 $n$ 个。不限制颜色时，最后一式去掉 $i\le k$，所有 $h$ 均改为同一无限制序列。
+
+逐一计算 $2\le m<20$。对全部 $m\ge20$，用 $m=20$ 作计数下界，用无限制模型作上界。在每条要验证的严格不等式中，较大端取下界，较小端取上界。所附程序逐项验证了定理一至 $n=900$，定理二至中心下标 $899$，无遗漏。由此得到两定理。\hfill$\square$
+\newpage
+\hd{附录\quad 可复核性与文献}
+\subh{怎样复算}
+附件 \texttt{bounds.py} 使用 Python 标准库的有理数类型核对数值界。\texttt{verify.cpp} 使用 GMP 任意精度整数，检查每一次除法整除，并在任何断言失败时退出。用下列命令即可重新运行。
+\begin{verbatim}
+python3 bounds.py
+g++ -std=c++17 -O3 verify.cpp -lgmpxx -lgmp -o verify
+./verify
+\end{verbatim}
+\texttt{verify.cpp} 的 $m=0$ 仅用于表示无限制模型，$m=20+$ 的输出表示上下界夹逼检验。另附 \texttt{checks.txt} 记录运行结果。还可运行下列命令，独立展开每个大小 $s$ 的多重集因子 $(1-z^s)^{-t_s}$ 和 $(1-w z^s)^{-f_s}$，与递推结果逐项比较。程序只检验数值界及有限项，解析论证仍需人工审阅。
+\begin{verbatim}
+./verify counts.txt
+g++ -std=c++17 -O3 product.cpp -lgmpxx -lgmp -o product
+./product < counts.txt
+\end{verbatim}
+
+\subh{如何手算核对常数}
+对 $0\le x\le 2$，指数函数取到第 $20$ 次，余项至多为 $2x^{21}/21!$。当 $0\le x<1$ 时，$L(x)$ 取到第 $20$ 次，余项至多为 $x^{21}/(21(1-x))$。可用这些界和有理数四则运算验证表中常数。计算 $h_m$ 导数时，令 $B=e^b$，用
+\[
+ h_m^{(k)}(b)=\sum_{j=0}^{\min(k,m)}
+ \left\{\begin{matrix}k\\j\end{matrix}\right\}B^j h_{m-j}(b),
+\]
+花括号为第二类 Stirling 数。无限制版本将右侧每个 $h_{m-j}(b)$ 换成 $e^{B-1}$，求和到 $k$。
+
+\subh{补充核对问题 4.5 的上界}
+当 $m=2$ 时，(4) 和 $\rho>.25$ 给出 $f_n,t_n=O(\rho^{-n})$。如果某条最终严格递增的比值序列在递增段达到 $4$，此后计数至少按 $4^n$ 增长，矛盾。树序列最初的有限项也小于此界，可见 [2] 表 1。这给出 [1] 已证上界的另一个推导。
+
+\subh{文献与范围}
+[1] Eunmi Kim 与 Seonjeong Park，\textsf{Inequalities and asymptotics for locally colored rooted forests and forest-type Fano generalized Bott manifolds}。\par \arx{2612.15972v1}，2026 年 12 月 10 日提交。参见定理 1.2、定理 1.3、第 4 节和猜想 4.2。
+
+[2] Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 与 Seonjeong Park，\textsf{On the enumeration of Fano Bott manifolds}。\par \arx{2106.12788v1}，2021 年。参见问题 4.5 和表 1。
+
+本文针对上述版本的表述。检索结果不能排除已有独立解答。本文是待审阅的研究草稿，不主张优先权。
+\end{document}
