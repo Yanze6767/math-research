@@ -6,7 +6,6 @@ The analytic power saving in the accompanying note does not use this file.
 
 import sys
 from collections import Counter
-from contextlib import nullcontext
 from itertools import combinations
 from math import gcd
 from pathlib import Path
@@ -175,8 +174,8 @@ def main(out):
 if __name__ == "__main__":
     if len(sys.argv) > 2:
         raise SystemExit("Usage: check.py [temporary-witness-file]")
-    file = (
-        open(sys.argv[1], "w", encoding="ascii") if len(sys.argv) > 1 else nullcontext()
-    )
-    with file as out:
-        main(out)
+    if len(sys.argv) == 2:
+        with open(sys.argv[1], "w", encoding="ascii") as out:
+            main(out)
+    else:
+        main(None)

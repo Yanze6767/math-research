@@ -29,6 +29,13 @@
 
 [森林手稿](forest/proof.pdf)给出统一的数值常数、解析延拓、积分余项和有限截断的论证，并据此判定所有下标。原作者提出的组合注入仍值得研究。
 
+## 双重分拆
+
+- **William J. Keith**，[*Multisets of partitions, or, double partitions*](https://arxiv.org/abs/2612.09320v1)，2026 年 12 月 6 日。第 1–2 页给出定义。[第 10 页](https://arxiv.org/pdf/2612.09320v1#page=10)定理 17 和 18 给出两个母函数，同页说明了第零个因子的处理。[第 19 页](https://arxiv.org/pdf/2612.09320v1#page=19)报告了 1126 这个分界，并问此后是否还会变号。原文将此列为公开问题。
+- G. H. Hardy 与 S. Ramanujan，[*Asymptotic Formulae in Combinatory Analysis*](https://doi.org/10.1112/plms/s2-17.1.75)，*Proc. London Math. Soc.* (2) 17 (1918)，75–115。用于增长率推导的普通分拆数公式另见 [Flajolet 与 Sedgewick](https://ac.cs.princeton.edu/home/AC.pdf)第 578 页命题 VIII.6，式 (72)。
+
+[双重分拆手稿](partitions/proof.pdf)的主论证是第 1–4 页，给出两种空分拆约定下的精确符号表，并排除后续所有变号。第 5–6 页另行推导增长率。[英文证明](partitions/proof.en.md)只保留符号判定部分。
+
 ## 软件、署名与审阅
 
 数值证书可在本地离线复核。[GNU MP](https://gmplib.org/manual/) 用于 C++ 大整数计算。寻找三进制候选指数时使用了 SymPy 1.14.0，参见 Aaron Meurer 等，[*SymPy: symbolic computing in Python*](https://doi.org/10.7717/peerj-cs.103)，*PeerJ Computer Science* 3 (2017)，e103。验证器不需要安装 SymPy。

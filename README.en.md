@@ -1,4 +1,4 @@
-# Binomial gcds and locally colored rooted forests
+# Research notes in number theory and combinatorics
 
 [中文导读](README.md) · [Number theory PDF](binomial/proof.pdf) · [Combinatorics PDF](forest/proof.pdf)
 
@@ -27,6 +27,10 @@ Here $b=62$ and $p=10460353873$. For an admissible $k$, the exponent of 3 in the
 Write $t_n$ and $f_n$ for the numbers of locally colored rooted trees and forests on $n$ vertices, respectively. The [forest note](forest/proof.pdf) proposes a computer-assisted proof of [Kim and Park, Conjecture 4.2](https://arxiv.org/abs/2612.15972v1). The threshold for $t_n>2f_{n-1}$ is 12 for three colors, 10 for four colors, and 9 for five or more colors. The upper bound $t_n<3f_{n-1}$ holds throughout these cases.
 
 For two colors, [Cho et al., Question 4.5](https://arxiv.org/abs/2106.12788v1) asks about ratios of consecutive counts. The draft proves strict log-convexity for the forest counts and identifies all decreases of the tree ratios at indices 3, 5 and 7.
+
+## Double partitions
+
+[Keith, §5, p. 19](https://arxiv.org/pdf/2612.09320v1#page=19) asks whether the difference between counts with distinct and odd rough parts changes sign again after 1126. The [English proof](partitions/proof.en.md) rules out any further changes. Retaining the optional empty component from Theorem 17 shifts the unique crossing to 1181. The [Chinese manuscript](partitions/proof.pdf) also derives growth estimates for both counts.
 
 ## Reproduction
 

@@ -1,0 +1,13 @@
+Exact comparison for n = 0 through 2054
+A = B at n = 0, 1. First A < B at n = 1126. First 2A < B at n = 1181.
+n = 1125, floor(10^6 B/A) = 990639
+n = 1126, floor(10^6 B/A) = 1002930
+n = 1180, floor(10^6 B/A) = 1981926
+n = 1181, floor(10^6 B/A) = 2007642
+Base interval for B: 1800 through 2054
+x, h, floor(S), endpoint
+80/100, 164, 4572, 4000
+83/100, 357, 26069, 20000
+87/100, 1210, 810660, 400000
+94/100, 25274, 250004841125, 68719476736
+Independent GMP audit: 4097 ordinary counts, 2055 pairs, 4 interval certificates.
